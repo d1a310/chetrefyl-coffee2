@@ -11,20 +11,20 @@ export default function RoastScheduleRibbon({ onOpenSampleModal, variant = 'ligh
 
   return (
     <div
-      className={`bt-roast-ribbon ${
-        variant === 'dark' ? 'bt-roast-ribbon--dark' : ''
+      className={`cf-roast-ribbon ${
+        variant === 'dark' ? 'cf-roast-ribbon--dark' : ''
       }`}
     >
-      <div className="bt-roast-ribbon__left">
+      <div className="cf-roast-ribbon__left">
         <span
-          className={`bt-roast-status ${schedule.isToday ? 'is-live' : ''}`}
+          className={`cf-roast-status ${schedule.isToday ? 'is-live' : ''}`}
         >
-          <span className="bt-roast-dot" aria-hidden="true" />
+          <span className="cf-roast-dot" aria-hidden="true" />
           <Flame size={13} />
           {schedule.statusTag}
         </span>
 
-        <div className="bt-roast-copy">
+        <div className="cf-roast-copy">
           <strong>
             GOLDEN Tambur Kavrum Takvimi: <em>{schedule.dateFormatted}</em>
           </strong>
@@ -39,7 +39,7 @@ export default function RoastScheduleRibbon({ onOpenSampleModal, variant = 'ligh
       {onOpenSampleModal && (
         <button
           type="button"
-          className="bt-roast-cta"
+          className="cf-roast-cta"
           onClick={onOpenSampleModal}
         >
           <Gift size={15} />

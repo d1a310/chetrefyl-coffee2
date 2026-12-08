@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * Studio 3D Pillow / Inflated Balloon Typography SVG Lighting Filters.
- * Gives the giant background "BOUNCE THEORY" (cream) and "BOUNCE" (mocha)
+ * Gives the giant background "CHETREFYL ROASTERY" (cream) and "CHETREFYL" (mocha)
  * authentic rounded 3D specular domes & soft ambient extrusion shadows.
  */
 export default function PuffySvgFilters() {
@@ -14,7 +14,7 @@ export default function PuffySvgFilters() {
       aria-hidden="true"
     >
       <defs>
-        {/* Cream 3D Puffy Filter for Hero "BOUNCE THEORY" */}
+        {/* Cream 3D Puffy Filter for Hero "CHETREFYL ROASTERY" */}
         <filter id="puffy-cream-3d" x="-15%" y="-15%" width="130%" height="135%">
           <feGaussianBlur in="SourceAlpha" stdDeviation="6.5" result="pillowBlur" />
           <feSpecularLighting
@@ -55,7 +55,7 @@ export default function PuffySvgFilters() {
           />
         </filter>
 
-        {/* Mocha 3D Puffy Filter for Section 03 "BOUNCE" on Cream Backdrop */}
+        {/* Mocha 3D Puffy Filter for Section 03 "CHETREFYL" on Cream Backdrop */}
         <filter id="puffy-mocha-3d" x="-15%" y="-15%" width="130%" height="135%">
           <feGaussianBlur in="SourceAlpha" stdDeviation="6.5" result="pillowBlurM" />
           <feSpecularLighting

@@ -277,7 +277,7 @@ function createCircularBoucleCushionGeometry(radius = 1.72, height = 0.56) {
 export function createHeroPodium(textures) {
   const group = new THREE.Group();
 
-  // Uniforms updated from BounceSceneCanvas for 0ms-CPU GPU dimple + embedded AO shadow!
+  // Uniforms updated from ChetrefylSceneCanvas for 0ms-CPU GPU dimple + embedded AO shadow!
   const cushionUniforms = {
     uIndent: { value: 0.0 },
     uRippleTime: { value: 0.0 },
@@ -1513,7 +1513,7 @@ function createLivingEspressoPourMaterial(textures, pourUniforms) {
 /**
  * PHYSICALLY-LEVEL LIVING CREMA SURFACE (gravity-true liquid!)
  * The liquid plane is solved every frame from real gravity in cup-local space with a damped
- * spring (BounceSceneCanvas), so when the cup tilts the coffee stays LEVEL in the world, rises on
+ * spring (ChetrefylSceneCanvas), so when the cup tilts the coffee stays LEVEL in the world, rises on
  * the low side, brims against the lip and only then spills. Radius hugs the inner porcelain wall
  * at every height, so the surface never pokes through the cup.
  */

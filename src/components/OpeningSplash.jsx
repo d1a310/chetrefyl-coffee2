@@ -465,7 +465,7 @@ export default function OpeningSplash({
 
   return (
     <div
-      className={`bt-cinema-splash is-${introPhase}`}
+      className={`cf-cinema-splash is-${introPhase}`}
       onClick={requestDrop}
       role="dialog"
       aria-modal="true"
@@ -474,62 +474,62 @@ export default function OpeningSplash({
       {/* Transparent Canvas2D Volumetric Beam + Calligraphic Silk Halo + Cushion Impact */}
       <canvas
         ref={canvasRef}
-        className="bt-cinema-splash__canvas"
+        className="cf-cinema-splash__canvas"
         aria-hidden="true"
       />
 
       {/* SLEEK 2.39:1 EDITORIAL CINEMA TOP RAIL */}
-      <div className="bt-aw-rail bt-aw-rail--top">
-        <div className="bt-aw-rail__meta">
-          <span className="bt-cinema-hud__dot" />
+      <div className="cf-aw-rail cf-aw-rail--top">
+        <div className="cf-aw-rail__meta">
+          <span className="cf-cinema-hud__dot" />
           <span>CHETREFYL ROASTERY • İSTANBUL</span>
         </div>
-        <div className="bt-aw-rail__meta bt-aw-rail__meta--right">
+        <div className="cf-aw-rail__meta cf-aw-rail__meta--right">
           <span ref={stageRef}>İLK KAVRUM</span>
         </div>
       </div>
 
       {/* CENTER-TOP FLOATING OFFICIAL EMBLEM ABOVE THE LIVE 3D MACRO BEAN */}
-      <div className="bt-aw-brand-stage">
-        <div className="bt-aw-brand">
+      <div className="cf-aw-brand-stage">
+        <div className="cf-aw-brand">
           <img
             src="/media/logo-cream.png"
             alt="chetrefyl© — işler çetrefilleşti?"
-            className="bt-aw-brand__logo"
+            className="cf-aw-brand__logo"
             draggable={false}
           />
-          <div className="bt-aw-brand__sheen" aria-hidden="true" />
+          <div className="cf-aw-brand__sheen" aria-hidden="true" />
         </div>
       </div>
 
       {/* MONUMENTAL EDITORIAL FLANKING TELEMETRY (Left: Roast Temp | Right: 00->100) */}
-      <div className="bt-aw-flank bt-aw-flank--left" aria-hidden="true">
-        <span className="bt-aw-flank__eyebrow">KAVRUM ISISI</span>
-        <strong ref={tempRef} className="bt-aw-flank__value">
+      <div className="cf-aw-flank cf-aw-flank--left" aria-hidden="true">
+        <span className="cf-aw-flank__eyebrow">KAVRUM ISISI</span>
+        <strong ref={tempRef} className="cf-aw-flank__value">
           186.0°C
         </strong>
-        <div className="bt-aw-flank__bar">
-          <div ref={barFillRef} className="bt-aw-flank__bar-fill" />
+        <div className="cf-aw-flank__bar">
+          <div ref={barFillRef} className="cf-aw-flank__bar-fill" />
         </div>
-        <span className="bt-aw-flank__sub">ARABICA SINGLE ORIGIN</span>
+        <span className="cf-aw-flank__sub">ARABICA SINGLE ORIGIN</span>
       </div>
 
-      <div className="bt-aw-flank bt-aw-flank--right" aria-hidden="true">
-        <span className="bt-aw-flank__eyebrow">HAZIRLIK</span>
-        <div className="bt-aw-counter">
+      <div className="cf-aw-flank cf-aw-flank--right" aria-hidden="true">
+        <span className="cf-aw-flank__eyebrow">HAZIRLIK</span>
+        <div className="cf-aw-counter">
           <strong ref={pctRef}>00</strong>
           <em>%</em>
         </div>
-        <span className="bt-aw-flank__sub">9 BAR • TAZE KAVRUM</span>
+        <span className="cf-aw-flank__sub">9 BAR • TAZE KAVRUM</span>
       </div>
 
       {/* LOWER CENTER MONUMENTAL EDITORIAL MOTTO + INTERACTIVE RELEASE CUE */}
-      <div className="bt-aw-lower-stage">
-        <span className="bt-aw-eyebrow">işler çetrefilleşti?</span>
-        <p className="bt-aw-motto">
+      <div className="cf-aw-lower-stage">
+        <span className="cf-aw-eyebrow">işler çetrefilleşti?</span>
+        <p className="cf-aw-motto">
           Bir çekirdek düşer, <strong>düğüm çözülür.</strong>
         </p>
-        <span className="bt-aw-tap-cue">
+        <span className="cf-aw-tap-cue">
           {introPhase === 'hold'
             ? 'Bırakmak için dokun'
             : introPhase === 'drop'
@@ -539,9 +539,9 @@ export default function OpeningSplash({
       </div>
 
       {/* SLEEK 2.39:1 EDITORIAL CINEMA BOTTOM RAIL */}
-      <div className="bt-aw-rail bt-aw-rail--bottom">
-        <span className="bt-aw-rail__meta">SPECIALTY COFFEE &amp; ARTISAN PATISSERIE</span>
-        <span className="bt-aw-rail__meta bt-aw-rail__meta--right">
+      <div className="cf-aw-rail cf-aw-rail--bottom">
+        <span className="cf-aw-rail__meta">SPECIALTY COFFEE &amp; ARTISAN PATISSERIE</span>
+        <span className="cf-aw-rail__meta cf-aw-rail__meta--right">
           {introPhase === 'hold' ? 'GEÇ / BIRAK →' : 'CHETREFYL©'}
         </span>
       </div>

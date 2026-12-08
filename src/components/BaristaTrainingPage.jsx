@@ -150,12 +150,12 @@ export default function BaristaTrainingPage({
   };
 
   return (
-    <section className="bt-training-page bt-page-top-pad">
-      <div className="bt-container">
+    <section className="cf-training-page cf-page-top-pad">
+      <div className="cf-container">
         {/* 1. EDITORIAL ACADEMY HERO */}
-        <div className="bt-training-hero">
-          <div className="bt-training-hero__copy">
-            <span className="bt-eyebrow bt-eyebrow--mocha">
+        <div className="cf-training-hero">
+          <div className="cf-training-hero__copy">
+            <span className="cf-eyebrow cf-eyebrow--mocha">
               <GraduationCap size={14} style={{ verticalAlign: '-2px' }} />{' '}
               CHETREFYL BARİSTA AKADEMİSİ • UYGULAMALI EĞİTİM
             </span>
@@ -173,7 +173,7 @@ export default function BaristaTrainingPage({
               veriyoruz.
             </p>
 
-            <div className="bt-training-stats">
+            <div className="cf-training-stats">
               <div>
                 <strong>%85</strong>
                 <span>Makine Başı Pratik</span>
@@ -192,10 +192,10 @@ export default function BaristaTrainingPage({
               </div>
             </div>
 
-            <div className="bt-cta-row" style={{ marginTop: '1.4rem' }}>
+            <div className="cf-cta-row" style={{ marginTop: '1.4rem' }}>
               <button
                 type="button"
-                className="bt-btn bt-btn--dark"
+                className="cf-btn cf-btn--dark"
                 onClick={() =>
                   formRef.current?.scrollIntoView({
                     behavior: 'smooth',
@@ -208,7 +208,7 @@ export default function BaristaTrainingPage({
               </button>
               <button
                 type="button"
-                className="bt-btn bt-btn--outline-dark"
+                className="cf-btn cf-btn--outline-dark"
                 onClick={() =>
                   onOpenSampleModal
                     ? onOpenSampleModal()
@@ -220,7 +220,7 @@ export default function BaristaTrainingPage({
             </div>
           </div>
 
-          <div className="bt-training-hero__media">
+          <div className="cf-training-hero__media">
             <img
               src="/media/latte-team.jpg"
               alt="Chetrefyl Barista Eğitimi ve Latte Art Uygulaması"
@@ -228,7 +228,7 @@ export default function BaristaTrainingPage({
               loading="eager"
               decoding="async"
             />
-            <div className="bt-training-media-badge">
+            <div className="cf-training-media-badge">
               <Award size={18} />
               <div>
                 <strong>Birebir Uygulamalı Espresso Bar</strong>
@@ -239,12 +239,12 @@ export default function BaristaTrainingPage({
         </div>
 
         {/* 2. THREE TRAINING PROGRAMS */}
-        <div className="bt-training-section-head">
+        <div className="cf-training-section-head">
           <div>
-            <span className="bt-eyebrow bt-eyebrow--mocha">
+            <span className="cf-eyebrow cf-eyebrow--mocha">
               EĞİTİM PROGRAMLARIMIZ
             </span>
-            <h2 className="bt-shop-title">SEVİYENE UYGUN PARKURU SEÇ.</h2>
+            <h2 className="cf-shop-title">SEVİYENE UYGUN PARKURU SEÇ.</h2>
           </div>
           <p>
             Tüm eğitimlerimizde kendi kavurduğumuz taze <em>Larante Coffee</em>{' '}
@@ -253,23 +253,23 @@ export default function BaristaTrainingPage({
           </p>
         </div>
 
-        <div className="bt-training-programs-grid">
+        <div className="cf-training-programs-grid">
           {TRAINING_PROGRAMS.map((prog) => {
             const isSelected = selectedProgram === prog.id;
             return (
               <article
                 key={prog.id}
-                className={`bt-program-card ${isSelected ? 'is-selected' : ''}`}
+                className={`cf-program-card ${isSelected ? 'is-selected' : ''}`}
               >
-                <div className="bt-program-card__top">
-                  <span className="bt-product-badge">{prog.badge}</span>
-                  <span className="bt-program-code">{prog.code}</span>
+                <div className="cf-program-card__top">
+                  <span className="cf-product-badge">{prog.badge}</span>
+                  <span className="cf-program-code">{prog.code}</span>
                 </div>
 
                 <h3>{prog.title}</h3>
-                <p className="bt-program-summary">{prog.summary}</p>
+                <p className="cf-program-summary">{prog.summary}</p>
 
-                <div className="bt-program-meta">
+                <div className="cf-program-meta">
                   <span>
                     <Clock size={14} /> {prog.duration}
                   </span>
@@ -278,7 +278,7 @@ export default function BaristaTrainingPage({
                   </span>
                 </div>
 
-                <ul className="bt-program-list">
+                <ul className="cf-program-list">
                   {prog.highlights.map((item) => (
                     <li key={item}>
                       <CheckCircle2 size={15} />
@@ -289,8 +289,8 @@ export default function BaristaTrainingPage({
 
                 <button
                   type="button"
-                  className={`bt-btn ${
-                    isSelected ? 'bt-btn--dark' : 'bt-btn--outline-dark'
+                  className={`cf-btn ${
+                    isSelected ? 'cf-btn--dark' : 'cf-btn--outline-dark'
                   }`}
                   style={{ width: '100%', justifyContent: 'center', marginTop: 'auto' }}
                   onClick={() => handleChooseProgram(prog.id)}
@@ -308,9 +308,9 @@ export default function BaristaTrainingPage({
         </div>
 
         {/* 3. PRACTICAL CURRICULUM + REAL WORKSHOP LAB VISUALS */}
-        <div className="bt-training-lab-band">
-          <div className="bt-training-lab-copy">
-            <span className="bt-eyebrow bt-eyebrow--sand">
+        <div className="cf-training-lab-band">
+          <div className="cf-training-lab-copy">
+            <span className="cf-eyebrow cf-eyebrow--sand">
               <Sparkles size={13} style={{ verticalAlign: '-2px' }} /> MÜFREDAT &amp;
               ATÖLYE DENEYİMİ
             </span>
@@ -322,12 +322,12 @@ export default function BaristaTrainingPage({
               kendi fincanını kusursuzlaştırır.
             </p>
 
-            <div className="bt-curriculum-grid">
+            <div className="cf-curriculum-grid">
               {CURRICULUM_PILLARS.map((mod) => {
                 const Icon = mod.icon;
                 return (
-                  <div key={mod.num} className="bt-curriculum-item">
-                    <div className="bt-curriculum-item__head">
+                  <div key={mod.num} className="cf-curriculum-item">
+                    <div className="cf-curriculum-item__head">
                       <span>{mod.num}</span>
                       <Icon size={18} />
                     </div>
@@ -339,8 +339,8 @@ export default function BaristaTrainingPage({
             </div>
           </div>
 
-          <div className="bt-training-lab-gallery">
-            <figure className="bt-lab-photo">
+          <div className="cf-training-lab-gallery">
+            <figure className="cf-lab-photo">
               <img
                 src="/media/roaster-plc.jpg"
                 alt="Kavrum Profili ve Renk Kalibrasyon Laboratuvarı"
@@ -354,7 +354,7 @@ export default function BaristaTrainingPage({
               </figcaption>
             </figure>
 
-            <figure className="bt-lab-photo">
+            <figure className="cf-lab-photo">
               <img
                 src="/media/roaster-front.jpg"
                 alt="Chetrefyl GOLDEN Kahve Kavurma Tamburu"
@@ -371,9 +371,9 @@ export default function BaristaTrainingPage({
         </div>
 
         {/* 4. INTERACTIVE APPLICATION & INQUIRY FORM */}
-        <div ref={formRef} className="bt-training-apply-card">
-          <div className="bt-training-apply__info">
-            <span className="bt-eyebrow bt-eyebrow--mocha">
+        <div ref={formRef} className="cf-training-apply-card">
+          <div className="cf-training-apply__info">
+            <span className="cf-eyebrow cf-eyebrow--mocha">
               KONTENJAN &amp; KAYIT TALEBİ
             </span>
             <h2>Eğitim Takvimi ve Teklif İçin Hemen Ulaş.</h2>
@@ -383,7 +383,7 @@ export default function BaristaTrainingPage({
               koordinatörümüz aynı gün seni arayıp en yakın atölye tarihini
               planlasın.
             </p>
-            <ul className="bt-apply-perks">
+            <ul className="cf-apply-perks">
               <li>
                 <CheckCircle2 size={16} /> Tüm eğitim çekirdekleri, süt ve
                 ekipmanlar akademi tarafından sağlanır.
@@ -399,9 +399,9 @@ export default function BaristaTrainingPage({
             </ul>
           </div>
 
-          <form className="bt-training-form" onSubmit={handleSubmit}>
+          <form className="cf-training-form" onSubmit={handleSubmit}>
             {submitted ? (
-              <div className="bt-training-success">
+              <div className="cf-training-success">
                 <Award size={36} />
                 <h3>WhatsApp Başvuru Mesajın Hazır!</h3>
                 <p>
@@ -410,19 +410,19 @@ export default function BaristaTrainingPage({
                   yönlendirildi. Pencere açılmadıysa aşağıdaki butonla hemen
                   gönderebilirsin.
                 </p>
-                <div className="bt-cta-row" style={{ justifyContent: 'center' }}>
+                <div className="cf-cta-row" style={{ justifyContent: 'center' }}>
                   <a
                     href={lastWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bt-btn bt-btn--whatsapp"
+                    className="cf-btn cf-btn--whatsapp"
                   >
                     <MessageCircle size={16} />
                     <span>WhatsApp&apos;tan Gönder</span>
                   </a>
                   <button
                     type="button"
-                    className="bt-btn bt-btn--outline-dark"
+                    className="cf-btn cf-btn--outline-dark"
                     onClick={() => {
                       setSubmitted(false);
                       setFullName('');
@@ -436,9 +436,9 @@ export default function BaristaTrainingPage({
               </div>
             ) : (
               <>
-                <div className="bt-form-group">
+                <div className="cf-form-group">
                   <label>Katılım Tipi</label>
-                  <div className="bt-seg-toggle">
+                  <div className="cf-seg-toggle">
                     <button
                       type="button"
                       className={participantType === 'bireysel' ? 'is-active' : ''}
@@ -456,10 +456,10 @@ export default function BaristaTrainingPage({
                   </div>
                 </div>
 
-                <div className="bt-form-group">
-                  <label htmlFor="bt-prog-select">İlgilendiğin Program</label>
+                <div className="cf-form-group">
+                  <label htmlFor="cf-prog-select">İlgilendiğin Program</label>
                   <select
-                    id="bt-prog-select"
+                    id="cf-prog-select"
                     value={selectedProgram}
                     onChange={(e) => setSelectedProgram(e.target.value)}
                   >
@@ -471,11 +471,11 @@ export default function BaristaTrainingPage({
                   </select>
                 </div>
 
-                <div className="bt-form-row-2">
-                  <div className="bt-form-group">
-                    <label htmlFor="bt-train-name">Ad Soyad / İşletme</label>
+                <div className="cf-form-row-2">
+                  <div className="cf-form-group">
+                    <label htmlFor="cf-train-name">Ad Soyad / İşletme</label>
                     <input
-                      id="bt-train-name"
+                      id="cf-train-name"
                       type="text"
                       placeholder="Örn. Ahmet Yılmaz"
                       value={fullName}
@@ -483,10 +483,10 @@ export default function BaristaTrainingPage({
                       required
                     />
                   </div>
-                  <div className="bt-form-group">
-                    <label htmlFor="bt-train-phone">Telefon</label>
+                  <div className="cf-form-group">
+                    <label htmlFor="cf-train-phone">Telefon</label>
                     <input
-                      id="bt-train-phone"
+                      id="cf-train-phone"
                       type="tel"
                       placeholder="05XX XXX XX XX"
                       value={phone}
@@ -496,10 +496,10 @@ export default function BaristaTrainingPage({
                   </div>
                 </div>
 
-                <div className="bt-form-group">
-                  <label htmlFor="bt-train-note">Notun (Opsiyonel)</label>
+                <div className="cf-form-group">
+                  <label htmlFor="cf-train-note">Notun (Opsiyonel)</label>
                   <input
-                    id="bt-train-note"
+                    id="cf-train-note"
                     type="text"
                     placeholder="Kişi sayısı, şehir veya tercih ettiğin günler..."
                     value={note}
@@ -507,11 +507,11 @@ export default function BaristaTrainingPage({
                   />
                 </div>
 
-                <button type="submit" className="bt-btn bt-btn--whatsapp bt-submit-full">
+                <button type="submit" className="cf-btn cf-btn--whatsapp cf-submit-full">
                   <MessageCircle size={16} />
                   <span>WhatsApp ile Eğitim Başvurusu Gönder</span>
                 </button>
-                <small className="bt-form-direct-note bt-form-direct-note--dark">
+                <small className="cf-form-direct-note cf-form-direct-note--dark">
                   Başvuru mesajınız doğrudan {BRAND_CONFIG.displayPhone} WhatsApp
                   hattımıza iletilir.
                 </small>

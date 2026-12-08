@@ -56,20 +56,20 @@ export default function CartDrawer({
   };
 
   return (
-    <div className="bt-drawer-backdrop" onClick={onClose}>
+    <div className="cf-drawer-backdrop" onClick={onClose}>
       <aside
-        className="bt-drawer"
+        className="cf-drawer"
         onClick={(e) => e.stopPropagation()}
         aria-label="Alışveriş Sepeti"
       >
-        <div className="bt-drawer__header">
-          <div className="bt-drawer__title">
+        <div className="cf-drawer__header">
+          <div className="cf-drawer__title">
             <ShoppingBag size={20} />
             <h3>chetrefyl Sepetim ({items.reduce((s, i) => s + i.qty, 0)})</h3>
           </div>
           <button
             type="button"
-            className="bt-icon-close"
+            className="cf-icon-close"
             onClick={onClose}
             aria-label="Sepeti Kapat"
           >
@@ -78,7 +78,7 @@ export default function CartDrawer({
         </div>
 
         {items.length === 0 ? (
-          <div className="bt-drawer__empty">
+          <div className="cf-drawer__empty">
             <p>Sepetinizde henüz ürün bulunmuyor.</p>
             <span>
               Taze kavrum kahvelerimizi, barista soslarımızı veya 36 çeşit şef
@@ -86,7 +86,7 @@ export default function CartDrawer({
             </span>
             <button
               type="button"
-              className="bt-btn bt-btn--dark"
+              className="cf-btn cf-btn--dark"
               onClick={onClose}
             >
               Alışverişe Dön
@@ -94,27 +94,27 @@ export default function CartDrawer({
           </div>
         ) : (
           <>
-            <div className="bt-shipping-meter">
+            <div className="cf-shipping-meter">
               <p>
                 Taze kavrum kahveler <strong>valfli ambalajla</strong>, pastalar{' '}
                 <strong>-18°C soğuk zincirle</strong> sevk edilir.
               </p>
             </div>
 
-            <div className="bt-drawer__items">
+            <div className="cf-drawer__items">
               {items.map((item) => (
-                <div key={item.cartKey} className="bt-cart-item">
+                <div key={item.cartKey} className="cf-cart-item">
                   <div
-                    className="bt-cart-item__swatch"
+                    className="cf-cart-item__swatch"
                     style={{ background: item.accent || '#5C3018' }}
                   />
-                  <div className="bt-cart-item__info">
+                  <div className="cf-cart-item__info">
                     <h4>{item.name}</h4>
-                    <span className="bt-cart-item__meta">
+                    <span className="cf-cart-item__meta">
                       {item.weight} • {item.grind}
                     </span>
-                    <div className="bt-cart-item__controls">
-                      <div className="bt-qty-box">
+                    <div className="cf-cart-item__controls">
+                      <div className="cf-qty-box">
                         <button
                           type="button"
                           onClick={() => onUpdateQty(item.cartKey, item.qty - 1)}
@@ -138,7 +138,7 @@ export default function CartDrawer({
                   </div>
                   <button
                     type="button"
-                    className="bt-cart-item__remove"
+                    className="cf-cart-item__remove"
                     onClick={() => onRemoveItem(item.cartKey)}
                     aria-label="Ürünü Sil"
                   >
@@ -148,8 +148,8 @@ export default function CartDrawer({
               ))}
             </div>
 
-            <div className="bt-drawer__footer">
-              <div className="bt-drawer__row bt-drawer__row--total">
+            <div className="cf-drawer__footer">
+              <div className="cf-drawer__row cf-drawer__row--total">
                 <span>Genel Toplam</span>
                 <strong>{subtotal.toLocaleString('tr-TR')} ₺</strong>
               </div>
@@ -158,7 +158,7 @@ export default function CartDrawer({
                 href={buildWhatsAppUrl(buildOrderText())}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bt-btn bt-btn--whatsapp bt-btn--full"
+                className="cf-btn cf-btn--whatsapp cf-btn--full"
               >
                 <MessageCircle size={17} />
                 <span>WhatsApp ile Siparişi Gönder</span>
@@ -166,7 +166,7 @@ export default function CartDrawer({
 
               <button
                 type="button"
-                className="bt-btn bt-btn--outline-dark bt-btn--full"
+                className="cf-btn cf-btn--outline-dark cf-btn--full"
                 style={{ marginTop: '0.55rem' }}
                 onClick={handleCopySummary}
                 title="Sipariş özetini kopyala"

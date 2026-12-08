@@ -57,11 +57,11 @@ export default function FaqPage({ onShowToast }) {
       : FAQ_ITEMS.filter((item) => item.category === activeCat);
 
   return (
-    <section className="bt-faq-page bt-page-top-pad">
-      <div className="bt-container">
-        <div className="bt-page-hero-banner">
+    <section className="cf-faq-page cf-page-top-pad">
+      <div className="cf-container">
+        <div className="cf-page-hero-banner">
           <div>
-            <span className="bt-eyebrow bt-eyebrow--sand">
+            <span className="cf-eyebrow cf-eyebrow--sand">
               MERAK EDİLENLER &amp; OPERASYON REHBERİ
             </span>
             <h1>Sıkça Sorulan Sorular (S.S.S.)</h1>
@@ -71,7 +71,7 @@ export default function FaqPage({ onShowToast }) {
               yanıtlar.
             </p>
           </div>
-          <div className="bt-page-hero-stats">
+          <div className="cf-page-hero-stats">
             <div>
               <strong>-18°C / 6 Ay</strong>
               <span>Soğuk Zincir Güvencesi</span>
@@ -84,12 +84,12 @@ export default function FaqPage({ onShowToast }) {
         </div>
 
         {/* Category Filter Tabs */}
-        <div className="bt-filter-tabs bt-filter-tabs--spaced">
+        <div className="cf-filter-tabs cf-filter-tabs--spaced">
           {FAQ_CATS.map((cat) => (
             <button
               key={cat.id}
               type="button"
-              className={`bt-filter-tab ${
+              className={`cf-filter-tab ${
                 activeCat === cat.id ? 'is-active' : ''
               }`}
               onClick={() => {
@@ -103,32 +103,32 @@ export default function FaqPage({ onShowToast }) {
         </div>
 
         {/* Accordion List + Wholesale Inquiry Card */}
-        <div className="bt-faq-layout">
-          <div className="bt-faq-list">
+        <div className="cf-faq-layout">
+          <div className="cf-faq-list">
             {visibleFaqs.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (
                 <div
                   key={item.q}
-                  className={`bt-faq-item ${isOpen ? 'is-open' : ''}`}
+                  className={`cf-faq-item ${isOpen ? 'is-open' : ''}`}
                 >
                   <button
                     type="button"
-                    className="bt-faq-question"
+                    className="cf-faq-question"
                     onClick={() => setOpenIndex(isOpen ? -1 : idx)}
                     aria-expanded={isOpen}
                   >
-                    <span className="bt-faq-q-left">
+                    <span className="cf-faq-q-left">
                       <HelpCircle size={18} />
                       <span>{item.q}</span>
                     </span>
                     <ChevronDown
                       size={18}
-                      className={`bt-faq-chevron ${isOpen ? 'is-rotated' : ''}`}
+                      className={`cf-faq-chevron ${isOpen ? 'is-rotated' : ''}`}
                     />
                   </button>
                   {isOpen && (
-                    <div className="bt-faq-answer">
+                    <div className="cf-faq-answer">
                       <p>{item.a}</p>
                     </div>
                   )}
@@ -138,8 +138,8 @@ export default function FaqPage({ onShowToast }) {
           </div>
 
           {/* B2B / Direct Contact & Sample Request Box */}
-          <aside className="bt-wholesale-card">
-            <span className="bt-eyebrow bt-eyebrow--sand">
+          <aside className="cf-wholesale-card">
+            <span className="cf-eyebrow cf-eyebrow--sand">
               KURUMSAL TEDARİK &amp; İLETİŞİM
             </span>
             <h3>Kafeniz veya İşletmeniz İçin Numune &amp; Teklif Alın</h3>
@@ -150,7 +150,7 @@ export default function FaqPage({ onShowToast }) {
             </p>
 
             {formSent ? (
-              <div className="bt-wholesale-success bt-wholesale-success--stack">
+              <div className="cf-wholesale-success cf-wholesale-success--stack">
                 <CheckCircle2 size={26} />
                 <div>
                   <strong>WhatsApp Mesajınız Hazırlandı!</strong>
@@ -161,19 +161,19 @@ export default function FaqPage({ onShowToast }) {
                     butonla tek dokunuşta gönderebilirsiniz.
                   </span>
                 </div>
-                <div className="bt-wholesale-success__actions">
+                <div className="cf-wholesale-success__actions">
                   <a
                     href={lastWaUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="bt-btn bt-btn--whatsapp"
+                    className="cf-btn cf-btn--whatsapp"
                   >
                     <MessageCircle size={15} />
                     <span>WhatsApp&apos;ta Aç ({BRAND_CONFIG.displayPhone})</span>
                   </a>
                   <button
                     type="button"
-                    className="bt-btn bt-btn--ghost-light"
+                    className="cf-btn cf-btn--ghost-light"
                     onClick={() => {
                       setFormSent(false);
                       setBizName('');
@@ -186,7 +186,7 @@ export default function FaqPage({ onShowToast }) {
                 </div>
               </div>
             ) : (
-              <form className="bt-wholesale-form" onSubmit={handleSubmit}>
+              <form className="cf-wholesale-form" onSubmit={handleSubmit}>
                 <input
                   type="text"
                   required
@@ -216,11 +216,11 @@ export default function FaqPage({ onShowToast }) {
                   onChange={(e) => setDetails(e.target.value)}
                   placeholder="Şehir ve tahmini aylık ihtiyacınız (opsiyonel)..."
                 />
-                <button type="submit" className="bt-btn bt-btn--whatsapp">
+                <button type="submit" className="cf-btn cf-btn--whatsapp">
                   <MessageCircle size={16} />
                   <span>WhatsApp&apos;tan Teklif &amp; Katalog İste</span>
                 </button>
-                <small className="bt-form-direct-note">
+                <small className="cf-form-direct-note">
                   Mesajınız doğrudan {BRAND_CONFIG.displayPhone} WhatsApp
                   hattımıza iletilir.
                 </small>

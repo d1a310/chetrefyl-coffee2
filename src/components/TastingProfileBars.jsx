@@ -18,15 +18,15 @@ export default function TastingProfileBars({
   if (!profile) return null;
 
   return (
-    <div className={`bt-tasting ${compact ? 'is-compact' : ''}`}>
-      <div className="bt-tasting__grid">
+    <div className={`cf-tasting ${compact ? 'is-compact' : ''}`}>
+      <div className="cf-tasting__grid">
         {METRICS.map(({ key, label }) => {
           const val = Math.max(1, Math.min(5, profile[key] || 3));
           return (
-            <div key={key} className="bt-tasting__row">
-              <span className="bt-tasting__label">{label}</span>
+            <div key={key} className="cf-tasting__row">
+              <span className="cf-tasting__label">{label}</span>
               <span
-                className="bt-tasting__segs"
+                className="cf-tasting__segs"
                 aria-label={`${label} 5 üzerinden ${val}`}
               >
                 {[1, 2, 3, 4, 5].map((step) => (
@@ -42,9 +42,9 @@ export default function TastingProfileBars({
       </div>
 
       {!compact && brewMethods && brewMethods.length > 0 && (
-        <div className="bt-brew-tags">
+        <div className="cf-brew-tags">
           {brewMethods.map((method) => (
-            <span key={method} className="bt-brew-tag">
+            <span key={method} className="cf-brew-tag">
               {method}
             </span>
           ))}

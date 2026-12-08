@@ -26,15 +26,15 @@ export default function Navbar({
   };
 
   return (
-    <header className={`bt-navbar ${lightMode ? 'bt-navbar--light' : ''}`}>
-      <div className="bt-navbar__inner">
+    <header className={`cf-navbar ${lightMode ? 'cf-navbar--light' : ''}`}>
+      <div className="cf-navbar__inner">
         <BrandLogo
           variant={lightMode ? 'espresso' : 'cream'}
           size="nav"
           onClick={() => handleNav('home')}
         />
 
-        <nav className="bt-nav-links" aria-label="Ana Menü">
+        <nav className="cf-nav-links" aria-label="Ana Menü">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
@@ -47,10 +47,10 @@ export default function Navbar({
           ))}
         </nav>
 
-        <div className="bt-nav-actions">
+        <div className="cf-nav-actions">
           <button
             type="button"
-            className="bt-icon-pill bt-hide-sm"
+            className="cf-icon-pill cf-hide-sm"
             onClick={() => handleNav('pastalar')}
           >
             <Sparkles size={14} />
@@ -59,18 +59,18 @@ export default function Navbar({
 
           <button
             type="button"
-            className="bt-cart-btn"
+            className="cf-cart-btn"
             onClick={onOpenCart}
             aria-label={`Sepeti Aç (${cartCount} ürün)`}
           >
             <ShoppingBag size={16} />
             <span>Sepet</span>
-            <span className="bt-cart-badge">{cartCount}</span>
+            <span className="cf-cart-badge">{cartCount}</span>
           </button>
 
           <button
             type="button"
-            className="bt-mobile-toggle"
+            className="cf-mobile-toggle"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label="Menüyü Aç/Kapat"
           >
@@ -81,7 +81,7 @@ export default function Navbar({
 
       {/* Mobile Dropdown Navigation */}
       {mobileMenuOpen && (
-        <div className="bt-mobile-nav-sheet">
+        <div className="cf-mobile-nav-sheet">
           {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
@@ -98,13 +98,13 @@ export default function Navbar({
 
       {/* Floating Promo Pill on Home Hero Top-Right */}
       <div
-        className={`bt-new-in-wrap ${
+        className={`cf-new-in-wrap ${
           activePage !== 'home' || lightMode ? 'is-hidden' : ''
         }`}
       >
         <button
           type="button"
-          className="bt-new-in-pill"
+          className="cf-new-in-pill"
           onClick={() => handleNav('pastalar')}
         >
           <span>YENİ • 36 ÇEŞİT ARTISAN PASTA</span>

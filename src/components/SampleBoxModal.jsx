@@ -103,18 +103,18 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
 
   return (
     <div
-      className="bt-modal-backdrop"
+      className="cf-modal-backdrop"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="bt-sample-modal-title"
+      aria-labelledby="cf-sample-modal-title"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bt-modal-card">
+      <div className="cf-modal-card">
         <button
           type="button"
-          className="bt-modal-close"
+          className="cf-modal-close"
           onClick={onClose}
           aria-label="Kapat"
         >
@@ -122,23 +122,23 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
         </button>
 
         {submitted ? (
-          <div className="bt-modal-success">
-            <div className="bt-modal-success__icon">
+          <div className="cf-modal-success">
+            <div className="cf-modal-success__icon">
               <CheckCircle2 size={38} />
             </div>
-            <h3 id="bt-sample-modal-title">Tadım Kutusu Talebiniz Alındı!</h3>
+            <h3 id="cf-sample-modal-title">Tadım Kutusu Talebiniz Alındı!</h3>
             <p>
               <strong>{businessName}</strong> için seçtiğiniz numune paketi
               sıradaki taze kavrum gününe planlandı. Ekibimiz{' '}
               <strong>{phone}</strong> numarasından sizinle iletişime geçecektir.
             </p>
 
-            <div className="bt-modal-success__actions">
+            <div className="cf-modal-success__actions">
               <a
                 href={buildWhatsAppUrl(buildSampleWhatsAppMessage())}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bt-btn bt-btn--whatsapp"
+                className="cf-btn cf-btn--whatsapp"
               >
                 <MessageCircle size={17} />
                 <span>WhatsApp ile Hızlı Onayla</span>
@@ -146,7 +146,7 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
 
               <button
                 type="button"
-                className="bt-btn bt-btn--outline-dark"
+                className="cf-btn cf-btn--outline-dark"
                 onClick={handleResetAndClose}
               >
                 Kapat
@@ -155,12 +155,12 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
           </div>
         ) : (
           <>
-            <div className="bt-modal-head">
-              <span className="bt-eyebrow bt-eyebrow--mocha">
+            <div className="cf-modal-head">
+              <span className="cf-eyebrow cf-eyebrow--mocha">
                 <Gift size={13} style={{ verticalAlign: '-2px' }} /> HORECA • KAFE &amp;
                 OTEL TADIM PROGRAMI
               </span>
-              <h3 id="bt-sample-modal-title">
+              <h3 id="cf-sample-modal-title">
                 Ücretsiz Tadım &amp; Numune Kutusu İste
               </h3>
               <p>
@@ -170,20 +170,20 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
               </p>
             </div>
 
-            <form className="bt-modal-form" onSubmit={handleSubmit}>
-              <div className="bt-form-group">
+            <form className="cf-modal-form" onSubmit={handleSubmit}>
+              <div className="cf-form-group">
                 <label>Kutuda Neler Olsun?</label>
-                <div className="bt-sample-checks">
+                <div className="cf-sample-checks">
                   {SAMPLE_OPTIONS.map((opt) => {
                     const active = selectedSamples.includes(opt.id);
                     return (
                       <button
                         key={opt.id}
                         type="button"
-                        className={`bt-sample-check ${active ? 'is-active' : ''}`}
+                        className={`cf-sample-check ${active ? 'is-active' : ''}`}
                         onClick={() => toggleSample(opt.id)}
                       >
-                        <span className="bt-sample-check__box">
+                        <span className="cf-sample-check__box">
                           {active && <Check size={12} />}
                         </span>
                         <span>{opt.label}</span>
@@ -193,11 +193,11 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                 </div>
               </div>
 
-              <div className="bt-form-row-2">
-                <div className="bt-form-group">
-                  <label htmlFor="bt-sample-biz">İşletme / Kafe Adı</label>
+              <div className="cf-form-row-2">
+                <div className="cf-form-group">
+                  <label htmlFor="cf-sample-biz">İşletme / Kafe Adı</label>
                   <input
-                    id="bt-sample-biz"
+                    id="cf-sample-biz"
                     type="text"
                     placeholder="Örn. Roast Lab Coffee"
                     value={businessName}
@@ -205,10 +205,10 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                     required
                   />
                 </div>
-                <div className="bt-form-group">
-                  <label htmlFor="bt-sample-name">Yetkili Ad Soyad</label>
+                <div className="cf-form-group">
+                  <label htmlFor="cf-sample-name">Yetkili Ad Soyad</label>
                   <input
-                    id="bt-sample-name"
+                    id="cf-sample-name"
                     type="text"
                     placeholder="Örn. Emre Kaya"
                     value={contactName}
@@ -217,11 +217,11 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                 </div>
               </div>
 
-              <div className="bt-form-row-2">
-                <div className="bt-form-group">
-                  <label htmlFor="bt-sample-phone">Telefon</label>
+              <div className="cf-form-row-2">
+                <div className="cf-form-group">
+                  <label htmlFor="cf-sample-phone">Telefon</label>
                   <input
-                    id="bt-sample-phone"
+                    id="cf-sample-phone"
                     type="tel"
                     placeholder="05XX XXX XX XX"
                     value={phone}
@@ -229,10 +229,10 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                     required
                   />
                 </div>
-                <div className="bt-form-group">
-                  <label htmlFor="bt-sample-city">Şehir / İlçe</label>
+                <div className="cf-form-group">
+                  <label htmlFor="cf-sample-city">Şehir / İlçe</label>
                   <input
-                    id="bt-sample-city"
+                    id="cf-sample-city"
                     type="text"
                     placeholder="Örn. İstanbul / Kadıköy"
                     value={city}
@@ -241,12 +241,12 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                 </div>
               </div>
 
-              <div className="bt-modal-actions bt-modal-actions--single">
-                <button type="submit" className="bt-btn bt-btn--whatsapp bt-submit-full">
+              <div className="cf-modal-actions cf-modal-actions--single">
+                <button type="submit" className="cf-btn cf-btn--whatsapp cf-submit-full">
                   <MessageCircle size={16} />
                   <span>WhatsApp&apos;tan Ücretsiz Tadım Kutusu İste</span>
                 </button>
-                <small className="bt-form-direct-note bt-form-direct-note--dark">
+                <small className="cf-form-direct-note cf-form-direct-note--dark">
                   Talebiniz doğrudan {BRAND_CONFIG.displayPhone} WhatsApp hattımıza
                   hazır mesaj olarak açılır.
                 </small>

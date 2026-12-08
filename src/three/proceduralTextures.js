@@ -123,7 +123,7 @@ export function createCinematicCoffeeEnvironment(renderer) {
   addLightPanel(7.5, 9.5, [5.0, 2.4, 0.85], [-8.8, 3.8, -8.4]);
   // Soft overhead crown scrim
   addLightPanel(11.5, 7.5, [3.8, 3.3, 2.7], [0, 13.5, 1.2]);
-  // Subtle warm tabletop bounce
+  // Subtle warm tabletop indirect reflection
   addLightPanel(18, 18, [0.82, 0.46, 0.22], [0, -11.5, 0]);
 
   const envRT = pmrem.fromScene(envScene, 0.024);

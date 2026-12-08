@@ -20,12 +20,12 @@ export default function AboutPage({ onNavigate }) {
   };
 
   return (
-    <section className="bt-about-page bt-page-top-pad">
-      <div className="bt-container">
+    <section className="cf-about-page cf-page-top-pad">
+      <div className="cf-container">
         {/* Editorial Manifesto Hero */}
-        <div className="bt-about-hero">
-          <div className="bt-about-hero__copy">
-            <span className="bt-eyebrow bt-eyebrow--mocha">
+        <div className="cf-about-hero">
+          <div className="cf-about-hero__copy">
+            <span className="cf-eyebrow cf-eyebrow--mocha">
               HAKKIMIZDA • CHETREFYL HİKAYESİ
             </span>
             <h1>
@@ -47,7 +47,7 @@ export default function AboutPage({ onNavigate }) {
               tutkunlarına tek çatı altında kusursuz standart sunuyoruz.
             </p>
 
-            <div className="bt-about-metrics">
+            <div className="cf-about-metrics">
               <div>
                 <strong>12+</strong>
                 <span>Yöresel Kahve Ülkesi</span>
@@ -68,7 +68,7 @@ export default function AboutPage({ onNavigate }) {
           </div>
 
           {/* Live GOLDEN Coffee Roaster Video Card */}
-          <div className="bt-about-video-card">
+          <div className="cf-about-video-card">
             <video
               ref={videoRef}
               src="/media/roaster-live.mp4"
@@ -77,16 +77,16 @@ export default function AboutPage({ onNavigate }) {
               muted
               playsInline
               preload="metadata"
-              className="bt-roaster-video"
+              className="cf-roaster-video"
             />
-            <div className="bt-video-overlay">
+            <div className="cf-video-overlay">
               <div>
-                <span className="bt-live-dot" />
+                <span className="cf-live-dot" />
                 <strong>CANLI ATÖLYE • GOLDEN TAMBUR SOĞUTMA</strong>
               </div>
               <button
                 type="button"
-                className="bt-sound-btn"
+                className="cf-sound-btn"
                 onClick={toggleSound}
               >
                 {muted ? <VolumeX size={16} /> : <Volume2 size={16} />}
@@ -97,9 +97,9 @@ export default function AboutPage({ onNavigate }) {
         </div>
 
         {/* Real Roastery, Quality Lab & Barista Portrait-Aware Gallery Grid */}
-        <div className="bt-about-bento">
-          <figure className="bt-bento-card">
-            <div className="bt-bento-card__media">
+        <div className="cf-about-bento">
+          <figure className="cf-bento-card">
+            <div className="cf-bento-card__media">
               <img
                 src="/media/roaster-front.jpg"
                 alt="Chetrefyl GOLDEN Endüstriyel Kahve Kavurma Makinesi"
@@ -117,8 +117,8 @@ export default function AboutPage({ onNavigate }) {
             </figcaption>
           </figure>
 
-          <figure className="bt-bento-card">
-            <div className="bt-bento-card__media">
+          <figure className="cf-bento-card">
+            <div className="cf-bento-card__media">
               <img
                 src="/media/roaster-plc.jpg"
                 alt="PLC Kavrum Profil Ekranı ve Renk Ölçüm Kiti"
@@ -136,8 +136,8 @@ export default function AboutPage({ onNavigate }) {
             </figcaption>
           </figure>
 
-          <figure className="bt-bento-card">
-            <div className="bt-bento-card__media">
+          <figure className="cf-bento-card">
+            <div className="cf-bento-card__media">
               <img
                 src="/media/latte-team.jpg"
                 alt="Chetrefyl Barista Kalite Kontrol ve Tadım"
@@ -155,8 +155,8 @@ export default function AboutPage({ onNavigate }) {
             </figcaption>
           </figure>
 
-          <figure className="bt-bento-card">
-            <div className="bt-bento-card__media">
+          <figure className="cf-bento-card">
+            <div className="cf-bento-card__media">
               <img
                 src="/media/cakes-hero.jpg"
                 alt="Chetrefyl Artisan Pasta ve Cheesecake Üretimi"
@@ -176,8 +176,8 @@ export default function AboutPage({ onNavigate }) {
         </div>
 
         {/* Three Production Pillars */}
-        <div className="bt-pillars-grid">
-          <div className="bt-pillar-box">
+        <div className="cf-pillars-grid">
+          <div className="cf-pillar-box">
             <Flame size={24} />
             <h3>01 • Bilimsel Kavrum Disiplini</h3>
             <p>
@@ -195,7 +195,7 @@ export default function AboutPage({ onNavigate }) {
             </ul>
           </div>
 
-          <div className="bt-pillar-box">
+          <div className="cf-pillar-box">
             <Snowflake size={24} />
             <h3>02 • Sıfır Fire Donuk Pasta</h3>
             <p>
@@ -213,7 +213,7 @@ export default function AboutPage({ onNavigate }) {
             </ul>
           </div>
 
-          <div className="bt-pillar-box">
+          <div className="cf-pillar-box">
             <Award size={24} />
             <h3>03 • Tek Noktadan Kafe Tedariki</h3>
             <p>
@@ -233,7 +233,7 @@ export default function AboutPage({ onNavigate }) {
         </div>
 
         {/* Bottom CTA Strip */}
-        <div className="bt-about-cta-strip">
+        <div className="cf-about-cta-strip">
           <div>
             <h2>Ürünlerimizi ve Güncel Fiyatlarımızı Hemen İnceleyin.</h2>
             <p>
@@ -241,10 +241,10 @@ export default function AboutPage({ onNavigate }) {
               toptan tedarik planlayın.
             </p>
           </div>
-          <div className="bt-cta-row">
+          <div className="cf-cta-row">
             <button
               type="button"
-              className="bt-btn bt-btn--cream"
+              className="cf-btn cf-btn--cream"
               onClick={() => onNavigate('kahve')}
             >
               <span>Kahve &amp; Barista Kataloğu</span>
@@ -252,7 +252,7 @@ export default function AboutPage({ onNavigate }) {
             </button>
             <button
               type="button"
-              className="bt-btn bt-btn--ghost-light"
+              className="cf-btn cf-btn--ghost-light"
               onClick={() => onNavigate('pastalar')}
             >
               <span>Artisan Pastalar</span>

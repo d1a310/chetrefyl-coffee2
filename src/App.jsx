@@ -423,7 +423,7 @@ export default function App() {
   const isIntroLocked = introPhase === 'hold' || introPhase === 'drop';
 
   return (
-    <div className={`bt-app ${isIntroLocked ? 'is-intro-active' : ''}`}>
+    <div className={`cf-app ${isIntroLocked ? 'is-intro-active' : ''}`}>
       <PuffySvgFilters />
 
       {introPhase !== 'done' && (
@@ -503,9 +503,9 @@ export default function App() {
         {activePage === 'sss' && <FaqPage onShowToast={showToast} />}
       </main>
 
-      <footer className="bt-footer">
-        <div className="bt-container bt-footer__grid">
-          <div className="bt-footer__brand">
+      <footer className="cf-footer">
+        <div className="cf-container cf-footer__grid">
+          <div className="cf-footer__brand">
             <BrandLogo
               variant="cream"
               size="footer"
@@ -611,7 +611,7 @@ export default function App() {
           </div>
         </div>
 
-        <div className="bt-container bt-footer__bottom">
+        <div className="cf-container cf-footer__bottom">
           <span>© 2026 chetrefyl©. Tüm hakları saklıdır.</span>
           <span>Larante Coffee &amp; Gastro Cake Resmi Üretim ve Satış Platformu</span>
         </div>
@@ -634,7 +634,7 @@ export default function App() {
       />
 
       {toastText && (
-        <div className="bt-toast" role="status">
+        <div className="cf-toast" role="status">
           <span>{toastText}</span>
         </div>
       )}

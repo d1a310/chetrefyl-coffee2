@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Plus, Play, CakeSlice, RotateCcw } from 'lucide-react';
-import BounceSceneCanvas from '../three/BounceSceneCanvas';
+import ChetrefylSceneCanvas from '../three/ChetrefylSceneCanvas';
 
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const bandOpacity = (p, inStart, inEnd, outStart, outEnd) => {
@@ -70,7 +70,7 @@ export default function ScrollStoryStage({
 
       const act3BgOpacity = clamp01((p - 0.6) / 0.08);
       const act3FgOpacity = p >= 0.62 ? clamp01((p - 0.62) / 0.08) : 0;
-      const act3BounceWordOpacity = p >= 0.81 ? clamp01((p - 0.81) / 0.1) : 0;
+      const act3ClimaxWordOpacity = p >= 0.81 ? clamp01((p - 0.81) / 0.1) : 0;
 
       if (puffyHeroRef.current) {
         // Pure translate3d (no dynamic scale) so GPU caches the 3D balloon filter texture with 0 lag!
@@ -90,8 +90,8 @@ export default function ScrollStoryStage({
         act3BgRef.current.style.opacity = String(act3BgOpacity);
       }
       if (puffyClimaxRef.current) {
-        puffyClimaxRef.current.style.opacity = String(act3BounceWordOpacity);
-        puffyClimaxRef.current.style.transform = `translate3d(0, ${(1 - act3BounceWordOpacity) * (isCompactViewport ? 36 : 65)}px, 0)`;
+        puffyClimaxRef.current.style.opacity = String(act3ClimaxWordOpacity);
+        puffyClimaxRef.current.style.transform = `translate3d(0, ${(1 - act3ClimaxWordOpacity) * (isCompactViewport ? 36 : 65)}px, 0)`;
       }
       if (act1FgRef.current) {
         act1FgRef.current.style.opacity = String(act1FgOpacity);
@@ -112,10 +112,10 @@ export default function ScrollStoryStage({
           act3FgOpacity > 0.35 ? 'auto' : 'none';
       }
       if (quickCardRef.current) {
-        quickCardRef.current.style.opacity = String(act3BounceWordOpacity);
-        quickCardRef.current.style.transform = `translate3d(0, ${(1 - act3BounceWordOpacity) * 24}px, 0)`;
+        quickCardRef.current.style.opacity = String(act3ClimaxWordOpacity);
+        quickCardRef.current.style.transform = `translate3d(0, ${(1 - act3ClimaxWordOpacity) * 24}px, 0)`;
         quickCardRef.current.style.pointerEvents =
-          act3BounceWordOpacity > 0.5 ? 'auto' : 'none';
+          act3ClimaxWordOpacity > 0.5 ? 'auto' : 'none';
       }
 
       const nextStep = p < 0.27 ? 0 : p < 0.62 ? 1 : p < 0.83 ? 2 : 3;
@@ -137,14 +137,14 @@ export default function ScrollStoryStage({
   return (
     <section
       ref={stageRef}
-      className="bt-story-container"
+      className="cf-story-container"
       aria-label="Chetrefyl 3B Kahve Yolculuğu"
     >
-      <div className={`bt-sticky-viewport ${isStoryEnded ? 'is-ended' : ''}`}>
+      <div className={`cf-sticky-viewport ${isStoryEnded ? 'is-ended' : ''}`}>
         {/* ACT 1 BACKDROP */}
-        <div className="bt-backdrop bt-backdrop--act1">
-          <div ref={puffyHeroRef} className="bt-puffy-hero-wrap">
-            <div className="bt-puffy-text bt-puffy-text--cream">
+        <div className="cf-backdrop cf-backdrop--act1">
+          <div ref={puffyHeroRef} className="cf-puffy-hero-wrap">
+            <div className="cf-puffy-text cf-puffy-text--cream">
               <span>CHETREFYL</span>
               <span>ROASTERY</span>
             </div>
@@ -154,11 +154,11 @@ export default function ScrollStoryStage({
         {/* ACT 2 BACKDROP */}
         <div
           ref={act2BgRef}
-          className="bt-backdrop bt-backdrop--act2"
+          className="cf-backdrop cf-backdrop--act2"
           style={{ opacity: 0 }}
         >
           <svg
-            className="bt-editorial-wave-svg bt-editorial-wave-svg--desktop"
+            className="cf-editorial-wave-svg cf-editorial-wave-svg--desktop"
             viewBox="0 0 1440 900"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -174,7 +174,7 @@ export default function ScrollStoryStage({
             />
           </svg>
           <svg
-            className="bt-editorial-wave-svg bt-editorial-wave-svg--mobile"
+            className="cf-editorial-wave-svg cf-editorial-wave-svg--mobile"
             viewBox="0 0 430 932"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -190,10 +190,10 @@ export default function ScrollStoryStage({
             />
           </svg>
 
-          <div ref={num01Ref} className="bt-giant-num bt-giant-num--01">
+          <div ref={num01Ref} className="cf-giant-num cf-giant-num--01">
             01
           </div>
-          <div ref={num02Ref} className="bt-giant-num bt-giant-num--02">
+          <div ref={num02Ref} className="cf-giant-num cf-giant-num--02">
             02
           </div>
         </div>
@@ -201,11 +201,11 @@ export default function ScrollStoryStage({
         {/* ACT 3 BACKDROP */}
         <div
           ref={act3BgRef}
-          className="bt-backdrop bt-backdrop--act3"
+          className="cf-backdrop cf-backdrop--act3"
           style={{ opacity: 0 }}
         >
           <svg
-            className="bt-editorial-wave-svg bt-editorial-wave-svg--desktop"
+            className="cf-editorial-wave-svg cf-editorial-wave-svg--desktop"
             viewBox="0 0 1440 900"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -217,7 +217,7 @@ export default function ScrollStoryStage({
             />
           </svg>
           <svg
-            className="bt-editorial-wave-svg bt-editorial-wave-svg--mobile"
+            className="cf-editorial-wave-svg cf-editorial-wave-svg--mobile"
             viewBox="0 0 430 932"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -229,21 +229,21 @@ export default function ScrollStoryStage({
             />
           </svg>
 
-          <div className="bt-giant-num bt-giant-num--03">03</div>
+          <div className="cf-giant-num cf-giant-num--03">03</div>
 
           <div
             ref={puffyClimaxRef}
-            className="bt-puffy-bounce-climax"
+            className="cf-puffy-climax"
             style={{ opacity: 0 }}
           >
-            <div className="bt-puffy-text bt-puffy-text--mocha">
+            <div className="cf-puffy-text cf-puffy-text--mocha">
               <span>CHETREFYL</span>
             </div>
           </div>
         </div>
 
         {/* REAL-TIME 3D WEBGL COFFEE SCENE (Pauses GPU automatically when off-screen!) */}
-        <BounceSceneCanvas
+        <ChetrefylSceneCanvas
           scrollProgressRef={scrollProgressRef}
           active={isActivePage && !isStoryEnded}
           introPhase={introPhase}
@@ -253,32 +253,32 @@ export default function ScrollStoryStage({
         />
 
         {/* FOREGROUND ACT 1: HERO */}
-        <div ref={act1FgRef} className="bt-fg-panel bt-fg-panel--act1">
-          <div className="bt-editorial-left">
-            <span className="bt-eyebrow">
+        <div ref={act1FgRef} className="cf-fg-panel cf-fg-panel--act1">
+          <div className="cf-editorial-left">
+            <span className="cf-eyebrow">
               CHETREFYL KAVRUM EVİ & ARTISAN PATISSERIE
             </span>
-            <h1 className="bt-display-title">
+            <h1 className="cf-display-title">
               İŞLER
               <br />
               ÇETREFİLLEŞTİ Mİ?
             </h1>
-            <p className="bt-lead">
+            <p className="cf-lead">
               Kendi atölyemizde taze kavurduğumuz %100 nitelikli kahve
               harmanları, şef işi donuk pastalar ve barista soslarıyla günün
               düğümünü tek yudumda çöz. Aşağı kaydır ve yolculuğu izle.
             </p>
-            <div className="bt-cta-row">
+            <div className="cf-cta-row">
               <button
                 type="button"
-                className="bt-btn bt-btn--dark"
+                className="cf-btn cf-btn--dark"
                 onClick={() => onNavigate('kahve')}
               >
                 Kahve & Barista
               </button>
               <button
                 type="button"
-                className="bt-btn bt-btn--cream"
+                className="cf-btn cf-btn--cream"
                 onClick={() => onNavigate('pastalar')}
               >
                 <CakeSlice size={15} />
@@ -286,7 +286,7 @@ export default function ScrollStoryStage({
               </button>
               <button
                 type="button"
-                className="bt-btn bt-btn--ghost-light"
+                className="cf-btn cf-btn--ghost-light"
                 onClick={onAutoPlayTour}
               >
                 <Play size={14} />
@@ -294,7 +294,7 @@ export default function ScrollStoryStage({
               </button>
               <button
                 type="button"
-                className="bt-btn bt-btn--ghost-light bt-btn--icon-only"
+                className="cf-btn cf-btn--ghost-light cf-btn--icon-only"
                 onClick={onReplayIntro}
                 title="3D Açılışı Tekrar İzle"
                 aria-label="3D Açılışı Tekrar İzle"
@@ -306,7 +306,7 @@ export default function ScrollStoryStage({
 
           <button
             type="button"
-            className="bt-podium-story-tag"
+            className="cf-podium-story-tag"
             onClick={() => onNavigate('hakkimizda')}
           >
             <span>Kavurma Atölyemiz</span>
@@ -317,22 +317,22 @@ export default function ScrollStoryStage({
         {/* FOREGROUND ACT 2: GRINDER */}
         <div
           ref={act2FgRef}
-          className="bt-fg-panel bt-fg-panel--act2"
+          className="cf-fg-panel cf-fg-panel--act2"
           style={{ opacity: 0, pointerEvents: 'none' }}
         >
-          <div className="bt-editorial-left bt-editorial-left--compact">
-            <span className="bt-eyebrow bt-eyebrow--sand">
+          <div className="cf-editorial-left cf-editorial-left--compact">
+            <span className="cf-eyebrow cf-eyebrow--sand">
               ADIM 01 — 02 • HASSAS KAVRUM & ÖĞÜTME
             </span>
-            <h2 className="bt-display-title bt-display-title--md">
+            <h2 className="cf-display-title cf-display-title--md">
               BİRAZ KAOS.
               <br />
               KUSURSUZ DENGE.
             </h2>
-            <div className="bt-cta-row">
+            <div className="cf-cta-row">
               <button
                 type="button"
-                className="bt-btn bt-btn--cream"
+                className="cf-btn cf-btn--cream"
                 onClick={() => onNavigate('kahve')}
               >
                 Harmanları İncele
@@ -340,8 +340,8 @@ export default function ScrollStoryStage({
             </div>
           </div>
 
-          <div className="bt-spec-note bt-spec-note--dark">
-            <span className="bt-spec-note__idx">02</span>
+          <div className="cf-spec-note cf-spec-note--dark">
+            <span className="cf-spec-note__idx">02</span>
             <h4>PLC Kontrollü Taze Kavrum</h4>
             <p>
               Cappadocia, Kanesh ve Lusso imza harmanlarımızla 12 farklı yöresel
@@ -354,22 +354,22 @@ export default function ScrollStoryStage({
         {/* FOREGROUND ACT 3: POUR & CLIMAX */}
         <div
           ref={act3FgRef}
-          className="bt-fg-panel bt-fg-panel--act3"
+          className="cf-fg-panel cf-fg-panel--act3"
           style={{ opacity: 0, pointerEvents: 'none' }}
         >
-          <div className="bt-editorial-left bt-editorial-left--compact">
-            <span className="bt-eyebrow bt-eyebrow--sand">
+          <div className="cf-editorial-left cf-editorial-left--compact">
+            <span className="cf-eyebrow cf-eyebrow--sand">
               ADIM 03 • KUSURSUZ FİNCAN & TATLI EŞLİĞİ
             </span>
-            <h2 className="bt-display-title bt-display-title--md">
+            <h2 className="cf-display-title cf-display-title--md">
               DÜĞÜM ÇÖZÜLDÜ.
               <br />
               KEYFİN YERİNDE.
             </h2>
-            <div className="bt-cta-row">
+            <div className="cf-cta-row">
               <button
                 type="button"
-                className="bt-btn bt-btn--cream"
+                className="cf-btn cf-btn--cream"
                 onClick={() => onNavigate('pastalar')}
               >
                 Kahve Yanı Pastaları Gör
@@ -377,8 +377,8 @@ export default function ScrollStoryStage({
             </div>
           </div>
 
-          <div className="bt-spec-note bt-spec-note--dark">
-            <span className="bt-spec-note__idx">03</span>
+          <div className="cf-spec-note cf-spec-note--dark">
+            <span className="cf-spec-note__idx">03</span>
             <h4>Kaplan Desenli Altın Krema</h4>
             <p>
               Yoğun gövdeli Cappadocia Blend espresso ve yanında +4°C&apos;de 72
@@ -390,11 +390,11 @@ export default function ScrollStoryStage({
           {/* Quick-Add Floating Product Pill during Climax */}
           <div
             ref={quickCardRef}
-            className="bt-climax-quickcard"
+            className="cf-climax-quickcard"
             style={{ opacity: 0, pointerEvents: 'none' }}
           >
             <div>
-              <span className="bt-climax-quickcard__tag">
+              <span className="cf-climax-quickcard__tag">
                 İMZA ESPRESSO HARMANI
               </span>
               <strong>Cappadocia Blend Espresso</strong>
@@ -402,7 +402,7 @@ export default function ScrollStoryStage({
             </div>
             <button
               type="button"
-              className="bt-quick-plus-btn"
+              className="cf-quick-plus-btn"
               onClick={onQuickAddHeroBlend}
               title="Sepete Hızlı Ekle"
             >
@@ -413,7 +413,7 @@ export default function ScrollStoryStage({
         </div>
 
         {/* RIGHT-SIDE INTERACTIVE STAGE TIMELINE HUD */}
-        <aside className="bt-stage-hud" aria-label="Sahne Geçişleri">
+        <aside className="cf-stage-hud" aria-label="Sahne Geçişleri">
           {[
             { label: '01 Çekirdek', target: 0 },
             { label: '02 Öğütme', target: 0.42 },
@@ -423,13 +423,13 @@ export default function ScrollStoryStage({
             <button
               key={item.label}
               type="button"
-              className={`bt-hud-dot ${activeStep === idx ? 'is-active' : ''} ${
+              className={`cf-hud-dot ${activeStep === idx ? 'is-active' : ''} ${
                 darkHudInk ? 'is-dark-ink' : ''
               }`}
               onClick={() => onJumpToStage(item.target)}
             >
-              <span className="bt-hud-dot__label">{item.label}</span>
-              <span className="bt-hud-dot__pip" />
+              <span className="cf-hud-dot__label">{item.label}</span>
+              <span className="cf-hud-dot__pip" />
             </button>
           ))}
         </aside>

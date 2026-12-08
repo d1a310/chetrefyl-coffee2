@@ -32,7 +32,7 @@ function enableStudioShadows(object3D) {
   });
 }
 
-export default function BounceSceneCanvas({
+export default function ChetrefylSceneCanvas({
   scrollProgressRef,
   active = true,
   introPhase = 'hold',
@@ -275,9 +275,9 @@ export default function BounceSceneCanvas({
         hx += hx >= 0.22 ? 0.55 : -0.55;
       }
 
-      const bounceAngle = (i / BEAN_COUNT) * Math.PI * 2 * 2.0 + i * 0.37;
-      const bounceRad = 0.98 + (((i * 13) % 19) / 19) * 1.95;
-      let bxB = 0.18 + Math.cos(bounceAngle) * bounceRad;
+      const climaxAngle = (i / BEAN_COUNT) * Math.PI * 2 * 2.0 + i * 0.37;
+      const climaxRad = 0.98 + (((i * 13) % 19) / 19) * 1.95;
+      let bxB = 0.18 + Math.cos(climaxAngle) * climaxRad;
       let byB = -0.35 + ((((i * 7) % 17) / 17) - 0.42) * 2.15;
       let bzB = ((((i * 11) % 13) / 13) - 0.5) * 1.9;
       // Carve a crystal-clear studio sightline corridor right around the sweeping upper-left espresso veil!
@@ -302,7 +302,7 @@ export default function BounceSceneCanvas({
           elev * 1.15 + 0.25,
           Math.sin(angle) * burstRadius * 0.75
         ),
-        bouncePos: new THREE.Vector3(bxB, byB, bzB),
+        climaxPos: new THREE.Vector3(bxB, byB, bzB),
         rotSpeed: new THREE.Vector3(
           0.26 + (i % 5) * 0.14,
           0.32 + (i % 4) * 0.16,
@@ -585,12 +585,12 @@ export default function BounceSceneCanvas({
         // ACT 2 ('impact'): Heavy sink into circular cream bouclé cushion + damped memory-foam rebound!
         const tImp = dropElapsed - DROP_DURATION;
         const decay = Math.exp(-tImp * 3.4);
-        const bounceWave = -Math.sin(tImp * 8.2) * decay;
-        dropYOffset = bounceWave * 0.24;
-        dropPitchExtra = bounceWave * 0.12;
-        dropRollExtra = -bounceWave * 0.08;
+        const reboundWave = -Math.sin(tImp * 8.2) * decay;
+        dropYOffset = reboundWave * 0.24;
+        dropPitchExtra = reboundWave * 0.12;
+        dropRollExtra = -reboundWave * 0.08;
 
-        const extraCompression = Math.max(0, -bounceWave) * 0.28;
+        const extraCompression = Math.max(0, -reboundWave) * 0.28;
         cushionIndent = 0.2 + extraCompression;
         cushionSquashY = 1.0 - extraCompression * 0.65;
         cushionSpreadXZ = 1.0 + extraCompression * 0.28;
@@ -933,7 +933,7 @@ export default function BounceSceneCanvas({
       }
       if (cupStage.stageGroup.visible) {
         const stageEnterT = smoothstep(0.58, 0.69, p);
-        const bounceT = smoothstep(0.82, 0.93, p);
+        const climaxT = smoothstep(0.82, 0.93, p);
 
         const stageY = lerp(
           -4.2,
@@ -944,38 +944,38 @@ export default function BounceSceneCanvas({
         const cupStageX =
           rightOffset +
           (isPortraitPhone
-            ? bounceT * 0.28
+            ? climaxT * 0.28
             : isMobile
-            ? bounceT * 0.22
-            : bounceT * 0.16);
+            ? climaxT * 0.22
+            : climaxT * 0.16);
         cupStage.stageGroup.scale.setScalar(cupScale);
         cupStage.stageGroup.position.set(cupStageX, stageY, 0.12);
         cupStage.stageGroup.rotation.y = pointer.x * 0.1;
 
-        cupStage.podiumGroup.position.y = lerp(0, -0.24, bounceT);
+        cupStage.podiumGroup.position.y = lerp(0, -0.24, climaxT);
 
         const anticipationDip =
           Math.sin(smoothstep(0.79, 0.83, p) * Math.PI) * -0.075;
-        const floatWave = Math.sin(elapsed * 2.6) * 0.055 * bounceT;
+        const floatWave = Math.sin(elapsed * 2.6) * 0.055 * climaxT;
         const cupLocalY =
           0.06 +
           anticipationDip +
-          bounceT * (isPortraitPhone ? 1.08 : 1.24) +
+          climaxT * (isPortraitPhone ? 1.08 : 1.24) +
           floatWave;
 
         cupStage.cupGroup.position.set(0, cupLocalY, 0);
         // Gentle tilt forward-left (away from +X handle) with subtle living sway
-        const swayX = Math.sin(elapsed * 1.9) * 0.032 * bounceT;
-        const swayZ = Math.cos(elapsed * 1.65) * 0.036 * bounceT;
+        const swayX = Math.sin(elapsed * 1.9) * 0.032 * climaxT;
+        const swayZ = Math.cos(elapsed * 1.65) * 0.036 * climaxT;
         cupStage.cupGroup.rotation.set(
-          bounceT * 0.31 + swayX + pointer.y * 0.05,
-          lerp(-0.18, -0.24, bounceT) + Math.sin(elapsed * 1.35) * 0.035 * bounceT,
-          bounceT * 0.3 + swayZ
+          climaxT * 0.31 + swayX + pointer.y * 0.05,
+          lerp(-0.18, -0.24, climaxT) + Math.sin(elapsed * 1.35) * 0.035 * climaxT,
+          climaxT * 0.3 + swayZ
         );
 
-        const shadowScale = lerp(1.0, 0.5, bounceT);
+        const shadowScale = lerp(1.0, 0.5, climaxT);
         cupStage.cupShadow.scale.setScalar(shadowScale);
-        cupStage.cupShadowMat.opacity = lerp(0.78, 0.22, bounceT);
+        cupStage.cupShadowMat.opacity = lerp(0.78, 0.22, climaxT);
 
         const fillT = smoothstep(0.66, 0.82, p);
         const pourOn =
@@ -997,16 +997,16 @@ export default function BounceSceneCanvas({
         slosh.tz += slosh.vz * dt;
         const sloshEnergy = Math.min(
           1.2,
-          Math.hypot(slosh.vx, slosh.vz) * 0.45 + bounceT * 0.32
+          Math.hypot(slosh.vx, slosh.vz) * 0.45 + climaxT * 0.32
         );
 
-        const liquidLevel = lerp(0.4, 0.945, fillT) + bounceT * 0.045;
+        const liquidLevel = lerp(0.4, 0.945, fillT) + climaxT * 0.045;
         const maxLipH = liquidLevel + Math.hypot(slosh.tx, slosh.tz) * 0.795;
         const overRim = Math.max(0, maxLipH - 1.112);
 
         // Wet lip & crawling porcelain drips grow organically whenever liquid brims over!
-        if (overRim > 0.002 || bounceT > 0.45) {
-          const targetWet = Math.min(1, Math.max(bounceT * 1.1, overRim * 16));
+        if (overRim > 0.002 || climaxT > 0.45) {
+          const targetWet = Math.min(1, Math.max(climaxT * 1.1, overRim * 16));
           slosh.wet += (targetWet - slosh.wet) * Math.min(1, dt * 6.5);
           slosh.dripGrow = Math.min(1, slosh.dripGrow + dt * 0.62);
         } else {
@@ -1027,11 +1027,11 @@ export default function BounceSceneCanvas({
         cupStage.liquidUniforms.uSplashGrow.value = splashGrow;
 
         // Restrained backlit cognac glow behind thin liquid + crisp pure-white studio window catchlight!
-        const glowMix = Math.max(pourOn * 0.55, bounceT);
+        const glowMix = Math.max(pourOn * 0.55, climaxT);
         splashBackLight.intensity = glowMix * 1.45;
         splashBackLight.position.set(rightOffset - 0.85, 0.92, -1.25);
         splashSpecLight.color.set('#ffffff');
-        splashSpecLight.intensity = bounceT * 2.15;
+        splashSpecLight.intensity = climaxT * 2.15;
         splashSpecLight.position.set(rightOffset - 1.65, 2.65, 2.75);
 
         cupStage.rimOverflowMesh.visible = slosh.wet > 0.01;
@@ -1071,7 +1071,7 @@ export default function BounceSceneCanvas({
             st.sprite.position.set(curlX, 0.08 + life * 1.35, curlZ);
             st.sprite.scale.setScalar(0.42 + life * 0.95);
             st.mat.rotation = elapsed * st.spin;
-            const crownClearFactor = 1.0 - bounceT * 0.3;
+            const crownClearFactor = 1.0 - climaxT * 0.3;
             st.mat.opacity =
               steamStrength *
               Math.sin(life * Math.PI) *
@@ -1227,7 +1227,7 @@ export default function BounceSceneCanvas({
 
       // 4. MASTER 80 INSTANCED BEANS CHOREOGRAPHY
       const burstOutT = smoothstep(0.12, 0.24, p);
-      const bounceCloudT = smoothstep(0.82, 0.93, p);
+      const climaxCloudT = smoothstep(0.82, 0.93, p);
       const hopperTargetX = grinder.root.position.x;
       const hopperTargetY = grinder.root.position.y + 2.52 * grinderScale;
 
@@ -1281,9 +1281,9 @@ export default function BounceSceneCanvas({
           if (b.isAmbientHero && p < 0.12) {
             const macroLiftY = (1 - activeCrane) * 2.02 * heroStageScale;
             const macroSpread = 1 + (1 - activeCrane) * 0.22;
-            const sympBounce = impactPuff * 0.26 * (1 + (i % 3) * 0.28);
+            const sympRebound = impactPuff * 0.26 * (1 + (i % 3) * 0.28);
             dummy.position.x = (dummy.position.x - rightOffset) * macroSpread + lerp(0, rightOffset, activeCrane);
-            dummy.position.y += macroLiftY + sympBounce;
+            dummy.position.y += macroLiftY + sympRebound;
             dummy.rotation.set(
               0.22 + Math.sin(elapsed * 0.7 + b.phase) * 0.24,
               0.38 * (i % 2 === 0 ? 1 : -1) + Math.cos(elapsed * 0.6 + b.phase) * 0.35,
@@ -1298,29 +1298,29 @@ export default function BounceSceneCanvas({
           }
           dummy.scale.setScalar(Math.max(0, s));
         } else {
-          if (bounceCloudT <= 0.005) {
+          if (climaxCloudT <= 0.005) {
             dummy.scale.setScalar(0);
           } else {
             const floatX = Math.cos(elapsed * 1.2 + b.phase) * 0.06;
             const floatY = Math.sin(elapsed * 1.6 + b.phase) * 0.08;
             const targetCloudX =
-              rightOffset + (b.bouncePos.x - 0.18) * beanSpreadX;
+              rightOffset + (b.climaxPos.x - 0.18) * beanSpreadX;
             const targetCloudY =
-              b.bouncePos.y * (isPortraitPhone ? 0.85 : 1.0) +
+              b.climaxPos.y * (isPortraitPhone ? 0.85 : 1.0) +
               (isPortraitPhone ? 0.22 : 0.0);
             dummy.position.set(
-              lerp(rightOffset, targetCloudX, bounceCloudT) + floatX,
-              lerp(-0.2, targetCloudY, bounceCloudT) + floatY,
-              lerp(0.1, b.bouncePos.z, bounceCloudT)
+              lerp(rightOffset, targetCloudX, climaxCloudT) + floatX,
+              lerp(-0.2, targetCloudY, climaxCloudT) + floatY,
+              lerp(0.1, b.climaxPos.z, climaxCloudT)
             );
             dummy.rotation.set(
               elapsed * b.rotSpeed.x * 0.6 + b.phase,
               elapsed * b.rotSpeed.y * 0.6 + b.phase,
               elapsed * b.rotSpeed.z * 0.6
             );
-            const activeInBounce = i < (isPortraitPhone ? 32 : 48) ? 1 : 0;
+            const activeInClimax = i < (isPortraitPhone ? 32 : 48) ? 1 : 0;
             dummy.scale.setScalar(
-              b.baseScale * (isPortraitPhone ? 0.8 : 1.0) * bounceCloudT * activeInBounce
+              b.baseScale * (isPortraitPhone ? 0.8 : 1.0) * climaxCloudT * activeInClimax
             );
           }
         }

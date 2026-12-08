@@ -18,7 +18,7 @@ function BaristaArtwork({ product }) {
   if (kind === 'syrup' || kind === 'puree') {
     const isPuree = kind === 'puree';
     return (
-      <svg viewBox="0 0 220 220" className="bt-prod-svg" aria-hidden="true">
+      <svg viewBox="0 0 220 220" className="cf-prod-svg" aria-hidden="true">
         <defs>
           <linearGradient id={`btl-${product.id}`} x1="0" y1="0" x2="1" y2="0">
             <stop offset="0%" stopColor={isPuree ? '#6e1723' : '#7a4216'} />
@@ -92,7 +92,7 @@ function BaristaArtwork({ product }) {
 
   if (kind === 'sauce' || kind === 'base') {
     return (
-      <svg viewBox="0 0 220 220" className="bt-prod-svg" aria-hidden="true">
+      <svg viewBox="0 0 220 220" className="cf-prod-svg" aria-hidden="true">
         <defs>
           <linearGradient id={`jug-${product.id}`} x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor={product.accent} />
@@ -162,7 +162,7 @@ function BaristaArtwork({ product }) {
 
   // Sculpted Specialty Valve Coffee / Powder / Tea Bag SVG with Macro Shaded Arabica Bean Emblem
   return (
-    <svg viewBox="0 0 220 220" className="bt-prod-svg" aria-hidden="true">
+    <svg viewBox="0 0 220 220" className="cf-prod-svg" aria-hidden="true">
       <defs>
         <linearGradient id={`bag-${product.id}`} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor={product.accent} />
@@ -321,14 +321,14 @@ export default function ShopSection({
 
   return (
     <section
-      className={`bt-shop-section ${isStandalonePage ? 'bt-page-top-pad' : ''}`}
+      className={`cf-shop-section ${isStandalonePage ? 'cf-page-top-pad' : ''}`}
       id="kahve-katalog"
     >
-      <div className="bt-container">
+      <div className="cf-container">
         {isStandalonePage && (
-          <div className="bt-page-hero-banner">
+          <div className="cf-page-hero-banner">
             <div>
-              <span className="bt-eyebrow bt-eyebrow--sand">
+              <span className="cf-eyebrow cf-eyebrow--sand">
                 CHETREFYL × LARANTE COFFEE • GÜNCEL KATALOG
               </span>
               <h1>Kahve, Barista Sos & İçecek Çözümleri</h1>
@@ -338,7 +338,7 @@ export default function ShopSection({
                 sosları ve doğal bitki çayları.
               </p>
             </div>
-            <div className="bt-page-hero-stats">
+            <div className="cf-page-hero-stats">
               <div>
                 <strong>12 Ülke</strong>
                 <span>Single Origin Çekirdek</span>
@@ -355,31 +355,31 @@ export default function ShopSection({
         <RoastScheduleRibbon onOpenSampleModal={onOpenSampleModal} />
 
         {/* Top Trust Strip */}
-        <div className="bt-trust-bar">
-          <div className="bt-trust-item">
+        <div className="cf-trust-bar">
+          <div className="cf-trust-item">
             <Flame size={18} />
             <span>GOLDEN Tamburda Haftalık Taze Kavrum</span>
           </div>
-          <div className="bt-trust-item">
+          <div className="cf-trust-item">
             <Award size={18} />
             <span>Ücretsiz Öğütme & Barista Reçete Desteği</span>
           </div>
-          <div className="bt-trust-item">
+          <div className="cf-trust-item">
             <Truck size={18} />
             <span>Bireysel Paket & Kafe Koli Tedarik İmkanı</span>
           </div>
         </div>
 
         {/* Section Header + Search */}
-        <div className="bt-shop-header">
+        <div className="cf-shop-header">
           <div>
-            <span className="bt-eyebrow bt-eyebrow--mocha">
+            <span className="cf-eyebrow cf-eyebrow--mocha">
               RESMİ ÜRÜN & FİYAT LİSTESİ
             </span>
-            <h2 className="bt-shop-title">KAHVE & BARİSTA SEÇKİSİ.</h2>
+            <h2 className="cf-shop-title">KAHVE & BARİSTA SEÇKİSİ.</h2>
           </div>
 
-          <div className="bt-search-box">
+          <div className="cf-search-box">
             <Search size={16} />
             <input
               type="search"
@@ -392,7 +392,7 @@ export default function ShopSection({
         </div>
 
         <div
-          className="bt-filter-tabs bt-filter-tabs--spaced"
+          className="cf-filter-tabs cf-filter-tabs--spaced"
           role="tablist"
           aria-label="Kahve ve Barista Kategorileri"
         >
@@ -409,7 +409,7 @@ export default function ShopSection({
               type="button"
               role="tab"
               aria-selected={activeCategory === tab.id}
-              className={`bt-filter-tab ${
+              className={`cf-filter-tab ${
                 activeCategory === tab.id ? 'is-active' : ''
               }`}
               onClick={() => setActiveCategory(tab.id)}
@@ -420,7 +420,7 @@ export default function ShopSection({
         </div>
 
         {/* Product Grid */}
-        <div className="bt-product-grid">
+        <div className="cf-product-grid">
           {filtered.map((product) => {
             const curGrind = selectedGrinds[product.id] || GRIND_OPTIONS[0];
             const curFlavor = product.flavors
@@ -429,17 +429,17 @@ export default function ShopSection({
             const isAdded = justAddedId === product.id;
 
             return (
-              <article key={product.id} className="bt-product-card">
-                <div className="bt-product-card__visual">
-                  <span className="bt-product-badge">{product.badge}</span>
+              <article key={product.id} className="cf-product-card">
+                <div className="cf-product-card__visual">
+                  <span className="cf-product-badge">{product.badge}</span>
                   <BaristaArtwork product={product} />
                   {product.roastLevel ? (
                     <div
-                      className="bt-roast-dots"
+                      className="cf-roast-dots"
                       title={`Kavrum Derecesi: ${product.roastLabel}`}
                     >
                       <span>{product.roastLabel}</span>
-                      <div className="bt-roast-dots__row">
+                      <div className="cf-roast-dots__row">
                         {[1, 2, 3, 4, 5].map((lvl) => (
                           <i
                             key={lvl}
@@ -451,17 +451,17 @@ export default function ShopSection({
                       </div>
                     </div>
                   ) : (
-                    <div className="bt-roast-dots">
+                    <div className="cf-roast-dots">
                       <span>Koli İçi: {product.caseCount} Adet</span>
                     </div>
                   )}
                 </div>
 
-                <div className="bt-product-card__body">
-                  <span className="bt-product-origin">{product.origin}</span>
-                  <h3 className="bt-product-name">{product.name}</h3>
-                  <p className="bt-product-notes">{product.subtitle}</p>
-                  <p className="bt-product-desc">{product.description}</p>
+                <div className="cf-product-card__body">
+                  <span className="cf-product-origin">{product.origin}</span>
+                  <h3 className="cf-product-name">{product.name}</h3>
+                  <p className="cf-product-notes">{product.subtitle}</p>
+                  <p className="cf-product-desc">{product.description}</p>
 
                   {product.tastingProfile && (
                     <TastingProfileBars
@@ -470,12 +470,12 @@ export default function ShopSection({
                     />
                   )}
 
-                  <div className="bt-product-config">
+                  <div className="cf-product-config">
                     {product.flavors && (
-                      <label className="bt-select-label">
+                      <label className="cf-select-label">
                         <span>{product.flavorLabel || 'Çeşit Seçin'}:</span>
                         <select
-                          className="bt-grind-select"
+                          className="cf-grind-select"
                           value={curFlavor}
                           onChange={(e) =>
                             setSelectedFlavors((prev) => ({
@@ -494,10 +494,10 @@ export default function ShopSection({
                     )}
 
                     {product.hasGrind && (
-                      <label className="bt-select-label">
+                      <label className="cf-select-label">
                         <span>Öğütme Derecesi:</span>
                         <select
-                          className="bt-grind-select"
+                          className="cf-grind-select"
                           value={curGrind}
                           onChange={(e) =>
                             setSelectedGrinds((prev) => ({
@@ -515,7 +515,7 @@ export default function ShopSection({
                       </label>
                     )}
 
-                    <div className="bt-equip-specs">
+                    <div className="cf-equip-specs">
                       <Package size={14} />
                       <span>Ambalaj: {product.weightLabel}</span>
                       <span>•</span>
@@ -523,9 +523,9 @@ export default function ShopSection({
                     </div>
                   </div>
 
-                  <div className="bt-product-card__footer">
-                    <div className="bt-price-block">
-                      <span className="bt-price">
+                  <div className="cf-product-card__footer">
+                    <div className="cf-price-block">
+                      <span className="cf-price">
                         {product.price.toLocaleString('tr-TR')} ₺
                       </span>
                       <small>{product.weightLabel} Birim Fiyatı</small>
@@ -533,7 +533,7 @@ export default function ShopSection({
 
                     <button
                       type="button"
-                      className={`bt-add-btn ${isAdded ? 'is-added' : ''}`}
+                      className={`cf-add-btn ${isAdded ? 'is-added' : ''}`}
                       onClick={() => handleAdd(product)}
                     >
                       {isAdded ? (

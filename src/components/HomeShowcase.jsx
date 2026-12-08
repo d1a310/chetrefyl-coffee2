@@ -23,22 +23,22 @@ export default function HomeShowcase({
   const featuredPastries = PASTRY_PRODUCTS.filter((p) => p.featuredHome);
 
   return (
-    <div className="bt-home-below">
+    <div className="cf-home-below">
       {/* 1. SIGNATURE COFFEE & BARISTA HIGHLIGHTS */}
-      <section className="bt-home-band bt-home-band--cream">
-        <div className="bt-container">
+      <section className="cf-home-band cf-home-band--cream">
+        <div className="cf-container">
           <RoastScheduleRibbon onOpenSampleModal={onOpenSampleModal} />
 
-          <div className="bt-band-head">
+          <div className="cf-band-head">
             <div>
-              <span className="bt-eyebrow bt-eyebrow--mocha">
+              <span className="cf-eyebrow cf-eyebrow--mocha">
                 LARANTE COFFEE • TAZE KAVRUM
               </span>
-              <h2 className="bt-shop-title">İMZA KAHVE HARMANLARIMIZ.</h2>
+              <h2 className="cf-shop-title">İMZA KAHVE HARMANLARIMIZ.</h2>
             </div>
             <button
               type="button"
-              className="bt-btn bt-btn--dark"
+              className="cf-btn cf-btn--dark"
               onClick={() => onNavigate('kahve')}
             >
               <span>Tüm Kahve &amp; Şurupları Gör</span>
@@ -46,27 +46,27 @@ export default function HomeShowcase({
             </button>
           </div>
 
-          <div className="bt-home-mini-grid bt-home-mini-grid--3">
+          <div className="cf-home-mini-grid cf-home-mini-grid--3">
             {featuredCoffees.map((coffee) => (
-              <article key={coffee.id} className="bt-mini-card">
-                <div className="bt-mini-card__top">
-                  <span className="bt-product-badge">{coffee.badge}</span>
-                  <span className="bt-mini-weight">{coffee.weightLabel}</span>
+              <article key={coffee.id} className="cf-mini-card">
+                <div className="cf-mini-card__top">
+                  <span className="cf-product-badge">{coffee.badge}</span>
+                  <span className="cf-mini-weight">{coffee.weightLabel}</span>
                 </div>
                 <h3>{coffee.name}</h3>
-                <p className="bt-product-notes">{coffee.subtitle}</p>
-                <p className="bt-mini-desc">{coffee.description}</p>
+                <p className="cf-product-notes">{coffee.subtitle}</p>
+                <p className="cf-mini-desc">{coffee.description}</p>
                 {coffee.tastingProfile && (
                   <TastingProfileBars
                     profile={coffee.tastingProfile}
                     compact
                   />
                 )}
-                <div className="bt-mini-card__foot">
+                <div className="cf-mini-card__foot">
                   <strong>{coffee.price.toLocaleString('tr-TR')} ₺</strong>
                   <button
                     type="button"
-                    className="bt-add-btn"
+                    className="cf-add-btn"
                     onClick={() =>
                       onAddToCart({
                         cartKey: `${coffee.id}-Çekirdek (Öğütülmemiş)`,
@@ -90,18 +90,18 @@ export default function HomeShowcase({
       </section>
 
       {/* 2. ARTISAN PATISSERIE SHOWCASE (Real Studio Cutout Photos!) */}
-      <section className="bt-home-band bt-home-band--oat">
-        <div className="bt-container">
-          <div className="bt-band-head">
+      <section className="cf-home-band cf-home-band--oat">
+        <div className="cf-container">
+          <div className="cf-band-head">
             <div>
-              <span className="bt-eyebrow bt-eyebrow--mocha">
+              <span className="cf-eyebrow cf-eyebrow--mocha">
                 GASTRO CAKE • SOĞUK ZİNCİR PATISSERIE
               </span>
-              <h2 className="bt-shop-title">ESPRESSONUN EN TATLI EŞLİKÇİSİ.</h2>
+              <h2 className="cf-shop-title">ESPRESSONUN EN TATLI EŞLİKÇİSİ.</h2>
             </div>
             <button
               type="button"
-              className="bt-btn bt-btn--dark"
+              className="cf-btn cf-btn--dark"
               onClick={() => onNavigate('pastalar')}
             >
               <span>36 Çeşit Pastayı İncele</span>
@@ -109,14 +109,14 @@ export default function HomeShowcase({
             </button>
           </div>
 
-          <div className="bt-home-mini-grid bt-home-mini-grid--4">
+          <div className="cf-home-mini-grid cf-home-mini-grid--4">
             {featuredPastries.map((pastry) => (
               <article
                 key={pastry.id}
-                className="bt-mini-pastry-card"
+                className="cf-mini-pastry-card"
               >
-                <div className="bt-mini-pastry-card__img">
-                  <span className="bt-product-badge">{pastry.badge}</span>
+                <div className="cf-mini-pastry-card__img">
+                  <span className="cf-product-badge">{pastry.badge}</span>
                   <img
                     src={pastry.image}
                     alt={pastry.name}
@@ -124,7 +124,7 @@ export default function HomeShowcase({
                     decoding="async"
                   />
                 </div>
-                <div className="bt-mini-pastry-card__body">
+                <div className="cf-mini-pastry-card__body">
                   <small>
                     {pastry.boxCount} {pastry.unitType} •{' '}
                     <Snowflake size={12} style={{ verticalAlign: '-2px' }} />{' '}
@@ -132,17 +132,17 @@ export default function HomeShowcase({
                   </small>
                   <h3>{pastry.name}</h3>
                   <p>{pastry.ingredients}</p>
-                  <div className="bt-mini-card__foot">
+                  <div className="cf-mini-card__foot">
                     <div>
                       <strong>{pastry.price.toLocaleString('tr-TR')} ₺</strong>
-                      <span className="bt-unit-hint">
+                      <span className="cf-unit-hint">
                         {' '}
                         ({Math.round(pastry.price / pastry.boxCount)} ₺/adet)
                       </span>
                     </div>
                     <button
                       type="button"
-                      className="bt-icon-add"
+                      className="cf-icon-add"
                       onClick={() =>
                         onAddToCart({
                           cartKey: `${pastry.id}-kutu`,
@@ -170,11 +170,11 @@ export default function HomeShowcase({
       <PairingConcierge onAddBundle={onAddBundle} />
 
       {/* 3. BARISTA ACADEMY SPOTLIGHT */}
-      <section className="bt-home-band bt-home-band--cream">
-        <div className="bt-container">
-          <div className="bt-academy-banner">
-            <div className="bt-academy-banner__copy">
-              <span className="bt-eyebrow bt-eyebrow--sand">
+      <section className="cf-home-band cf-home-band--cream">
+        <div className="cf-container">
+          <div className="cf-academy-banner">
+            <div className="cf-academy-banner__copy">
+              <span className="cf-eyebrow cf-eyebrow--sand">
                 <GraduationCap size={14} style={{ verticalAlign: '-2px' }} />{' '}
                 CHETREFYL BARİSTA AKADEMİSİ • SERTİFİKALI EĞİTİM
               </span>
@@ -185,10 +185,10 @@ export default function HomeShowcase({
                 temel, ileri seviye latte art ve kurumsal bar yönetimi eğitimi
                 veriyoruz.
               </p>
-              <div className="bt-cta-row">
+              <div className="cf-cta-row">
                 <button
                   type="button"
-                  className="bt-btn bt-btn--cream"
+                  className="cf-btn cf-btn--cream"
                   onClick={() => onNavigate('egitim')}
                 >
                   <span>Eğitim Programlarını İncele</span>
@@ -196,7 +196,7 @@ export default function HomeShowcase({
                 </button>
               </div>
             </div>
-            <div className="bt-academy-banner__media">
+            <div className="cf-academy-banner__media">
               <img
                 src="/media/latte-team.jpg"
                 alt="Chetrefyl Barista Eğitimi ve Latte Art Pratiği"
@@ -210,10 +210,10 @@ export default function HomeShowcase({
       </section>
 
       {/* 4. ROASTERY STORY & FAQ TEASER SPLIT */}
-      <section className="bt-home-band bt-home-band--dark">
-        <div className="bt-container bt-home-split-teaser">
-          <div className="bt-roastery-teaser-card">
-            <div className="bt-roastery-teaser-card__media">
+      <section className="cf-home-band cf-home-band--dark">
+        <div className="cf-container cf-home-split-teaser">
+          <div className="cf-roastery-teaser-card">
+            <div className="cf-roastery-teaser-card__media">
               <img
                 src="/media/roaster-front.jpg"
                 alt="Chetrefyl GOLDEN Kahve Kavurma Atölyesi"
@@ -222,8 +222,8 @@ export default function HomeShowcase({
                 decoding="async"
               />
             </div>
-            <div className="bt-roastery-teaser-card__body">
-              <span className="bt-eyebrow bt-eyebrow--sand">
+            <div className="cf-roastery-teaser-card__body">
+              <span className="cf-eyebrow cf-eyebrow--sand">
                 <Flame size={13} style={{ verticalAlign: '-2px' }} /> KENDİ
                 KAVURMA EVİMİZ
               </span>
@@ -234,7 +234,7 @@ export default function HomeShowcase({
               </p>
               <button
                 type="button"
-                className="bt-btn bt-btn--cream"
+                className="cf-btn cf-btn--cream"
                 onClick={() => onNavigate('hakkimizda')}
               >
                 <span>Hakkımızda &amp; Atölye Videosu</span>
@@ -243,13 +243,13 @@ export default function HomeShowcase({
             </div>
           </div>
 
-          <div className="bt-faq-teaser-card">
-            <span className="bt-eyebrow bt-eyebrow--sand">
+          <div className="cf-faq-teaser-card">
+            <span className="cf-eyebrow cf-eyebrow--sand">
               <HelpCircle size={13} style={{ verticalAlign: '-2px' }} /> SIKÇA
               SORULAN SORULAR
             </span>
             <h3>Aklınıza Takılanları Hızlıca Yanıtlayalım.</h3>
-            <ul className="bt-faq-mini-list">
+            <ul className="cf-faq-mini-list">
               {FAQ_ITEMS.slice(0, 3).map((f) => (
                 <li key={f.q}>
                   <strong>{f.q}</strong>
@@ -259,7 +259,7 @@ export default function HomeShowcase({
             </ul>
             <button
               type="button"
-              className="bt-btn bt-btn--ghost-light"
+              className="cf-btn cf-btn--ghost-light"
               onClick={() => onNavigate('sss')}
             >
               <span>Tüm S.S.S. &amp; Kurumsal Tedarik Formu</span>

@@ -54,12 +54,12 @@ export default function PastriesPage({ onAddToCart }) {
   };
 
   return (
-    <section className="bt-pastry-page bt-page-top-pad">
-      <div className="bt-container">
+    <section className="cf-pastry-page cf-page-top-pad">
+      <div className="cf-container">
         {/* Luxury Patisserie Editorial Hero with Real 5-Cake Studio Photo */}
-        <div className="bt-pastry-hero">
-          <div className="bt-pastry-hero__copy">
-            <span className="bt-eyebrow bt-eyebrow--sand">
+        <div className="cf-pastry-hero">
+          <div className="cf-pastry-hero__copy">
+            <span className="cf-eyebrow cf-eyebrow--sand">
               CHETREFYL × GASTRO CAKE • ARTISAN PATISSERIE
             </span>
             <h1>Kahvenin Yanına Yakışan Şef İşi Pastalar.</h1>
@@ -70,23 +70,23 @@ export default function PastriesPage({ onAddToCart }) {
               <strong>+4°C&apos;de 72 saat</strong> sıfır fireyle servis edilir.
             </p>
 
-            <div className="bt-pastry-ColdBadges">
-              <div className="bt-cold-pill">
+            <div className="cf-pastry-ColdBadges">
+              <div className="cf-cold-pill">
                 <Snowflake size={16} />
                 <span>-18°C&apos;de 6 Ay Saklama</span>
               </div>
-              <div className="bt-cold-pill">
+              <div className="cf-cold-pill">
                 <Clock size={16} />
                 <span>+4°C&apos;de 72 Saat Raf Ömrü</span>
               </div>
-              <div className="bt-cold-pill">
+              <div className="cf-cold-pill">
                 <Sparkles size={16} />
                 <span>Hazır Porsiyonlu • 150 ₺ / Adet</span>
               </div>
             </div>
           </div>
 
-          <div className="bt-pastry-hero__media">
+          <div className="cf-pastry-hero__media">
             <img
               src="/media/cakes-hero.jpg"
               alt="Chetrefyl Artisan Pasta Koleksiyonu"
@@ -97,15 +97,15 @@ export default function PastriesPage({ onAddToCart }) {
         </div>
 
         {/* Filter & Search Bar */}
-        <div className="bt-shop-header">
+        <div className="cf-shop-header">
           <div>
-            <span className="bt-eyebrow bt-eyebrow--mocha">
+            <span className="cf-eyebrow cf-eyebrow--mocha">
               PASTA & TATLI KATALOĞU
             </span>
-            <h2 className="bt-shop-title">36 İMZA REÇETE.</h2>
+            <h2 className="cf-shop-title">36 İMZA REÇETE.</h2>
           </div>
 
-          <div className="bt-search-box">
+          <div className="cf-search-box">
             <Search size={16} />
             <input
               type="search"
@@ -118,7 +118,7 @@ export default function PastriesPage({ onAddToCart }) {
         </div>
 
         <div
-          className="bt-filter-tabs bt-filter-tabs--spaced"
+          className="cf-filter-tabs cf-filter-tabs--spaced"
           role="tablist"
           aria-label="Pasta Kategorileri"
         >
@@ -128,7 +128,7 @@ export default function PastriesPage({ onAddToCart }) {
               type="button"
               role="tab"
               aria-selected={activeTab === tab.id}
-              className={`bt-filter-tab ${
+              className={`cf-filter-tab ${
                 activeTab === tab.id ? 'is-active' : ''
               }`}
               onClick={() => setActiveTab(tab.id)}
@@ -139,7 +139,7 @@ export default function PastriesPage({ onAddToCart }) {
         </div>
 
         {/* Studio Cutout Pastry Cards Grid */}
-        <div className="bt-product-grid">
+        <div className="cf-product-grid">
           {filtered.map((pastry) => {
             const unitSlicePrice = Math.round(pastry.price / pastry.boxCount);
             const isAdded = justAddedId === pastry.id;
@@ -147,34 +147,34 @@ export default function PastriesPage({ onAddToCart }) {
             return (
               <article
                 key={pastry.id}
-                className="bt-product-card bt-product-card--pastry"
+                className="cf-product-card cf-product-card--pastry"
               >
-                <div className="bt-product-card__visual bt-pastry-visual">
-                  <span className="bt-product-badge">{pastry.badge}</span>
+                <div className="cf-product-card__visual cf-pastry-visual">
+                  <span className="cf-product-badge">{pastry.badge}</span>
                   <img
                     src={pastry.image}
                     alt={pastry.name}
-                    className="bt-pastry-cutout-img"
+                    className="cf-pastry-cutout-img"
                     loading="lazy"
                     decoding="async"
                   />
-                  <div className="bt-roast-dots">
+                  <div className="cf-roast-dots">
                     <span>
                       Kutu İçi: {pastry.boxCount} {pastry.unitType}
                     </span>
                   </div>
                 </div>
 
-                <div className="bt-product-card__body">
-                  <span className="bt-product-origin">
+                <div className="cf-product-card__body">
+                  <span className="cf-product-origin">
                     BİRİM MALİYET: {unitSlicePrice} ₺ / {pastry.unitType.toUpperCase()}
                   </span>
-                  <h3 className="bt-product-name">{pastry.name}</h3>
-                  <p className="bt-product-desc">
+                  <h3 className="cf-product-name">{pastry.name}</h3>
+                  <p className="cf-product-desc">
                     <strong>İçindekiler:</strong> {pastry.ingredients}
                   </p>
 
-                  <div className="bt-pastry-specs-grid">
+                  <div className="cf-pastry-specs-grid">
                     <div>
                       <Scale size={14} />
                       <span>{pastry.portionWeight}</span>
@@ -189,9 +189,9 @@ export default function PastriesPage({ onAddToCart }) {
                     </div>
                   </div>
 
-                  <div className="bt-product-card__footer">
-                    <div className="bt-price-block">
-                      <span className="bt-price">
+                  <div className="cf-product-card__footer">
+                    <div className="cf-price-block">
+                      <span className="cf-price">
                         {pastry.price.toLocaleString('tr-TR')} ₺
                       </span>
                       <small>
@@ -201,7 +201,7 @@ export default function PastriesPage({ onAddToCart }) {
 
                     <button
                       type="button"
-                      className={`bt-add-btn ${isAdded ? 'is-added' : ''}`}
+                      className={`cf-add-btn ${isAdded ? 'is-added' : ''}`}
                       onClick={() => handleAddPastry(pastry)}
                     >
                       {isAdded ? (

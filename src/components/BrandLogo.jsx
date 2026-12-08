@@ -19,7 +19,7 @@ export default function BrandLogo({
     <img
       src={src}
       alt="chetrefyl — işler çetrefilleşti?"
-      className={`bt-brand-img bt-brand-img--${size}`}
+      className={`cf-brand-img cf-brand-img--${size}`}
       decoding="async"
       draggable={false}
     />
@@ -29,7 +29,7 @@ export default function BrandLogo({
     return (
       <button
         type="button"
-        className={`bt-logo-btn ${className}`}
+        className={`cf-logo-btn ${className}`}
         onClick={onClick}
         aria-label="chetrefyl Ana Sayfa"
       >
@@ -38,5 +38,5 @@ export default function BrandLogo({
     );
   }
 
-  return <div className={`bt-logo-static ${className}`}>{content}</div>;
+  return <div className={`cf-logo-static ${className}`}>{content}</div>;
 }

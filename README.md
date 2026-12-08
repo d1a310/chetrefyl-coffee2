@@ -1,24 +1,32 @@
-# BOUNCE THEORY — 3D İnteraktif Nitelikli Kahve Deneyimi
+# chetrefyl© — işler çetrefilleşti?
 
-Videodaki **Bounce Theory** konseptinin **React + Three.js (WebGL PBR) + GSAP + Lenis Smooth Scroll** mimarisiyle sıfırdan geliştirilmiş, gerçek zamanlı 3D ve Türkçe e-ticaret destekli web uygulamasıdır.
+**chetrefyl©** kahve kavurma evi, **Larante Coffee** çekirdek/barista serisi, **Gastro Cake** 36 çeşit soğuk zincir artisan pasta ve **Barista Akademisi** için **React + Vite + Three.js (WebGL PBR) + GSAP + Lenis** ile geliştirilmiş resmi web uygulaması.
 
 ## Öne Çıkan Özellikler
 
-1. **Sahne 01 — Dev 3D Arabica Çekirdeği (`GÜNÜNE BİRAZ RİTİM KAT.`)**
-   - Krem mimari podyum üzerinde duran, altın gümüş-zar (silverskin) dikişli prosedürel 3D Arabica çekirdeği, süzülen çekirdekler ve arkada 3D kabartmalı `BOUNCE THEORY` tipografisi.
-2. **Geçiş 1→2 — Çekirdek Patlaması & Akış**
-   - Sayfayı aşağı kaydırdıkça dev çekirdek ortadan ikiye ayrılır; içinden fırlayan onlarca 3D kahve çekirdeği cam öğütücü haznesine süzülür.
-3. **Sahne 02 — Ahşap, Pirinç ve Cam Tek Doz Öğütücü (`BİRAZ KAOS. BOLCA LEZZET.`)**
-   - Füme cam hazne içinde dönen çekirdekler, fırçalanmış pirinç ayar halkası, masif ceviz gövde ve portafiltreye dolan taze öğütülmüş kahve.
-4. **Sahne 03 — Espresso Akışı ve Fincan Zıplaması (`GÜNÜN ŞİMDİ DAHA İYİ.` & `BOUNCE`)**
-   - Portafiltreden porselen fincana süzülen kaplan desenli altın krema ve finalde fincanın karamel podyumdan havaya sıçrayarak 3D kahve dalgası + çekirdek halkası oluşturması.
-5. **Tam Fonksiyonel Kahve Mağazası & Sepet Çekmecesi**
-   - Gramaj (`250g / 500g / 1kg`), öğütme derecesi seçimi, `BOUNCE15` indirim kodu, ücretsiz kargo sayacı ve `Akışı İzle` sinematik otomatik tur modu.
+1. **Sinematik 3B Açılış & Kaydırma Akışı (`ChetrefylSceneCanvas`)**
+   - Canlı 3B kavrulmuş Arabica çekirdeğinin krem bouclé mindere inişi, ortadan ayrılışı, ahşap-pirinç öğütücüye dökülüşü, portafiltreden porselen fincana espresso akışı ve final krema taşması.
+   - Hem masaüstü hem 2× Retina mobil/tablet ekranlarda kesintisiz 60fps deneyim.
+2. **6 Sayfalık Tam Marka Mimarisi**
+   - `/` Ana Sayfa & 15 Saniyelik Damak Eşleştirici + Canlı GOLDEN Kavrum Takvimi
+   - `/kahve` Larante Coffee Harmanları, 12 Ülke Single Origin, Tadım Profili Çubukları & Barista Sos/Şuruplar
+   - `/pastalar` 36 Çeşit Gastro Cake Artisan Pasta, Cheesecake, Cup & Brownie
+   - `/barista-egitimi` Sertifikalı Barista Akademisi Programları & Başvuru
+   - `/hakkimizda` GOLDEN Tambur Canlı Kavrum Videosu & Kalite Laboratuvarı
+   - `/sss` Sıkça Sorulan Sorular & Kurumsal HoReCa Teklif Formu
+3. **Doğrudan WhatsApp Sipariş & Talep Hattı (`0553 626 50 23`)**
+   - Sepet (`localStorage` kalıcı), Ücretsiz Tadım Kutusu, Teklif/Katalog Talebi ve Barista Eğitimi başvurularının tamamı hazır formatlı mesajla doğrudan WhatsApp hattına iletilir.
+   - Resmi Instagram: [@chetrefyl](https://www.instagram.com/chetrefyl/)
 
-## Çalıştırma
+## Kurulum & Çalıştırma
 
 ```bash
-cd C:\projects\bounce-theory
 npm install
 npm run dev
+```
+
+## Üretim Derlemesi
+
+```bash
+npm run build
 ```

@@ -219,12 +219,12 @@ export default function PairingConcierge({ onAddBundle }) {
   ];
 
   return (
-    <section className="bt-home-band bt-home-band--pairing" id="damak-eslestirici">
-      <div className="bt-container">
-        <div className="bt-pairing-shell">
-          <div className="bt-pairing-head">
+    <section className="cf-home-band cf-home-band--pairing" id="damak-eslestirici">
+      <div className="cf-container">
+        <div className="cf-pairing-shell">
+          <div className="cf-pairing-head">
             <div>
-              <span className="bt-eyebrow bt-eyebrow--sand">
+              <span className="cf-eyebrow cf-eyebrow--sand">
                 <Sparkles size={13} style={{ verticalAlign: '-2px' }} /> 15 SANİYELİK
                 SOMMELIER DENEYİMİ
               </span>
@@ -236,12 +236,12 @@ export default function PairingConcierge({ onAddBundle }) {
               </p>
             </div>
 
-            <div className="bt-pairing-progress" aria-label="Adım göstergesi">
+            <div className="cf-pairing-progress" aria-label="Adım göstergesi">
               {[0, 1, 2].map((idx) => (
                 <button
                   key={idx}
                   type="button"
-                  className={`bt-pairing-step-pill ${
+                  className={`cf-pairing-step-pill ${
                     step === idx ? 'is-current' : ''
                   } ${step > idx ? 'is-done' : ''}`}
                   disabled={idx > step}
@@ -256,24 +256,24 @@ export default function PairingConcierge({ onAddBundle }) {
           </div>
 
           {step < 3 ? (
-            <div className="bt-pairing-stage" key={step}>
-              <div className="bt-pairing-question">
+            <div className="cf-pairing-stage" key={step}>
+              <div className="cf-pairing-question">
                 {React.createElement(stepHeaders[step].icon, { size: 18 })}
                 <span>{stepHeaders[step].title}</span>
               </div>
 
-              <div className="bt-pairing-options">
+              <div className="cf-pairing-options">
                 {activeOptions.map((opt) => (
                   <button
                     key={opt.id}
                     type="button"
-                    className="bt-pairing-choice"
+                    className="cf-pairing-choice"
                     onClick={() => activeHandler(opt.id)}
                   >
-                    <span className="bt-pairing-choice__hint">{opt.hint}</span>
+                    <span className="cf-pairing-choice__hint">{opt.hint}</span>
                     <strong>{opt.title}</strong>
                     <p>{opt.desc}</p>
-                    <span className="bt-pairing-choice__arrow">
+                    <span className="cf-pairing-choice__arrow">
                       Seç <ArrowRight size={14} />
                     </span>
                   </button>
@@ -282,18 +282,18 @@ export default function PairingConcierge({ onAddBundle }) {
             </div>
           ) : (
             result && (
-              <div className="bt-pairing-result">
-                <div className="bt-pairing-cards">
+              <div className="cf-pairing-result">
+                <div className="cf-pairing-cards">
                   {/* Matched Coffee */}
-                  <div className="bt-pair-item bt-pair-item--coffee">
-                    <span className="bt-pair-tag">ÖNERİLEN ÇEKİRDEK</span>
+                  <div className="cf-pair-item cf-pair-item--coffee">
+                    <span className="cf-pair-tag">ÖNERİLEN ÇEKİRDEK</span>
                     <h3>{result.coffee.name}</h3>
-                    <p className="bt-pair-sub">{result.coffee.subtitle}</p>
+                    <p className="cf-pair-sub">{result.coffee.subtitle}</p>
                     <TastingProfileBars
                       profile={result.coffee.tastingProfile}
                       brewMethods={result.coffee.brewMethods}
                     />
-                    <div className="bt-pair-price-row">
+                    <div className="cf-pair-price-row">
                       <span>{result.coffee.weightLabel} • {result.grind}</span>
                       <strong>
                         {result.coffee.price.toLocaleString('tr-TR')} ₺
@@ -301,14 +301,14 @@ export default function PairingConcierge({ onAddBundle }) {
                     </div>
                   </div>
 
-                  <div className="bt-pair-plus" aria-hidden="true">
+                  <div className="cf-pair-plus" aria-hidden="true">
                     ×
                   </div>
 
                   {/* Matched Pastry */}
-                  <div className="bt-pair-item bt-pair-item--pastry">
-                    <span className="bt-pair-tag">EŞLEŞEN ARTISAN PASTA</span>
-                    <div className="bt-pair-pastry-layout">
+                  <div className="cf-pair-item cf-pair-item--pastry">
+                    <span className="cf-pair-tag">EŞLEŞEN ARTISAN PASTA</span>
+                    <div className="cf-pair-pastry-layout">
                       <img
                         src={result.pastry.image}
                         alt={result.pastry.name}
@@ -317,14 +317,14 @@ export default function PairingConcierge({ onAddBundle }) {
                       />
                       <div>
                         <h3>{result.pastry.name}</h3>
-                        <p className="bt-pair-sub">{result.pastry.ingredients}</p>
+                        <p className="cf-pair-sub">{result.pastry.ingredients}</p>
                         <small>
                           {result.pastry.boxCount} {result.pastry.unitType} •{' '}
                           {result.pastry.fridgeLife}
                         </small>
                       </div>
                     </div>
-                    <div className="bt-pair-price-row">
+                    <div className="cf-pair-price-row">
                       <span>{result.pastry.portionWeight}</span>
                       <strong>
                         {result.pastry.price.toLocaleString('tr-TR')} ₺
@@ -333,16 +333,16 @@ export default function PairingConcierge({ onAddBundle }) {
                   </div>
                 </div>
 
-                <div className="bt-pairing-verdict">
-                  <div className="bt-pairing-verdict__copy">
+                <div className="cf-pairing-verdict">
+                  <div className="cf-pairing-verdict__copy">
                     <span>BAŞ BARİSTA UYUM NOTU</span>
                     <p>{result.harmonyText}</p>
                   </div>
 
-                  <div className="bt-pairing-verdict__actions">
+                  <div className="cf-pairing-verdict__actions">
                     <button
                       type="button"
-                      className="bt-btn bt-btn--cream"
+                      className="cf-btn cf-btn--cream"
                       onClick={handleAddPair}
                     >
                       {justAdded ? (
@@ -366,7 +366,7 @@ export default function PairingConcierge({ onAddBundle }) {
 
                     <button
                       type="button"
-                      className="bt-btn bt-btn--ghost-light"
+                      className="cf-btn cf-btn--ghost-light"
                       onClick={handleReset}
                     >
                       <RotateCcw size={15} />
