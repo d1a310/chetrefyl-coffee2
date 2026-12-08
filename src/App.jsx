@@ -37,12 +37,21 @@ const PAGE_TO_PATH = {
 };
 
 const PAGE_TITLES = {
-  home: 'chetrefyl© — işler çetrefilleşti? | Kahve Kavurma Evi & Artisan Pasta',
+  home: 'chetrefyl© — işler çetrefilleşti? | Kayseri Kahve Kavurma Evi & Artisan Pasta',
   kahve: 'Kahve & Barista Kataloğu | chetrefyl©',
-  pastalar: '36 Çeşit Artisan Pasta & Cheesecake | chetrefyl©',
+  pastalar: '38 Çeşit Artisan Pasta & Cheesecake | chetrefyl©',
   egitim: 'Barista Eğitimi & Akademi | chetrefyl©',
   hakkimizda: 'Hakkımızda & GOLDEN Kavurma Atölyesi | chetrefyl©',
   sss: 'Sıkça Sorulan Sorular & Kurumsal Tedarik | chetrefyl©',
+};
+
+const PAGE_DESCRIPTIONS = {
+  home: "chetrefyl© — Kayseri'deki GOLDEN tamburumuzdan taze Larante Coffee harmanları, 12 ülke single origin çekirdek, barista akademisi ve 38 çeşit Gastro Cake artisan pasta.",
+  kahve: 'Larante Coffee taze kavrum espresso harmanları, 12 ülke single origin çekirdekler, 54 çeşit şurup, 24 meyve püresi ve profesyonel bar sosları.',
+  pastalar: 'Gastro Cake 38 çeşit -18°C soğuk zincir artisan pasta, cheesecake, cup ve brownie kataloğu. +4°C vitrinde 72 saat tazelik ve sıfır fire.',
+  egitim: 'chetrefyl© Barista Akademisi: %85 makine başı uygulamalı temel barista, latte art, 3. nesil demleme ve kurumsal kafe ekip eğitimleri.',
+  hakkimizda: 'Kayseri GOLDEN endüstriyel kahve kavurma atölyemiz, PLC ısı profili kalite kontrol laboratuvarımız ve Gastro Cake patisserie hikayemiz.',
+  sss: 'Taze kavrum takvimi, ücretsiz öğütme, -18°C donuk pasta saklama rehberi ve kafe/otel kurumsal toptan tedarik teklif formu.',
 };
 
 const CART_STORAGE_KEY = 'chetrefyl_cart_v1';
@@ -89,6 +98,13 @@ export default function App() {
   useEffect(() => {
     activePageRef.current = activePage;
     document.title = PAGE_TITLES[activePage] || PAGE_TITLES.home;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        'content',
+        PAGE_DESCRIPTIONS[activePage] || PAGE_DESCRIPTIONS.home
+      );
+    }
   }, [activePage]);
 
   useEffect(() => {
@@ -248,6 +264,22 @@ export default function App() {
       setHeroLightNav(false);
     }
   }, []);
+
+  const handleFooterLinkClick = useCallback(
+    (e, targetPage) => {
+      if (
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.shiftKey &&
+        !e.altKey &&
+        e.button === 0
+      ) {
+        e.preventDefault();
+        handleNavigate(targetPage);
+      }
+    },
+    [handleNavigate]
+  );
 
   const handleJumpToStage = useCallback((targetRatio) => {
     if (autoTweenRef.current) {
@@ -509,13 +541,14 @@ export default function App() {
             <BrandLogo
               variant="cream"
               size="footer"
+              href="/"
               onClick={() => handleNavigate('home')}
             />
             <p>
-              <strong>chetrefyl© — işler çetrefilleşti?</strong> Kendi kavurma
-              evimizden taze Larante Coffee harmanları, 90+ barista sos/şurup ve
-              36 çeşit Gastro Cake artisan donuk pasta ile eksiksiz lezzet
-              tedarikçiniz.
+              <strong>chetrefyl© — işler çetrefilleşti?</strong> Kayseri&apos;deki
+              kendi kavurma evimizden taze Larante Coffee harmanları, 90+ barista
+              sos/şurup ve 38 çeşit Gastro Cake artisan donuk pasta ile eksiksiz
+              lezzet tedarikçiniz.
             </p>
           </div>
 
@@ -523,43 +556,52 @@ export default function App() {
             <h5>Sayfalar</h5>
             <ul>
               <li>
-                <button type="button" onClick={() => handleNavigate('home')}>
+                <a
+                  href={PAGE_TO_PATH.home}
+                  onClick={(e) => handleFooterLinkClick(e, 'home')}
+                >
                   Ana Sayfa &amp; 3B Kahve Akışı
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => handleNavigate('kahve')}>
+                <a
+                  href={PAGE_TO_PATH.kahve}
+                  onClick={(e) => handleFooterLinkClick(e, 'kahve')}
+                >
                   Kahve &amp; Barista Kataloğu
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavigate('pastalar')}
+                <a
+                  href={PAGE_TO_PATH.pastalar}
+                  onClick={(e) => handleFooterLinkClick(e, 'pastalar')}
                 >
                   Artisan Pasta &amp; Cheesecake
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavigate('egitim')}
+                <a
+                  href={PAGE_TO_PATH.egitim}
+                  onClick={(e) => handleFooterLinkClick(e, 'egitim')}
                 >
                   Barista Eğitimi &amp; Akademi
-                </button>
+                </a>
               </li>
               <li>
-                <button
-                  type="button"
-                  onClick={() => handleNavigate('hakkimizda')}
+                <a
+                  href={PAGE_TO_PATH.hakkimizda}
+                  onClick={(e) => handleFooterLinkClick(e, 'hakkimizda')}
                 >
                   Hakkımızda &amp; Kavurma Atölyesi
-                </button>
+                </a>
               </li>
               <li>
-                <button type="button" onClick={() => handleNavigate('sss')}>
+                <a
+                  href={PAGE_TO_PATH.sss}
+                  onClick={(e) => handleFooterLinkClick(e, 'sss')}
+                >
                   Sıkça Sorulan Sorular (S.S.S.)
-                </button>
+                </a>
               </li>
             </ul>
           </div>
@@ -567,7 +609,7 @@ export default function App() {
           <div>
             <h5>Üretim &amp; Tedarik</h5>
             <ul>
-              <li>GOLDEN Tambur Haftalık Taze Kavrum</li>
+              <li>{BRAND_CONFIG.city} • GOLDEN Tambur Haftalık Taze Kavrum</li>
               <li>-18°C Soğuk Zincir Patisserie Sevkiyatı</li>
               <li>Bireysel &amp; HoReCa Toptan Satış</li>
               <li>
@@ -606,7 +648,19 @@ export default function App() {
                   <span>Instagram: {BRAND_CONFIG.instagramHandle}</span>
                 </a>
               </li>
-              <li>{BRAND_CONFIG.email}</li>
+              {BRAND_CONFIG.email && (
+                <li>
+                  <a
+                    href={`mailto:${BRAND_CONFIG.email}`}
+                    style={{
+                      color: 'inherit',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    {BRAND_CONFIG.email}
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
         </div>

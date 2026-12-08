@@ -40,9 +40,9 @@ export default function AboutPage({ onNavigate }) {
               kalibrasyonu ve -18°C soğuk zincir pastacılık disiplini yatar.
             </p>
             <p>
-              <strong>chetrefyl©</strong> olarak kendi kavurma evimizde{' '}
+              <strong>chetrefyl©</strong> olarak Kayseri&apos;deki kendi kavurma evimizde{' '}
               <em>Larante Coffee</em> çekirdek ve barista serimizi üretiyor,{' '}
-              <em>Gastro Cake</em> mutfağımızda 36 çeşit şef pastasını sıfır fire
+              <em>Gastro Cake</em> mutfağımızda 38 çeşit şef pastasını sıfır fire
               prensibiyle hazırlıyoruz. Kafelere, otellere ve nitelikli lezzet
               tutkunlarına tek çatı altında kusursuz standart sunuyoruz.
             </p>
@@ -53,7 +53,7 @@ export default function AboutPage({ onNavigate }) {
                 <span>Yöresel Kahve Ülkesi</span>
               </div>
               <div>
-                <strong>36</strong>
+                <strong>38</strong>
                 <span>Artisan Pasta &amp; Cup</span>
               </div>
               <div>
@@ -72,6 +72,7 @@ export default function AboutPage({ onNavigate }) {
             <video
               ref={videoRef}
               src="/media/roaster-live.mp4"
+              poster="/media/roaster-front.jpg"
               autoPlay
               loop
               muted
@@ -168,7 +169,7 @@ export default function AboutPage({ onNavigate }) {
             <figcaption>
               <strong>Şef İşi Patisserie &amp; Soğuk Zincir Güvencesi</strong>
               <span>
-                Boz Antep fıstığından gerçek orman meyvelerine uzanan 36 tatlı
+                Boz Antep fıstığından gerçek orman meyvelerine uzanan 38 tatlı
                 reçetesi, hazır porsiyonlu yapısıyla vitrininize prestij katar.
               </span>
             </figcaption>

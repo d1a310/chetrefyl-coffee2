@@ -2,6 +2,26 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, Plus, Play, CakeSlice, RotateCcw } from 'lucide-react';
 import ChetrefylSceneCanvas from '../three/ChetrefylSceneCanvas';
 
+class SceneErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch() {
+    this.props.onFallback?.();
+  }
+
+  render() {
+    if (this.state.hasError) return null;
+    return this.props.children;
+  }
+}
+
 const clamp01 = (v) => Math.max(0, Math.min(1, v));
 const bandOpacity = (p, inStart, inEnd, outStart, outEnd) => {
   if (p < inStart || p > outEnd) return 0;
@@ -243,14 +263,21 @@ export default function ScrollStoryStage({
         </div>
 
         {/* REAL-TIME 3D WEBGL COFFEE SCENE (Pauses GPU automatically when off-screen!) */}
-        <ChetrefylSceneCanvas
-          scrollProgressRef={scrollProgressRef}
-          active={isActivePage && !isStoryEnded}
-          introPhase={introPhase}
-          introRunId={introRunId}
-          onSceneReady={onSceneReady}
-          onBeanImpact={onBeanImpact}
-        />
+        <SceneErrorBoundary
+          onFallback={() => {
+            onSceneReady?.();
+            onBeanImpact?.();
+          }}
+        >
+          <ChetrefylSceneCanvas
+            scrollProgressRef={scrollProgressRef}
+            active={isActivePage && !isStoryEnded}
+            introPhase={introPhase}
+            introRunId={introRunId}
+            onSceneReady={onSceneReady}
+            onBeanImpact={onBeanImpact}
+          />
+        </SceneErrorBoundary>
 
         {/* FOREGROUND ACT 1: HERO */}
         <div ref={act1FgRef} className="cf-fg-panel cf-fg-panel--act1">

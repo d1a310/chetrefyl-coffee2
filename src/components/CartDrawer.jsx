@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   X,
   Plus,
@@ -17,9 +17,19 @@ export default function CartDrawer({
   items,
   onUpdateQty,
   onRemoveItem,
+  onClearCart,
   onShowToast,
 }) {
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -56,32 +66,51 @@ export default function CartDrawer({
   };
 
   return (
-    <div className="cf-drawer-backdrop" onClick={onClose}>
+    <div
+      className="cf-drawer-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Alışveriş Sepeti"
+      onClick={onClose}
+    >
       <aside
         className="cf-drawer"
         onClick={(e) => e.stopPropagation()}
-        aria-label="Alışveriş Sepeti"
       >
         <div className="cf-drawer__header">
           <div className="cf-drawer__title">
             <ShoppingBag size={20} />
             <h3>chetrefyl Sepetim ({items.reduce((s, i) => s + i.qty, 0)})</h3>
           </div>
-          <button
-            type="button"
-            className="cf-icon-close"
-            onClick={onClose}
-            aria-label="Sepeti Kapat"
-          >
-            <X size={20} />
-          </button>
+          <div className="cf-drawer__head-actions">
+            {items.length > 0 && onClearCart && (
+              <button
+                type="button"
+                className="cf-drawer__clear-btn"
+                onClick={() => {
+                  onClearCart();
+                  onShowToast?.('Sepet temizlendi');
+                }}
+              >
+                Temizle
+              </button>
+            )}
+            <button
+              type="button"
+              className="cf-icon-close"
+              onClick={onClose}
+              aria-label="Sepeti Kapat"
+            >
+              <X size={20} />
+            </button>
+          </div>
         </div>
 
         {items.length === 0 ? (
           <div className="cf-drawer__empty">
             <p>Sepetinizde henüz ürün bulunmuyor.</p>
             <span>
-              Taze kavrum kahvelerimizi, barista soslarımızı veya 36 çeşit şef
+              Taze kavrum kahvelerimizi, barista soslarımızı veya 38 çeşit şef
               pastamızı keşfedin.
             </span>
             <button

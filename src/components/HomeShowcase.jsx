@@ -104,7 +104,7 @@ export default function HomeShowcase({
               className="cf-btn cf-btn--dark"
               onClick={() => onNavigate('pastalar')}
             >
-              <span>36 Çeşit Pastayı İncele</span>
+              <span>38 Çeşit Pastayı İncele</span>
               <ArrowRight size={16} />
             </button>
           </div>

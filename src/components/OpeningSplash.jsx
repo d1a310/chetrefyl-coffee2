@@ -79,13 +79,22 @@ export default function OpeningSplash({
     };
   }, [requestDrop]);
 
-  // Clean unmount once impact shockwave & cinema rails finish opening
+  // Clean unmount once impact shockwave & cinema rails finish opening,
+  // plus a failsafe timeout during 'drop' in case WebGL is disabled or background-throttled.
   useEffect(() => {
-    if (introPhase !== 'impact') return;
-    const doneTimer = window.setTimeout(() => {
-      onFinishedRef.current?.();
-    }, 920);
-    return () => window.clearTimeout(doneTimer);
+    if (introPhase === 'impact') {
+      const doneTimer = window.setTimeout(() => {
+        onFinishedRef.current?.();
+      }, 920);
+      return () => window.clearTimeout(doneTimer);
+    }
+    if (introPhase === 'drop') {
+      const dropFailsafe = window.setTimeout(() => {
+        onFinishedRef.current?.();
+      }, 1450);
+      return () => window.clearTimeout(dropFailsafe);
+    }
+    return undefined;
   }, [introPhase]);
 
   // Instant keyboard drop (Space / Enter / Escape)
@@ -482,7 +491,7 @@ export default function OpeningSplash({
       <div className="cf-aw-rail cf-aw-rail--top">
         <div className="cf-aw-rail__meta">
           <span className="cf-cinema-hud__dot" />
-          <span>CHETREFYL ROASTERY • İSTANBUL</span>
+          <span>CHETREFYL ROASTERY • KAYSERİ</span>
         </div>
         <div className="cf-aw-rail__meta cf-aw-rail__meta--right">
           <span ref={stageRef}>İLK KAVRUM</span>

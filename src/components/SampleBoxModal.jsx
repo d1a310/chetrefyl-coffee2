@@ -126,11 +126,12 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
             <div className="cf-modal-success__icon">
               <CheckCircle2 size={38} />
             </div>
-            <h3 id="cf-sample-modal-title">Tadım Kutusu Talebiniz Alındı!</h3>
+            <h3 id="cf-sample-modal-title">WhatsApp Tadım Talebiniz Hazır!</h3>
             <p>
               <strong>{businessName}</strong> için seçtiğiniz numune paketi
-              sıradaki taze kavrum gününe planlandı. Ekibimiz{' '}
-              <strong>{phone}</strong> numarasından sizinle iletişime geçecektir.
+              mesajı doğrudan <strong>{BRAND_CONFIG.displayPhone}</strong>{' '}
+              WhatsApp hattımıza yönlendirildi. Pencere otomatik açılmadıysa
+              aşağıdaki butonla tek dokunuşta gönderebilirsiniz.
             </p>
 
             <div className="cf-modal-success__actions">
@@ -141,7 +142,7 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                 className="cf-btn cf-btn--whatsapp"
               >
                 <MessageCircle size={17} />
-                <span>WhatsApp ile Hızlı Onayla</span>
+                <span>WhatsApp&apos;tan Gönder</span>
               </a>
 
               <button
@@ -234,7 +235,7 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                   <input
                     id="cf-sample-city"
                     type="text"
-                    placeholder="Örn. İstanbul / Kadıköy"
+                    placeholder="Örn. Kayseri / Melikgazi"
                     value={city}
                     onChange={(e) => setCity(e.target.value)}
                   />

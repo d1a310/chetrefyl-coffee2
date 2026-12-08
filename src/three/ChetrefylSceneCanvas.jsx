@@ -46,9 +46,15 @@ export default function ChetrefylSceneCanvas({
   const introRunIdRef = useRef(introRunId);
   const onSceneReadyRef = useRef(onSceneReady);
   const onBeanImpactRef = useRef(onBeanImpact);
+  const forceResizeRef = useRef(null);
 
   useEffect(() => {
     activeRef.current = active;
+    if (active) {
+      requestAnimationFrame(() => {
+        forceResizeRef.current?.(true);
+      });
+    }
   }, [active]);
 
   useEffect(() => {
@@ -80,14 +86,25 @@ export default function ChetrefylSceneCanvas({
     const maxDpr = isSmallScreen ? 2.0 : isLowPowerDevice ? 1.5 : 1.75;
     let currentDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
-    const renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: true,
-      powerPreference: 'high-performance',
-      stencil: false,
-    });
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+        stencil: false,
+      });
+    } catch {
+      // Graceful fallback when WebGL is disabled or unavailable on the device
+      onSceneReadyRef.current?.();
+      onBeanImpactRef.current?.();
+      return undefined;
+    }
+
+    const initW = Math.max(1, container.clientWidth || window.innerWidth);
+    const initH = Math.max(1, container.clientHeight || window.innerHeight);
     renderer.setPixelRatio(currentDpr);
-    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.setSize(initW, initH);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.14;
@@ -99,7 +116,11 @@ export default function ChetrefylSceneCanvas({
     const onContextLost = (e) => {
       e.preventDefault();
     };
+    const onContextRestored = () => {
+      forceResizeRef.current?.(true);
+    };
     renderer.domElement.addEventListener('webglcontextlost', onContextLost, false);
+    renderer.domElement.addEventListener('webglcontextrestored', onContextRestored, false);
 
     // --- SCENE & BESPOKE HDR COFFEE-STUDIO SOFTBOX ENVIRONMENT ---
     const scene = new THREE.Scene();
@@ -110,7 +131,7 @@ export default function ChetrefylSceneCanvas({
     // --- 50MM CINEMA PRIME CAMERA ---
     const camera = new THREE.PerspectiveCamera(
       36,
-      Math.max(0.5, container.clientWidth / Math.max(1, container.clientHeight)),
+      Math.max(0.5, initW / Math.max(1, initH)),
       0.1,
       45
     );
@@ -414,8 +435,12 @@ export default function ChetrefylSceneCanvas({
     let lastLayoutH = 0;
     const updateLayoutScale = (force = false) => {
       if (!container) return;
-      const w = Math.max(1, container.clientWidth);
-      const h = Math.max(1, container.clientHeight);
+      const rawW = container.clientWidth;
+      const rawH = container.clientHeight;
+      // If Home stage is currently hidden (display: none while on a sub-page), wait until visible!
+      if (rawW < 2 || rawH < 2) return;
+      const w = rawW;
+      const h = rawH;
       // On touch phones, collapsing browser address bar changes height by ~60-110px mid-scroll;
       // skipping unnecessary WebGL buffer reallocations eliminates mobile scroll hitches!
       if (
@@ -436,9 +461,21 @@ export default function ChetrefylSceneCanvas({
       camera.position.z = heroCameraZRef.current;
       camera.updateProjectionMatrix();
     };
+    forceResizeRef.current = updateLayoutScale;
     updateLayoutScale(true);
     const onResize = () => updateLayoutScale(false);
     window.addEventListener('resize', onResize, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            if (lastLayoutW < 2 || lastLayoutH < 2) {
+              updateLayoutScale(true);
+            } else {
+              updateLayoutScale(false);
+            }
+          })
+        : null;
+    if (resizeObserver) resizeObserver.observe(container);
 
     // --- ADAPTIVE 60FPS GOVERNOR & PAUSE-WHEN-HIDDEN RENDER LOOP ---
     let smoothP = scrollProgressRef.current || 0;
@@ -1370,7 +1407,10 @@ export default function ChetrefylSceneCanvas({
 
     return () => {
       cancelAnimationFrame(rafId);
+      forceResizeRef.current = null;
+      if (resizeObserver) resizeObserver.disconnect();
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
+      renderer.domElement.removeEventListener('webglcontextrestored', onContextRestored);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
       envRT.dispose();

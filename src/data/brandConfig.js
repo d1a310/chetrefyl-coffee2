@@ -8,7 +8,9 @@
 export const BRAND_CONFIG = {
   brandName: 'chetrefyl©',
   tagline: 'işler çetrefilleşti?',
-  email: 'info@chetrefyl.com',
+  city: 'Kayseri',
+  siteUrl: '', // Canlı domain alınınca eklenecek (örn: 'https://chetrefyl.com')
+  email: '', // Kurumsal e-posta hazır olunca buraya eklenecek (boşken footer'da otomatik gizlenir)
   whatsappPhone: '905536265023',
   displayPhone: '0553 626 50 23',
   instagramHandle: '@chetrefyl',

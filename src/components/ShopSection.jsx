@@ -420,140 +420,161 @@ export default function ShopSection({
         </div>
 
         {/* Product Grid */}
-        <div className="cf-product-grid">
-          {filtered.map((product) => {
-            const curGrind = selectedGrinds[product.id] || GRIND_OPTIONS[0];
-            const curFlavor = product.flavors
-              ? selectedFlavors[product.id] || product.flavors[0]
-              : '';
-            const isAdded = justAddedId === product.id;
+        {filtered.length === 0 ? (
+          <div className="cf-empty-results" role="status">
+            <Search size={28} />
+            <h3>Aradığınız kritere uygun ürün bulunamadı.</h3>
+            <p>
+              Farklı bir kahve yöresi, şurup aroması ya da kategori seçerek
+              tüm kataloğu yeniden inceleyebilirsiniz.
+            </p>
+            <button
+              type="button"
+              className="cf-btn cf-btn--dark"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveCategory('all');
+              }}
+            >
+              Filtreleri Temizle
+            </button>
+          </div>
+        ) : (
+          <div className="cf-product-grid">
+            {filtered.map((product) => {
+              const curGrind = selectedGrinds[product.id] || GRIND_OPTIONS[0];
+              const curFlavor = product.flavors
+                ? selectedFlavors[product.id] || product.flavors[0]
+                : '';
+              const isAdded = justAddedId === product.id;
 
-            return (
-              <article key={product.id} className="cf-product-card">
-                <div className="cf-product-card__visual">
-                  <span className="cf-product-badge">{product.badge}</span>
-                  <BaristaArtwork product={product} />
-                  {product.roastLevel ? (
-                    <div
-                      className="cf-roast-dots"
-                      title={`Kavrum Derecesi: ${product.roastLabel}`}
-                    >
-                      <span>{product.roastLabel}</span>
-                      <div className="cf-roast-dots__row">
-                        {[1, 2, 3, 4, 5].map((lvl) => (
-                          <i
-                            key={lvl}
-                            className={
-                              lvl <= product.roastLevel ? 'is-filled' : ''
+              return (
+                <article key={product.id} className="cf-product-card">
+                  <div className="cf-product-card__visual">
+                    <span className="cf-product-badge">{product.badge}</span>
+                    <BaristaArtwork product={product} />
+                    {product.roastLevel ? (
+                      <div
+                        className="cf-roast-dots"
+                        title={`Kavrum Derecesi: ${product.roastLabel}`}
+                      >
+                        <span>{product.roastLabel}</span>
+                        <div className="cf-roast-dots__row">
+                          {[1, 2, 3, 4, 5].map((lvl) => (
+                            <i
+                              key={lvl}
+                              className={
+                                lvl <= product.roastLevel ? 'is-filled' : ''
+                              }
+                            />
+                          ))}
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="cf-roast-dots">
+                        <span>Koli İçi: {product.caseCount} Adet</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="cf-product-card__body">
+                    <span className="cf-product-origin">{product.origin}</span>
+                    <h3 className="cf-product-name">{product.name}</h3>
+                    <p className="cf-product-notes">{product.subtitle}</p>
+                    <p className="cf-product-desc">{product.description}</p>
+
+                    {product.tastingProfile && (
+                      <TastingProfileBars
+                        profile={product.tastingProfile}
+                        brewMethods={product.brewMethods}
+                      />
+                    )}
+
+                    <div className="cf-product-config">
+                      {product.flavors && (
+                        <label className="cf-select-label">
+                          <span>{product.flavorLabel || 'Çeşit Seçin'}:</span>
+                          <select
+                            className="cf-grind-select"
+                            value={curFlavor}
+                            onChange={(e) =>
+                              setSelectedFlavors((prev) => ({
+                                ...prev,
+                                [product.id]: e.target.value,
+                              }))
                             }
-                          />
-                        ))}
+                          >
+                            {product.flavors.map((fl) => (
+                              <option key={fl} value={fl}>
+                                {fl}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+
+                      {product.hasGrind && (
+                        <label className="cf-select-label">
+                          <span>Öğütme Derecesi:</span>
+                          <select
+                            className="cf-grind-select"
+                            value={curGrind}
+                            onChange={(e) =>
+                              setSelectedGrinds((prev) => ({
+                                ...prev,
+                                [product.id]: e.target.value,
+                              }))
+                            }
+                          >
+                            {GRIND_OPTIONS.map((g) => (
+                              <option key={g} value={g}>
+                                {g}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+
+                      <div className="cf-equip-specs">
+                        <Package size={14} />
+                        <span>Ambalaj: {product.weightLabel}</span>
+                        <span>•</span>
+                        <span>Koli: {product.caseCount} Adet</span>
                       </div>
                     </div>
-                  ) : (
-                    <div className="cf-roast-dots">
-                      <span>Koli İçi: {product.caseCount} Adet</span>
-                    </div>
-                  )}
-                </div>
 
-                <div className="cf-product-card__body">
-                  <span className="cf-product-origin">{product.origin}</span>
-                  <h3 className="cf-product-name">{product.name}</h3>
-                  <p className="cf-product-notes">{product.subtitle}</p>
-                  <p className="cf-product-desc">{product.description}</p>
+                    <div className="cf-product-card__footer">
+                      <div className="cf-price-block">
+                        <span className="cf-price">
+                          {product.price.toLocaleString('tr-TR')} ₺
+                        </span>
+                        <small>{product.weightLabel} Birim Fiyatı</small>
+                      </div>
 
-                  {product.tastingProfile && (
-                    <TastingProfileBars
-                      profile={product.tastingProfile}
-                      brewMethods={product.brewMethods}
-                    />
-                  )}
-
-                  <div className="cf-product-config">
-                    {product.flavors && (
-                      <label className="cf-select-label">
-                        <span>{product.flavorLabel || 'Çeşit Seçin'}:</span>
-                        <select
-                          className="cf-grind-select"
-                          value={curFlavor}
-                          onChange={(e) =>
-                            setSelectedFlavors((prev) => ({
-                              ...prev,
-                              [product.id]: e.target.value,
-                            }))
-                          }
-                        >
-                          {product.flavors.map((fl) => (
-                            <option key={fl} value={fl}>
-                              {fl}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    )}
-
-                    {product.hasGrind && (
-                      <label className="cf-select-label">
-                        <span>Öğütme Derecesi:</span>
-                        <select
-                          className="cf-grind-select"
-                          value={curGrind}
-                          onChange={(e) =>
-                            setSelectedGrinds((prev) => ({
-                              ...prev,
-                              [product.id]: e.target.value,
-                            }))
-                          }
-                        >
-                          {GRIND_OPTIONS.map((g) => (
-                            <option key={g} value={g}>
-                              {g}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    )}
-
-                    <div className="cf-equip-specs">
-                      <Package size={14} />
-                      <span>Ambalaj: {product.weightLabel}</span>
-                      <span>•</span>
-                      <span>Koli: {product.caseCount} Adet</span>
+                      <button
+                        type="button"
+                        className={`cf-add-btn ${isAdded ? 'is-added' : ''}`}
+                        onClick={() => handleAdd(product)}
+                      >
+                        {isAdded ? (
+                          <>
+                            <Check size={16} />
+                            <span>Eklendi</span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag size={16} />
+                            <span>Sepete Ekle</span>
+                          </>
+                        )}
+                      </button>
                     </div>
                   </div>
-
-                  <div className="cf-product-card__footer">
-                    <div className="cf-price-block">
-                      <span className="cf-price">
-                        {product.price.toLocaleString('tr-TR')} ₺
-                      </span>
-                      <small>{product.weightLabel} Birim Fiyatı</small>
-                    </div>
-
-                    <button
-                      type="button"
-                      className={`cf-add-btn ${isAdded ? 'is-added' : ''}`}
-                      onClick={() => handleAdd(product)}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check size={16} />
-                          <span>Eklendi</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag size={16} />
-                          <span>Sepete Ekle</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );

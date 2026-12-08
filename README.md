@@ -1,6 +1,6 @@
 # chetrefyl© — işler çetrefilleşti?
 
-**chetrefyl©** kahve kavurma evi, **Larante Coffee** çekirdek/barista serisi, **Gastro Cake** 36 çeşit soğuk zincir artisan pasta ve **Barista Akademisi** için **React + Vite + Three.js (WebGL PBR) + GSAP + Lenis** ile geliştirilmiş resmi web uygulaması.
+**chetrefyl©** kahve kavurma evi (Kayseri), **Larante Coffee** çekirdek/barista serisi, **Gastro Cake** 38 çeşit soğuk zincir artisan pasta ve **Barista Akademisi** için **React + Vite + Three.js (WebGL PBR) + GSAP + Lenis** ile geliştirilmiş resmi web uygulaması.
 
 ## Öne Çıkan Özellikler
 
@@ -10,7 +10,7 @@
 2. **6 Sayfalık Tam Marka Mimarisi**
    - `/` Ana Sayfa & 15 Saniyelik Damak Eşleştirici + Canlı GOLDEN Kavrum Takvimi
    - `/kahve` Larante Coffee Harmanları, 12 Ülke Single Origin, Tadım Profili Çubukları & Barista Sos/Şuruplar
-   - `/pastalar` 36 Çeşit Gastro Cake Artisan Pasta, Cheesecake, Cup & Brownie
+   - `/pastalar` 38 Çeşit Gastro Cake Artisan Pasta, Cheesecake, Cup & Brownie
    - `/barista-egitimi` Sertifikalı Barista Akademisi Programları & Başvuru
    - `/hakkimizda` GOLDEN Tambur Canlı Kavrum Videosu & Kalite Laboratuvarı
    - `/sss` Sıkça Sorulan Sorular & Kurumsal HoReCa Teklif Formu

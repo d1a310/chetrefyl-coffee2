@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Canlı domain alındığında aşağıdaki satırı aktif edip sitemap.xml eklenecektir:
+# Sitemap: https://DOMAIN_ADRESINIZ/sitemap.xml

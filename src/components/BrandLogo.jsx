@@ -7,6 +7,7 @@ import React from 'react';
 export default function BrandLogo({
   variant = 'cream', // 'cream' (for dark espresso backgrounds) | 'espresso' (for light cream backgrounds)
   size = 'nav', // 'nav' | 'splash' | 'footer'
+  href,
   onClick,
   className = '',
 }) {
@@ -24,6 +25,31 @@ export default function BrandLogo({
       draggable={false}
     />
   );
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        className={`cf-logo-btn ${className}`}
+        onClick={(e) => {
+          if (
+            onClick &&
+            !e.metaKey &&
+            !e.ctrlKey &&
+            !e.shiftKey &&
+            !e.altKey &&
+            e.button === 0
+          ) {
+            e.preventDefault();
+            onClick(e);
+          }
+        }}
+        aria-label="chetrefyl Ana Sayfa"
+      >
+        {content}
+      </a>
+    );
+  }
 
   if (onClick) {
     return (

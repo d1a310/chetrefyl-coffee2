@@ -11,7 +11,7 @@ import {
 import { PASTRY_PRODUCTS } from '../data/products';
 
 const PASTRY_TABS = [
-  { id: 'all', label: 'Tümü (36 Çeşit)' },
+  { id: 'all', label: 'Tümü (38 Çeşit)' },
   { id: 'dilimli-pasta', label: 'Bütün Dilimli Pastalar' },
   { id: 'cheesecake', label: 'Cheesecake Serisi' },
   { id: 'mono-pasta', label: 'Mono • Cube • Dome' },
@@ -102,7 +102,7 @@ export default function PastriesPage({ onAddToCart }) {
             <span className="cf-eyebrow cf-eyebrow--mocha">
               PASTA & TATLI KATALOĞU
             </span>
-            <h2 className="cf-shop-title">36 İMZA REÇETE.</h2>
+            <h2 className="cf-shop-title">38 İMZA REÇETE.</h2>
           </div>
 
           <div className="cf-search-box">
@@ -139,89 +139,110 @@ export default function PastriesPage({ onAddToCart }) {
         </div>
 
         {/* Studio Cutout Pastry Cards Grid */}
-        <div className="cf-product-grid">
-          {filtered.map((pastry) => {
-            const unitSlicePrice = Math.round(pastry.price / pastry.boxCount);
-            const isAdded = justAddedId === pastry.id;
+        {filtered.length === 0 ? (
+          <div className="cf-empty-results" role="status">
+            <Search size={28} />
+            <h3>Aradığınız kritere uygun pasta bulunamadı.</h3>
+            <p>
+              Farklı bir içerik veya kategori deneyebilir ya da tüm 38 çeşit
+              artisan pastamızı tekrar listeleyebilirsiniz.
+            </p>
+            <button
+              type="button"
+              className="cf-btn cf-btn--dark"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveTab('all');
+              }}
+            >
+              Filtreleri Temizle
+            </button>
+          </div>
+        ) : (
+          <div className="cf-product-grid">
+            {filtered.map((pastry) => {
+              const unitSlicePrice = Math.round(pastry.price / pastry.boxCount);
+              const isAdded = justAddedId === pastry.id;
 
-            return (
-              <article
-                key={pastry.id}
-                className="cf-product-card cf-product-card--pastry"
-              >
-                <div className="cf-product-card__visual cf-pastry-visual">
-                  <span className="cf-product-badge">{pastry.badge}</span>
-                  <img
-                    src={pastry.image}
-                    alt={pastry.name}
-                    className="cf-pastry-cutout-img"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <div className="cf-roast-dots">
-                    <span>
-                      Kutu İçi: {pastry.boxCount} {pastry.unitType}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="cf-product-card__body">
-                  <span className="cf-product-origin">
-                    BİRİM MALİYET: {unitSlicePrice} ₺ / {pastry.unitType.toUpperCase()}
-                  </span>
-                  <h3 className="cf-product-name">{pastry.name}</h3>
-                  <p className="cf-product-desc">
-                    <strong>İçindekiler:</strong> {pastry.ingredients}
-                  </p>
-
-                  <div className="cf-pastry-specs-grid">
-                    <div>
-                      <Scale size={14} />
-                      <span>{pastry.portionWeight}</span>
-                    </div>
-                    <div>
-                      <Snowflake size={14} />
-                      <span>{pastry.frozenLife}</span>
-                    </div>
-                    <div>
-                      <Clock size={14} />
-                      <span>{pastry.fridgeLife}</span>
-                    </div>
-                  </div>
-
-                  <div className="cf-product-card__footer">
-                    <div className="cf-price-block">
-                      <span className="cf-price">
-                        {pastry.price.toLocaleString('tr-TR')} ₺
+              return (
+                <article
+                  key={pastry.id}
+                  className="cf-product-card cf-product-card--pastry"
+                >
+                  <div className="cf-product-card__visual cf-pastry-visual">
+                    <span className="cf-product-badge">{pastry.badge}</span>
+                    <img
+                      src={pastry.image}
+                      alt={pastry.name}
+                      className="cf-pastry-cutout-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <div className="cf-roast-dots">
+                      <span>
+                        Kutu İçi: {pastry.boxCount} {pastry.unitType}
                       </span>
-                      <small>
-                        {pastry.boxCount}&apos;li Kutu Fiyatı ({unitSlicePrice} ₺/adet)
-                      </small>
+                    </div>
+                  </div>
+
+                  <div className="cf-product-card__body">
+                    <span className="cf-product-origin">
+                      BİRİM MALİYET: {unitSlicePrice} ₺ / {pastry.unitType.toUpperCase()}
+                    </span>
+                    <h3 className="cf-product-name">{pastry.name}</h3>
+                    <p className="cf-product-desc">
+                      <strong>İçindekiler:</strong> {pastry.ingredients}
+                    </p>
+
+                    <div className="cf-pastry-specs-grid">
+                      <div>
+                        <Scale size={14} />
+                        <span>{pastry.portionWeight}</span>
+                      </div>
+                      <div>
+                        <Snowflake size={14} />
+                        <span>{pastry.frozenLife}</span>
+                      </div>
+                      <div>
+                        <Clock size={14} />
+                        <span>{pastry.fridgeLife}</span>
+                      </div>
                     </div>
 
-                    <button
-                      type="button"
-                      className={`cf-add-btn ${isAdded ? 'is-added' : ''}`}
-                      onClick={() => handleAddPastry(pastry)}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check size={16} />
-                          <span>Eklendi</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag size={16} />
-                          <span>Sepete Ekle</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="cf-product-card__footer">
+                      <div className="cf-price-block">
+                        <span className="cf-price">
+                          {pastry.price.toLocaleString('tr-TR')} ₺
+                        </span>
+                        <small>
+                          {pastry.boxCount}&apos;li Kutu Fiyatı ({unitSlicePrice} ₺/adet)
+                        </small>
+                      </div>
+
+                      <button
+                        type="button"
+                        className={`cf-add-btn ${isAdded ? 'is-added' : ''}`}
+                        onClick={() => handleAddPastry(pastry)}
+                      >
+                        {isAdded ? (
+                          <>
+                            <Check size={16} />
+                            <span>Eklendi</span>
+                          </>
+                        ) : (
+                          <>
+                            <ShoppingBag size={16} />
+                            <span>Sepete Ekle</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </div>
     </section>
   );
