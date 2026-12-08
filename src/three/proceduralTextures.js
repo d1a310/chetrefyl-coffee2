@@ -138,12 +138,13 @@ export function createCinematicCoffeeEnvironment(renderer) {
  */
 export function createStudioTextures(maxAnisotropy = 4, isMobile = false) {
   const applyAniso = (tex) => {
-    tex.anisotropy = Math.min(maxAnisotropy, isMobile ? 2 : 8);
+    tex.anisotropy = Math.min(maxAnisotropy, isMobile ? 4 : 8);
     return tex;
   };
 
-  const HI = isMobile ? 512 : 1024;
-  const MID = isMobile ? 256 : 512;
+  // Keep crisp Retina textures on phones too (generated once at startup; 0ms extra GPU render cost with mipmaps!)
+  const HI = 1024;
+  const MID = 512;
 
   // ===========================================================================
   // 1. REAL ROASTED ARABICA BEAN MICRO-SKIN PBR SUITE
@@ -643,9 +644,9 @@ export function createStudioTextures(maxAnisotropy = 4, isMobile = false) {
   travertineMap.wrapS = THREE.RepeatWrapping;
   travertineMap.wrapT = THREE.RepeatWrapping;
 
-  // Woven Cream Bouclé / Luxury Suede Cushion Fabric PBR Suite (Albedo + Tangent Normal)
-  const FW = 256;
-  const FH = 256;
+  // Woven Cream Bouclé / Luxury Suede Cushion Fabric PBR Suite (Crisp 512px Albedo + Tangent Normal)
+  const FW = 512;
+  const FH = 512;
   const fabricHeight = new Float32Array(FW * FH);
   const fabricCanvas = document.createElement('canvas');
   fabricCanvas.width = FW;

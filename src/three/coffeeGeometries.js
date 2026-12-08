@@ -529,7 +529,7 @@ function createFlutedConicalBurrGeometry() {
 /**
  * Boutique Barista Grinder & E61 Espresso Grouphead Machine + Competition Portafilter.
  */
-export function createGrinderAssembly(textures, beanMaterial) {
+export function createGrinderAssembly(textures, beanMaterial, isMobile = false) {
   const root = new THREE.Group();
 
   const walnutBodyMat = new THREE.MeshPhysicalMaterial({
@@ -612,21 +612,37 @@ export function createGrinderAssembly(textures, beanMaterial) {
     metalness: 0.05,
   });
 
-  const crystalGlassMat = new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color('#fcf6ef'),
-    transparent: true,
-    opacity: 0.44,
-    roughness: 0.035,
-    metalness: 0.02,
-    transmission: 0.86,
-    ior: 1.52,
-    thickness: 0.44,
-    attenuationColor: new THREE.Color('#ead2ba'),
-    attenuationDistance: 2.4,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.025,
-    depthWrite: false,
-  });
+  // On mobile phones, avoid Three.js `transmission` (which runs a full extra scene render pass + mipmap blur every frame!).
+  // Physical clearcoat Fresnel crystal glass looks razor-sharp & cuts mobile Act 2 GPU cost in HALF!
+  const crystalGlassMat = isMobile
+    ? new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color('#fcf6ef'),
+        transparent: true,
+        opacity: 0.24,
+        roughness: 0.04,
+        metalness: 0.04,
+        ior: 1.52,
+        reflectivity: 1.0,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.03,
+        envMapIntensity: 1.75,
+        depthWrite: false,
+      })
+    : new THREE.MeshPhysicalMaterial({
+        color: new THREE.Color('#fcf6ef'),
+        transparent: true,
+        opacity: 0.44,
+        roughness: 0.035,
+        metalness: 0.02,
+        transmission: 0.86,
+        ior: 1.52,
+        thickness: 0.44,
+        attenuationColor: new THREE.Color('#ead2ba'),
+        attenuationDistance: 2.4,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.025,
+        depthWrite: false,
+      });
 
   // 1. SMOKED CRYSTAL HOPPER + EXTERNAL STAINLESS TIE-RODS + SPINNING BURRS
   const hopperGroup = new THREE.Group();

@@ -109,13 +109,13 @@ export default function OpeningSplash({
     let width = window.innerWidth;
     let height = window.innerHeight;
     let isMobile = width < 768;
-    let dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75);
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
       isMobile = width < 768;
-      dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       canvas.style.width = `${width}px`;

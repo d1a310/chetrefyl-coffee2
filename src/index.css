@@ -3208,13 +3208,39 @@ select {
   .bt-editorial-left,
   .bt-editorial-left--compact {
     max-width: 100% !important;
-    background: rgba(29, 13, 5, 0.76);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(250, 245, 238, 0.14);
+    background: rgba(24, 10, 4, 0.9);
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(226, 188, 130, 0.22);
     border-radius: 22px;
     padding: 1.1rem 1.15rem;
     box-shadow: 0 14px 32px rgba(10, 4, 1, 0.35);
+  }
+
+  /* Kill expensive live-WebGL framebuffer blur & SVG lighting filters on phones -> silky 60fps scroll! */
+  .bt-navbar__inner,
+  .bt-climax-quickcard,
+  .bt-btn--ghost-light,
+  .bt-aw-rail {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  .bt-navbar__inner {
+    background: rgba(26, 12, 5, 0.9);
+  }
+
+  .bt-navbar--light .bt-navbar__inner {
+    background: rgba(250, 245, 238, 0.96);
+  }
+
+  .bt-climax-quickcard {
+    background: rgba(250, 245, 238, 0.97);
+  }
+
+  .bt-puffy-text--cream,
+  .bt-puffy-text--mocha {
+    filter: none !important;
   }
 
   .bt-display-title {

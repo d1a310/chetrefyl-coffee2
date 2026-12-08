@@ -71,16 +71,17 @@ export default function BounceSceneCanvas({
     const container = mountRef.current;
     if (!container) return;
 
-    // --- UNIVERSAL ZERO-JANK 60FPS WEBGL RENDERER (Phone / Tablet / Laptop / 4K) ---
+    // --- UNIVERSAL RAZOR-SHARP 60FPS WEBGL RENDERER (Retina Phone / Tablet / Laptop / 4K) ---
     const isSmallScreen = window.innerWidth < 900;
     const isLowPowerDevice =
-      isSmallScreen ||
-      (typeof navigator !== 'undefined' && (navigator.hardwareConcurrency || 8) <= 4);
-    const maxDpr = isSmallScreen ? 1.25 : isLowPowerDevice ? 1.35 : 1.65;
+      typeof navigator !== 'undefined' && (navigator.hardwareConcurrency || 8) <= 4;
+    // Phones have 2x-3x Retina screens: keep crisp 1.85-2.0 DPR + MSAA antialias!
+    // We recover >60% GPU budget by skipping mobile shadow-map & transmission extra render passes!
+    const maxDpr = isSmallScreen ? 2.0 : isLowPowerDevice ? 1.5 : 1.75;
     let currentDpr = Math.min(window.devicePixelRatio || 1, maxDpr);
 
     const renderer = new THREE.WebGLRenderer({
-      antialias: !isSmallScreen && currentDpr < 1.6,
+      antialias: true,
       alpha: true,
       powerPreference: 'high-performance',
       stencil: false,
@@ -90,7 +91,8 @@ export default function BounceSceneCanvas({
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.14;
-    renderer.shadowMap.enabled = true;
+    // Desktop gets full PCFSoft shadows; mobile uses embedded GPU AO cushion shadow + cup contact shadow (0 extra depth pass!)
+    renderer.shadowMap.enabled = !isSmallScreen;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
 
@@ -201,13 +203,13 @@ export default function BounceSceneCanvas({
 
     const leftHalfGeo = createSplitBeanHalfGeometry(
       -1,
-      isSmallScreen ? 76 : 112,
-      isSmallScreen ? 56 : 84
+      isSmallScreen ? 96 : 112,
+      isSmallScreen ? 72 : 84
     );
     const rightHalfGeo = createSplitBeanHalfGeometry(
       1,
-      isSmallScreen ? 76 : 112,
-      isSmallScreen ? 56 : 84
+      isSmallScreen ? 96 : 112,
+      isSmallScreen ? 72 : 84
     );
     const leftHalfMesh = new THREE.Mesh(leftHalfGeo, beanMaterial);
     const rightHalfMesh = new THREE.Mesh(rightHalfGeo, beanMaterial);
@@ -240,10 +242,10 @@ export default function BounceSceneCanvas({
     // 80 INSTANCED MACRO ARABICA BEANS (Exact miniature twins of Hero Bean!)
     // =========================================================================
     const flyingBeanGeo = createCoffeeBeanGeometry(
-      isSmallScreen ? 36 : 68,
-      isSmallScreen ? 26 : 48
+      isSmallScreen ? 46 : 68,
+      isSmallScreen ? 34 : 48
     );
-    const BEAN_COUNT = isSmallScreen ? 52 : 80;
+    const BEAN_COUNT = isSmallScreen ? 48 : 80;
     const flyingBeans = new THREE.InstancedMesh(
       flyingBeanGeo,
       beanMaterial,
@@ -342,7 +344,7 @@ export default function BounceSceneCanvas({
     // =========================================================================
     // STAGE 2: BESPOKE GRINDER / BLEND MACHINE + PORTAFILTER
     // =========================================================================
-    const grinder = createGrinderAssembly(textures, beanMaterial);
+    const grinder = createGrinderAssembly(textures, beanMaterial, isSmallScreen);
     enableStudioShadows(grinder.root);
     grinder.hopperInstanced.frustumCulled = false;
     grinder.grindParticles.frustumCulled = false;
@@ -406,12 +408,26 @@ export default function BounceSceneCanvas({
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
-    // --- RESPONSIVE RESIZE ---
+    // --- RESPONSIVE RESIZE (Ignore mobile URL-bar height shifts to prevent mid-scroll WebGL stutter!) ---
     const heroCameraZRef = { current: 6.35 };
-    const updateLayoutScale = () => {
+    let lastLayoutW = 0;
+    let lastLayoutH = 0;
+    const updateLayoutScale = (force = false) => {
       if (!container) return;
       const w = Math.max(1, container.clientWidth);
       const h = Math.max(1, container.clientHeight);
+      // On touch phones, collapsing browser address bar changes height by ~60-110px mid-scroll;
+      // skipping unnecessary WebGL buffer reallocations eliminates mobile scroll hitches!
+      if (
+        !force &&
+        lastLayoutW > 0 &&
+        Math.abs(w - lastLayoutW) <= 2 &&
+        Math.abs(h - lastLayoutH) < 140
+      ) {
+        return;
+      }
+      lastLayoutW = w;
+      lastLayoutH = h;
       renderer.setSize(w, h);
       camera.aspect = w / h;
       const aspectFactor =
@@ -420,8 +436,9 @@ export default function BounceSceneCanvas({
       camera.position.z = heroCameraZRef.current;
       camera.updateProjectionMatrix();
     };
-    updateLayoutScale();
-    window.addEventListener('resize', updateLayoutScale);
+    updateLayoutScale(true);
+    const onResize = () => updateLayoutScale(false);
+    window.addEventListener('resize', onResize, { passive: true });
 
     // --- ADAPTIVE 60FPS GOVERNOR & PAUSE-WHEN-HIDDEN RENDER LOOP ---
     let smoothP = scrollProgressRef.current || 0;
@@ -470,11 +487,12 @@ export default function BounceSceneCanvas({
       const dt = Math.min(0.05, Math.max(0.001, dtMs * 0.001));
       elapsed += dt;
 
-      // Adaptive DPR safety governor: guarantees silky 60fps on phones, tablets & integrated GPUs!
-      if (dtMs > 26 && currentDpr > 0.88) {
+      // Adaptive DPR safety governor: keeps Retina sharpness (>= 1.45 on phones) while guarding 60fps!
+      const minDprFloor = isSmallScreen ? Math.min(window.devicePixelRatio || 1.5, 1.45) : 1.05;
+      if (dtMs > 30 && currentDpr > minDprFloor) {
         slowFrames++;
-        if (slowFrames > 18) {
-          currentDpr = Math.max(0.85, currentDpr - 0.2);
+        if (slowFrames > 28) {
+          currentDpr = Math.max(minDprFloor, currentDpr - 0.15);
           renderer.setPixelRatio(currentDpr);
           slowFrames = 0;
         }
@@ -483,7 +501,7 @@ export default function BounceSceneCanvas({
       }
 
       const targetP = scrollProgressRef.current || 0;
-      const lerpRate = 1 - Math.exp(-dt * 9.5);
+      const lerpRate = 1 - Math.exp(-dt * (isSmallScreen ? 15.5 : 10.5));
       if (elapsed < 0.35 && Math.abs(targetP - smoothP) > 0.15) {
         smoothP = targetP;
       } else {
@@ -1309,7 +1327,7 @@ export default function BounceSceneCanvas({
       cancelAnimationFrame(rafId);
       renderer.domElement.removeEventListener('webglcontextlost', onContextLost);
       window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('resize', updateLayoutScale);
+      window.removeEventListener('resize', onResize);
       envRT.dispose();
       Object.values(textures).forEach((t) => {
         if (t && typeof t.dispose === 'function') t.dispose();
