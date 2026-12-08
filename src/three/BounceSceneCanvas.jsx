@@ -431,7 +431,7 @@ export default function BounceSceneCanvas({
       renderer.setSize(w, h);
       camera.aspect = w / h;
       const aspectFactor =
-        camera.aspect < 1.1 ? (1.1 - camera.aspect) * 2.65 : 0;
+        camera.aspect < 1.1 ? (1.1 - camera.aspect) * 2.25 : 0;
       heroCameraZRef.current = 6.35 + aspectFactor;
       camera.position.z = heroCameraZRef.current;
       camera.updateProjectionMatrix();
@@ -501,7 +501,7 @@ export default function BounceSceneCanvas({
       }
 
       const targetP = scrollProgressRef.current || 0;
-      const lerpRate = 1 - Math.exp(-dt * (isSmallScreen ? 15.5 : 10.5));
+      const lerpRate = 1 - Math.exp(-dt * (isSmallScreen ? 11.5 : 10.5));
       if (elapsed < 0.35 && Math.abs(targetP - smoothP) > 0.15) {
         smoothP = targetP;
       } else {
@@ -513,8 +513,18 @@ export default function BounceSceneCanvas({
       pointer.y += (pointer.targetY - pointer.y) * 0.06;
 
       const isMobile = camera.aspect < 0.95;
+      const isPortraitPhone = camera.aspect < 0.78;
       const rightOffset = isMobile ? 0.0 : 0.22;
-      const grinderRightX = isMobile ? -0.14 : 0.56;
+      const grinderRightX = isMobile ? 0.0 : 0.56;
+      const grinderScale = isPortraitPhone ? 0.7 : isMobile ? 0.8 : 0.88;
+      const cupScale = isPortraitPhone ? 0.62 : isMobile ? 0.78 : 0.92;
+      const heroStageScale = isPortraitPhone ? 0.8 : isMobile ? 0.88 : 1.0;
+      const heroStageLiftY = isPortraitPhone ? 0.28 : isMobile ? 0.12 : 0.0;
+      const beanSpreadX = isPortraitPhone ? 0.64 : isMobile ? 0.82 : 1.0;
+
+      heroStage.scale.setScalar(heroStageScale);
+      heroStage.position.y = heroStageLiftY;
+      grinder.root.scale.setScalar(grinderScale);
 
       // Support seamless 0ms intro replay when user clicks "Açılışı Tekrar İzle"
       if (introRunIdRef.current !== lastRunId) {
@@ -599,13 +609,16 @@ export default function BounceSceneCanvas({
       }
 
       // Apply Symmetrical Macro Shot -> Hero Camera framing (seamlessly adapts to phone, tablet & 4K!)
-      const isPortraitPhone = camera.aspect < 0.78;
       const heroCamZ = heroCameraZRef.current;
-      const macroCamZ = isPortraitPhone ? heroCamZ + 0.35 : isMobile ? heroCamZ + 0.15 : 5.35;
+      const macroCamZ = isPortraitPhone
+        ? heroCamZ - 0.35
+        : isMobile
+        ? heroCamZ
+        : 5.35;
       const macroFocusX = 0;
-      const macroFocusY = 2.24;
-      const heroFocusY = isPortraitPhone ? -0.66 : isMobile ? -0.44 : -0.06;
-      const heroCamY = isPortraitPhone ? -0.46 : isMobile ? -0.26 : 0.02;
+      const macroFocusY = heroStageLiftY + 2.16 * heroStageScale;
+      const heroFocusY = isPortraitPhone ? -0.34 : isMobile ? -0.26 : -0.06;
+      const heroCamY = isPortraitPhone ? -0.18 : isMobile ? -0.14 : 0.02;
 
       const breathX = Math.sin(elapsed * 0.45) * 0.018;
       const breathY = Math.cos(elapsed * 0.38) * 0.014;
@@ -615,7 +628,7 @@ export default function BounceSceneCanvas({
       const act2Mix = smoothstep(0.24, 0.4, p) * (1 - smoothstep(0.6, 0.72, p));
       const act3Mix = smoothstep(0.6, 0.75, p);
       // Slight cinema overhead lift in Act 3 so viewer sees straight into the swirling tiger-stripe crema & brimming lip!
-      const act3CamLift = act3Mix * (isMobile ? 0.18 : 0.34);
+      const act3CamLift = act3Mix * (isMobile ? 0.24 : 0.34);
 
       camera.position.x =
         lerp(macroFocusX + pointer.x * 0.1, pointer.x * 0.17, activeCrane) +
@@ -631,14 +644,23 @@ export default function BounceSceneCanvas({
       camera.position.z = lerp(macroCamZ, heroCamZ, activeCrane);
       camera.lookAt(
         lerp(macroFocusX, 0, activeCrane),
-        lerp(macroFocusY, heroFocusY - act3Mix * 0.08, activeCrane) + cameraImpactThud * 0.4,
+        lerp(macroFocusY, heroFocusY - act3Mix * 0.06, activeCrane) +
+          cameraImpactThud * 0.4,
         0
       );
 
       const macroLightBoost = (1 - activeCrane) * 0.5;
-      keyLight.intensity = 2.65 + act2Mix * 0.25 + act3Mix * 0.35 + macroLightBoost * 0.35;
-      warmRimLight.intensity = 2.45 + act3Mix * 0.45 + macroLightBoost * 0.65;
-      scene.environmentIntensity = 0.88 + act2Mix * 0.14 + act3Mix * 0.12;
+      const mobileLightBoost = isSmallScreen ? 0.18 : 0;
+      keyLight.intensity =
+        2.65 +
+        mobileLightBoost +
+        act2Mix * 0.25 +
+        act3Mix * 0.35 +
+        macroLightBoost * 0.35;
+      warmRimLight.intensity =
+        2.45 + mobileLightBoost * 1.1 + act3Mix * 0.45 + macroLightBoost * 0.65;
+      scene.environmentIntensity =
+        0.88 + (isSmallScreen ? 0.08 : 0) + act2Mix * 0.14 + act3Mix * 0.12;
 
       const bPosArr = bokehGeo.attributes.position.array;
       for (let i = 0; i < BOKEH_COUNT; i++) {
@@ -795,12 +817,12 @@ export default function BounceSceneCanvas({
         const alignForPourT = smoothstep(0.6, 0.69, p);
         const retractAfterPourT = smoothstep(0.81, 0.89, p);
 
-        let gy = lerp(-4.2, -0.94, enterT);
-        gy = lerp(gy, 0.42, panToPortaT);
-        gy = lerp(gy, 1.92, alignForPourT);
+        let gy = lerp(-4.2, isPortraitPhone ? -0.44 : -0.94, enterT);
+        gy = lerp(gy, isPortraitPhone ? 0.62 : 0.42, panToPortaT);
+        gy = lerp(gy, isPortraitPhone ? 1.72 : 1.92, alignForPourT);
         gy = lerp(gy, 4.1, retractAfterPourT);
 
-        let gx = lerp(grinderRightX, isMobile ? 0.04 : 0.36, panToPortaT);
+        let gx = lerp(grinderRightX, isMobile ? 0.0 : 0.36, panToPortaT);
         gx = lerp(gx, rightOffset, alignForPourT);
 
         const dosingWindow =
@@ -913,10 +935,20 @@ export default function BounceSceneCanvas({
         const stageEnterT = smoothstep(0.58, 0.69, p);
         const bounceT = smoothstep(0.82, 0.93, p);
 
-        const stageY = lerp(-4.2, isPortraitPhone ? -1.06 : -1.26, stageEnterT);
-        // Shift cup gracefully right so the sweeping obsidian-espresso veil stays 100% inside portrait & desktop viewports!
-        const cupStageX = rightOffset + (isPortraitPhone ? bounceT * 0.36 : isMobile ? bounceT * 0.24 : bounceT * 0.16);
-        cupStage.stageGroup.scale.setScalar(isPortraitPhone ? 0.74 : isMobile ? 0.84 : 0.92);
+        const stageY = lerp(
+          -4.2,
+          isPortraitPhone ? -0.68 : isMobile ? -0.98 : -1.26,
+          stageEnterT
+        );
+        // Keep the porcelain cup, handle & entire sweeping espresso veil 100% uncropped inside narrow 390px phone screens!
+        const cupStageX =
+          rightOffset +
+          (isPortraitPhone
+            ? bounceT * 0.28
+            : isMobile
+            ? bounceT * 0.22
+            : bounceT * 0.16);
+        cupStage.stageGroup.scale.setScalar(cupScale);
         cupStage.stageGroup.position.set(cupStageX, stageY, 0.12);
         cupStage.stageGroup.rotation.y = pointer.x * 0.1;
 
@@ -925,7 +957,11 @@ export default function BounceSceneCanvas({
         const anticipationDip =
           Math.sin(smoothstep(0.79, 0.83, p) * Math.PI) * -0.075;
         const floatWave = Math.sin(elapsed * 2.6) * 0.055 * bounceT;
-        const cupLocalY = 0.06 + anticipationDip + bounceT * 1.24 + floatWave;
+        const cupLocalY =
+          0.06 +
+          anticipationDip +
+          bounceT * (isPortraitPhone ? 1.08 : 1.24) +
+          floatWave;
 
         cupStage.cupGroup.position.set(0, cupLocalY, 0);
         // Gentle tilt forward-left (away from +X handle) with subtle living sway
@@ -1006,9 +1042,9 @@ export default function BounceSceneCanvas({
         cupStage.pourStream.visible = pourOn > 0.01;
         if (cupStage.pourStream.visible) {
           const spoutWorldY = grinder.root.visible
-            ? grinder.root.position.y - 0.955 * 0.88
+            ? grinder.root.position.y - 0.955 * grinderScale
             : 1.08;
-          const localTopY = (spoutWorldY - stageY) / 0.92;
+          const localTopY = (spoutWorldY - stageY) / cupScale;
           const localBottomY = cupLocalY + liquidLevel - 0.025;
           const streamLen = Math.max(0.2, localTopY - localBottomY);
 
@@ -1193,7 +1229,7 @@ export default function BounceSceneCanvas({
       const burstOutT = smoothstep(0.12, 0.24, p);
       const bounceCloudT = smoothstep(0.82, 0.93, p);
       const hopperTargetX = grinder.root.position.x;
-      const hopperTargetY = grinder.root.position.y + 2.52 * 0.88;
+      const hopperTargetY = grinder.root.position.y + 2.52 * grinderScale;
 
       for (let i = 0; i < BEAN_COUNT; i++) {
         const b = beanSeeds[i];
@@ -1205,14 +1241,16 @@ export default function BounceSceneCanvas({
             p
           );
 
-          const startX = b.isAmbientHero ? b.heroPos.x : rightOffset;
+          const startX = b.isAmbientHero
+            ? rightOffset + (b.heroPos.x - 0.22) * beanSpreadX
+            : rightOffset;
           const startY = b.isAmbientHero
-            ? b.heroPos.y + Math.sin(elapsed * 1.5 + b.phase) * 0.08
-            : -0.15;
+            ? b.heroPos.y + heroStageLiftY + Math.sin(elapsed * 1.5 + b.phase) * 0.08
+            : -0.15 + heroStageLiftY;
           const startZ = b.isAmbientHero ? b.heroPos.z : 0.16;
 
-          const peakX = rightOffset + b.burstDir.x * 1.25;
-          const peakY = 0.05 + b.burstDir.y * 0.95;
+          const peakX = rightOffset + b.burstDir.x * 1.25 * beanSpreadX;
+          const peakY = 0.05 + heroStageLiftY + b.burstDir.y * 0.92;
           const peakZ = b.burstDir.z;
 
           let bx = lerp(startX, peakX, burstOutT);
@@ -1221,15 +1259,15 @@ export default function BounceSceneCanvas({
 
           bx = lerp(
             bx,
-            hopperTargetX + Math.cos(b.phase) * 0.34,
+            hopperTargetX + Math.cos(b.phase) * 0.34 * (grinderScale / 0.88),
             delayedFunnel
           );
-          by = lerp(by, hopperTargetY - 0.35, delayedFunnel * delayedFunnel);
-          bz = lerp(bz, Math.sin(b.phase) * 0.34, delayedFunnel);
+          by = lerp(by, hopperTargetY - 0.32, delayedFunnel * delayedFunnel);
+          bz = lerp(bz, Math.sin(b.phase) * 0.34 * (grinderScale / 0.88), delayedFunnel);
 
           let s = b.isAmbientHero
-            ? b.baseScale
-            : b.baseScale * smoothstep(0.115, 0.16, p);
+            ? b.baseScale * (isPortraitPhone ? 0.82 : 1.0)
+            : b.baseScale * (isPortraitPhone ? 0.82 : 1.0) * smoothstep(0.115, 0.16, p);
           s *=
             1 -
             smoothstep(
@@ -1241,8 +1279,8 @@ export default function BounceSceneCanvas({
           dummy.position.set(bx, by, bz);
           // Keep ambient floating hero beans charismatically angled around the suspended 3D bean & jump on cushion impact!
           if (b.isAmbientHero && p < 0.12) {
-            const macroLiftY = (1 - activeCrane) * 2.18;
-            const macroSpread = 1 + (1 - activeCrane) * 0.24;
+            const macroLiftY = (1 - activeCrane) * 2.02 * heroStageScale;
+            const macroSpread = 1 + (1 - activeCrane) * 0.22;
             const sympBounce = impactPuff * 0.26 * (1 + (i % 3) * 0.28);
             dummy.position.x = (dummy.position.x - rightOffset) * macroSpread + lerp(0, rightOffset, activeCrane);
             dummy.position.y += macroLiftY + sympBounce;
@@ -1265,9 +1303,14 @@ export default function BounceSceneCanvas({
           } else {
             const floatX = Math.cos(elapsed * 1.2 + b.phase) * 0.06;
             const floatY = Math.sin(elapsed * 1.6 + b.phase) * 0.08;
+            const targetCloudX =
+              rightOffset + (b.bouncePos.x - 0.18) * beanSpreadX;
+            const targetCloudY =
+              b.bouncePos.y * (isPortraitPhone ? 0.85 : 1.0) +
+              (isPortraitPhone ? 0.22 : 0.0);
             dummy.position.set(
-              lerp(rightOffset, b.bouncePos.x, bounceCloudT) + floatX,
-              lerp(-0.4, b.bouncePos.y, bounceCloudT) + floatY,
+              lerp(rightOffset, targetCloudX, bounceCloudT) + floatX,
+              lerp(-0.2, targetCloudY, bounceCloudT) + floatY,
               lerp(0.1, b.bouncePos.z, bounceCloudT)
             );
             dummy.rotation.set(
@@ -1275,8 +1318,10 @@ export default function BounceSceneCanvas({
               elapsed * b.rotSpeed.y * 0.6 + b.phase,
               elapsed * b.rotSpeed.z * 0.6
             );
-            const activeInBounce = i < 48 ? 1 : 0;
-            dummy.scale.setScalar(b.baseScale * bounceCloudT * activeInBounce);
+            const activeInBounce = i < (isPortraitPhone ? 32 : 48) ? 1 : 0;
+            dummy.scale.setScalar(
+              b.baseScale * (isPortraitPhone ? 0.8 : 1.0) * bounceCloudT * activeInBounce
+            );
           }
         }
 

@@ -4,10 +4,9 @@ import {
   Gift,
   CheckCircle2,
   MessageCircle,
-  Sparkles,
   Check,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/brandConfig';
+import { BRAND_CONFIG, buildWhatsAppUrl } from '../data/brandConfig';
 
 const SAMPLE_OPTIONS = [
   {
@@ -87,8 +86,10 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
       onShowToast?.('Lütfen işletme adı ve telefon numarası girin.');
       return;
     }
+    const url = buildWhatsAppUrl(buildSampleWhatsAppMessage());
     setSubmitted(true);
-    onShowToast?.('Tadım kutusu talebiniz kaydedildi!');
+    window.open(url, '_blank', 'noopener,noreferrer');
+    onShowToast?.('Tadım kutusu talebiniz WhatsApp hattımıza yönlendirildi!');
   };
 
   const handleResetAndClose = () => {
@@ -240,20 +241,15 @@ export default function SampleBoxModal({ isOpen, onClose, onShowToast }) {
                 </div>
               </div>
 
-              <div className="bt-modal-actions">
-                <button type="submit" className="bt-btn bt-btn--dark bt-submit-full">
-                  <Sparkles size={15} />
-                  <span>Tadım Kutusu Talep Et</span>
-                </button>
-                <a
-                  href={buildWhatsAppUrl(buildSampleWhatsAppMessage())}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bt-btn bt-btn--whatsapp bt-submit-full"
-                >
+              <div className="bt-modal-actions bt-modal-actions--single">
+                <button type="submit" className="bt-btn bt-btn--whatsapp bt-submit-full">
                   <MessageCircle size={16} />
-                  <span>WhatsApp&apos;tan İste</span>
-                </a>
+                  <span>WhatsApp&apos;tan Ücretsiz Tadım Kutusu İste</span>
+                </button>
+                <small className="bt-form-direct-note bt-form-direct-note--dark">
+                  Talebiniz doğrudan {BRAND_CONFIG.displayPhone} WhatsApp hattımıza
+                  hazır mesaj olarak açılır.
+                </small>
               </div>
             </form>
           </>

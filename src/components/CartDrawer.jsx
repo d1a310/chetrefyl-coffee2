@@ -4,13 +4,12 @@ import {
   Plus,
   Minus,
   Trash2,
-  CheckCircle2,
   ShoppingBag,
   MessageCircle,
   Copy,
   Check,
 } from 'lucide-react';
-import { buildWhatsAppUrl } from '../data/brandConfig';
+import { BRAND_CONFIG, buildWhatsAppUrl } from '../data/brandConfig';
 
 export default function CartDrawer({
   isOpen,
@@ -18,10 +17,8 @@ export default function CartDrawer({
   items,
   onUpdateQty,
   onRemoveItem,
-  onClearCart,
   onShowToast,
 }) {
-  const [checkedOut, setCheckedOut] = useState(false);
   const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
@@ -58,15 +55,6 @@ export default function CartDrawer({
     }
   };
 
-  const handleCheckout = () => {
-    setCheckedOut(true);
-    setTimeout(() => {
-      onClearCart();
-      setCheckedOut(false);
-      onClose();
-    }, 2600);
-  };
-
   return (
     <div className="bt-drawer-backdrop" onClick={onClose}>
       <aside
@@ -89,16 +77,7 @@ export default function CartDrawer({
           </button>
         </div>
 
-        {checkedOut ? (
-          <div className="bt-drawer__success">
-            <CheckCircle2 size={52} />
-            <h4>Sipariş Talebiniz Alındı!</h4>
-            <p>
-              chetrefyl kavurma ve soğuk zincir sevkiyat ekibimiz siparişinizi
-              hazırlamak üzere kayda aldı.
-            </p>
-          </div>
-        ) : items.length === 0 ? (
+        {items.length === 0 ? (
           <div className="bt-drawer__empty">
             <p>Sepetinizde henüz ürün bulunmuyor.</p>
             <span>
@@ -185,24 +164,20 @@ export default function CartDrawer({
                 <span>WhatsApp ile Siparişi Gönder</span>
               </a>
 
-              <div className="bt-drawer__secondary-row">
-                <button
-                  type="button"
-                  className="bt-btn bt-btn--dark"
-                  onClick={handleCheckout}
-                >
-                  <span>Hızlı Kayıt Oluştur</span>
-                </button>
-                <button
-                  type="button"
-                  className="bt-btn bt-btn--outline-dark"
-                  onClick={handleCopySummary}
-                  title="Sipariş özetini kopyala"
-                >
-                  {copied ? <Check size={15} /> : <Copy size={15} />}
-                  <span>{copied ? 'Kopyalandı' : 'Özeti Kopyala'}</span>
-                </button>
-              </div>
+              <button
+                type="button"
+                className="bt-btn bt-btn--outline-dark bt-btn--full"
+                style={{ marginTop: '0.55rem' }}
+                onClick={handleCopySummary}
+                title="Sipariş özetini kopyala"
+              >
+                {copied ? <Check size={15} /> : <Copy size={15} />}
+                <span>
+                  {copied
+                    ? 'Sipariş Özeti Kopyalandı'
+                    : `Sipariş Özetini Kopyala (${BRAND_CONFIG.displayPhone})`}
+                </span>
+              </button>
             </div>
           </>
         )}

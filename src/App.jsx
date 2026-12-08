@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
-import { Volume2, VolumeX } from 'lucide-react';
 import PuffySvgFilters from './components/PuffySvgFilters';
 import OpeningSplash from './components/OpeningSplash';
 import BrandLogo from './components/BrandLogo';
@@ -17,7 +16,6 @@ import CartDrawer from './components/CartDrawer';
 import SampleBoxModal from './components/SampleBoxModal';
 import { COFFEE_PRODUCTS } from './data/products';
 import { BRAND_CONFIG, buildWhatsAppUrl } from './data/brandConfig';
-import { baristaSoundEngine } from './utils/baristaSoundEngine';
 
 const PATH_TO_PAGE = {
   '/': 'home',
@@ -74,33 +72,11 @@ export default function App() {
   ]);
   const [cartOpen, setCartOpen] = useState(false);
   const [sampleModalOpen, setSampleModalOpen] = useState(false);
-  const [soundEnabled, setSoundEnabled] = useState(false);
   const [toastText, setToastText] = useState('');
 
   useEffect(() => {
     activePageRef.current = activePage;
-    if (activePage !== 'home' && soundEnabled) {
-      baristaSoundEngine.stop();
-      setSoundEnabled(false);
-    }
-  }, [activePage, soundEnabled]);
-
-  // Sync Web Audio Barista ASMR soundscape ONLY when user explicitly enables sound!
-  useEffect(() => {
-    if (!soundEnabled || activePage !== 'home') return undefined;
-    const timer = window.setInterval(() => {
-      baristaSoundEngine.setProgress(scrollProgressRef.current);
-    }, 75);
-    return () => {
-      window.clearInterval(timer);
-    };
-  }, [soundEnabled, activePage]);
-
-  useEffect(() => {
-    return () => {
-      baristaSoundEngine.stop();
-    };
-  }, []);
+  }, [activePage]);
 
   // Browser back/forward support
   useEffect(() => {
@@ -365,20 +341,6 @@ export default function App() {
     [showToast]
   );
 
-  const handleToggleSound = useCallback(async () => {
-    if (soundEnabled) {
-      baristaSoundEngine.stop();
-      setSoundEnabled(false);
-      showToast('Barista ASMR sesi kapatıldı');
-    } else {
-      const started = await baristaSoundEngine.start(scrollProgressRef.current);
-      if (started) {
-        setSoundEnabled(true);
-        showToast('Barista ASMR sesi açık — kaydırarak sesleri dinleyin');
-      }
-    }
-  }, [soundEnabled, showToast]);
-
   const handleQuickAddHeroBlend = useCallback(() => {
     const heroProd = COFFEE_PRODUCTS[0];
     handleAddToCart({
@@ -517,7 +479,7 @@ export default function App() {
           <AboutPage onNavigate={handleNavigate} />
         )}
 
-        {activePage === 'sss' && <FaqPage />}
+        {activePage === 'sss' && <FaqPage onShowToast={showToast} />}
       </main>
 
       <footer className="bt-footer">
@@ -623,28 +585,6 @@ export default function App() {
         onClose={() => setSampleModalOpen(false)}
         onShowToast={showToast}
       />
-
-      {activePage === 'home' && introPhase === 'done' && (!pastStory || soundEnabled) && (
-        <button
-          type="button"
-          className={`bt-asmr-pill ${soundEnabled ? 'is-on' : ''} ${
-            heroLightNav ? 'is-light' : ''
-          } ${pastStory ? 'is-below-stage' : ''}`}
-          onClick={handleToggleSound}
-          aria-pressed={soundEnabled}
-          aria-label={soundEnabled ? 'Barista ASMR sesini kapat' : 'Barista ASMR sesini aç'}
-        >
-          {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
-          <span>{soundEnabled ? 'ASMR Ses Açık' : 'Barista ASMR'}</span>
-          {soundEnabled && (
-            <span className="bt-asmr-bars" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-          )}
-        </button>
-      )}
 
       {toastText && (
         <div className="bt-toast" role="status">

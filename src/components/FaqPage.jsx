@@ -1,6 +1,12 @@
 import React, { useState } from 'react';
-import { ChevronDown, HelpCircle, Send, CheckCircle2 } from 'lucide-react';
+import {
+  ChevronDown,
+  HelpCircle,
+  MessageCircle,
+  CheckCircle2,
+} from 'lucide-react';
 import { FAQ_ITEMS } from '../data/products';
+import { BRAND_CONFIG, buildWhatsAppUrl } from '../data/brandConfig';
 
 const FAQ_CATS = [
   { id: 'all', label: 'Tüm Sorular' },
@@ -9,10 +15,41 @@ const FAQ_CATS = [
   { id: 'siparis', label: 'Sipariş & Kurumsal Tedarik' },
 ];
 
-export default function FaqPage() {
+export default function FaqPage({ onShowToast }) {
   const [activeCat, setActiveCat] = useState('all');
   const [openIndex, setOpenIndex] = useState(0);
   const [formSent, setFormSent] = useState(false);
+  const [bizName, setBizName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [topic, setTopic] = useState('Toptan Kahve & Pasta Tedariki');
+  const [details, setDetails] = useState('');
+  const [lastWaUrl, setLastWaUrl] = useState('');
+
+  const buildInquiryMessage = () =>
+    [
+      'Merhaba chetrefyl© ekibi,',
+      '*Kurumsal Teklif & Katalog Talebi* oluşturuyorum:',
+      '',
+      `Ad / İşletme: ${bizName || '-'}`,
+      `Telefon: ${phone || '-'}`,
+      `Konu: ${topic}`,
+      details.trim() ? `Not / Aylık İhtiyaç: ${details.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!bizName.trim() || !phone.trim()) {
+      onShowToast?.('Lütfen ad/işletme adı ve telefon numarası girin.');
+      return;
+    }
+    const url = buildWhatsAppUrl(buildInquiryMessage());
+    setLastWaUrl(url);
+    setFormSent(true);
+    window.open(url, '_blank', 'noopener,noreferrer');
+    onShowToast?.('Teklif talebiniz WhatsApp hattımıza yönlendirildi');
+  };
 
   const visibleFaqs =
     activeCat === 'all'
@@ -113,34 +150,61 @@ export default function FaqPage() {
             </p>
 
             {formSent ? (
-              <div className="bt-wholesale-success">
-                <CheckCircle2 size={22} />
+              <div className="bt-wholesale-success bt-wholesale-success--stack">
+                <CheckCircle2 size={26} />
                 <div>
-                  <strong>Talebiniz Alındı!</strong>
+                  <strong>WhatsApp Mesajınız Hazırlandı!</strong>
                   <span>
-                    Satış ekibimiz en kısa sürede sizinle iletişime geçecektir.
+                    Talebiniz doğrudan{' '}
+                    <strong>{BRAND_CONFIG.displayPhone}</strong> WhatsApp
+                    hattımıza yönlendirildi. Pencere açılmadıysa aşağıdaki
+                    butonla tek dokunuşta gönderebilirsiniz.
                   </span>
+                </div>
+                <div className="bt-wholesale-success__actions">
+                  <a
+                    href={lastWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bt-btn bt-btn--whatsapp"
+                  >
+                    <MessageCircle size={15} />
+                    <span>WhatsApp&apos;ta Aç ({BRAND_CONFIG.displayPhone})</span>
+                  </a>
+                  <button
+                    type="button"
+                    className="bt-btn bt-btn--ghost-light"
+                    onClick={() => {
+                      setFormSent(false);
+                      setBizName('');
+                      setPhone('');
+                      setDetails('');
+                    }}
+                  >
+                    Yeni Talep
+                  </button>
                 </div>
               </div>
             ) : (
-              <form
-                className="bt-wholesale-form"
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setFormSent(true);
-                }}
-              >
+              <form className="bt-wholesale-form" onSubmit={handleSubmit}>
                 <input
                   type="text"
                   required
+                  value={bizName}
+                  onChange={(e) => setBizName(e.target.value)}
                   placeholder="Adınız / İşletme Adı"
                 />
                 <input
                   type="tel"
                   required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
                   placeholder="Telefon Numaranız"
                 />
-                <select defaultValue="Toptan Kahve & Pasta Tedariki">
+                <select
+                  value={topic}
+                  onChange={(e) => setTopic(e.target.value)}
+                >
                   <option>Toptan Kahve &amp; Pasta Tedariki</option>
                   <option>Sadece Kahve &amp; Barista Sos Grubu</option>
                   <option>Sadece Donuk Pasta &amp; Cheesecake Grubu</option>
@@ -148,12 +212,18 @@ export default function FaqPage() {
                 </select>
                 <textarea
                   rows={3}
+                  value={details}
+                  onChange={(e) => setDetails(e.target.value)}
                   placeholder="Şehir ve tahmini aylık ihtiyacınız (opsiyonel)..."
                 />
-                <button type="submit" className="bt-btn bt-btn--cream">
-                  <Send size={15} />
-                  <span>Teklif &amp; Katalog Talep Et</span>
+                <button type="submit" className="bt-btn bt-btn--whatsapp">
+                  <MessageCircle size={16} />
+                  <span>WhatsApp&apos;tan Teklif &amp; Katalog İste</span>
                 </button>
+                <small className="bt-form-direct-note">
+                  Mesajınız doğrudan {BRAND_CONFIG.displayPhone} WhatsApp
+                  hattımıza iletilir.
+                </small>
               </form>
             )}
           </aside>

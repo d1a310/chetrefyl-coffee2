@@ -11,8 +11,9 @@ import {
   Flame,
   Sliders,
   CupSoda,
-  Send,
+  MessageCircle,
 } from 'lucide-react';
+import { BRAND_CONFIG, buildWhatsAppUrl } from '../data/brandConfig';
 
 const TRAINING_PROGRAMS = [
   {
@@ -104,6 +105,7 @@ export default function BaristaTrainingPage({
   const [phone, setPhone] = useState('');
   const [note, setNote] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [lastWaUrl, setLastWaUrl] = useState('');
 
   const handleChooseProgram = (programId) => {
     setSelectedProgram(programId);
@@ -120,10 +122,30 @@ export default function BaristaTrainingPage({
       onShowToast?.('Lütfen ad soyad ve telefon bilgisini girin.');
       return;
     }
-    setSubmitted(true);
     const prog = TRAINING_PROGRAMS.find((p) => p.id === selectedProgram);
+    const msg = [
+      'Merhaba chetrefyl© Barista Akademisi,',
+      '*Barista Eğitimi Başvurusu* yapmak istiyorum:',
+      '',
+      `Katılım Tipi: ${
+        participantType === 'kurumsal'
+          ? 'Kafe / Ekip Eğitimi (Kurumsal)'
+          : 'Bireysel Katılım'
+      }`,
+      `Program: ${prog?.title || 'Barista Eğitimi'} (${prog?.duration || ''})`,
+      `Ad Soyad / İşletme: ${fullName.trim()}`,
+      `Telefon: ${phone.trim()}`,
+      note.trim() ? `Not: ${note.trim()}` : null,
+    ]
+      .filter(Boolean)
+      .join('\n');
+
+    const waUrl = buildWhatsAppUrl(msg);
+    setLastWaUrl(waUrl);
+    setSubmitted(true);
+    window.open(waUrl, '_blank', 'noopener,noreferrer');
     onShowToast?.(
-      `${prog?.title || 'Barista Eğitimi'} başvurunuz alındı — ekibimiz en kısa sürede dönüş yapacaktır.`
+      'Eğitim başvurunuz WhatsApp hattımıza yönlendirildi'
     );
   };
 
@@ -381,24 +403,36 @@ export default function BaristaTrainingPage({
             {submitted ? (
               <div className="bt-training-success">
                 <Award size={36} />
-                <h3>Başvurun Bize Ulaştı!</h3>
+                <h3>WhatsApp Başvuru Mesajın Hazır!</h3>
                 <p>
-                  <strong>{fullName}</strong>, seçtiğin eğitim programı için
-                  talebin kaydedildi. Akademi ekibimiz <strong>{phone}</strong>{' '}
-                  numarasından en kısa sürede dönüş yapacaktır.
+                  <strong>{fullName}</strong>, eğitim başvuru bilgilerin doğrudan{' '}
+                  <strong>{BRAND_CONFIG.displayPhone}</strong> WhatsApp hattımıza
+                  yönlendirildi. Pencere açılmadıysa aşağıdaki butonla hemen
+                  gönderebilirsin.
                 </p>
-                <button
-                  type="button"
-                  className="bt-btn bt-btn--dark"
-                  onClick={() => {
-                    setSubmitted(false);
-                    setFullName('');
-                    setPhone('');
-                    setNote('');
-                  }}
-                >
-                  Yeni Başvuru Oluştur
-                </button>
+                <div className="bt-cta-row" style={{ justifyContent: 'center' }}>
+                  <a
+                    href={lastWaUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bt-btn bt-btn--whatsapp"
+                  >
+                    <MessageCircle size={16} />
+                    <span>WhatsApp&apos;tan Gönder</span>
+                  </a>
+                  <button
+                    type="button"
+                    className="bt-btn bt-btn--outline-dark"
+                    onClick={() => {
+                      setSubmitted(false);
+                      setFullName('');
+                      setPhone('');
+                      setNote('');
+                    }}
+                  >
+                    Yeni Başvuru
+                  </button>
+                </div>
               </div>
             ) : (
               <>
@@ -473,10 +507,14 @@ export default function BaristaTrainingPage({
                   />
                 </div>
 
-                <button type="submit" className="bt-btn bt-btn--dark bt-submit-full">
-                  <Send size={15} />
-                  <span>Eğitim Başvurusu &amp; Bilgi Talebi Gönder</span>
+                <button type="submit" className="bt-btn bt-btn--whatsapp bt-submit-full">
+                  <MessageCircle size={16} />
+                  <span>WhatsApp ile Eğitim Başvurusu Gönder</span>
                 </button>
+                <small className="bt-form-direct-note bt-form-direct-note--dark">
+                  Başvuru mesajınız doğrudan {BRAND_CONFIG.displayPhone} WhatsApp
+                  hattımıza iletilir.
+                </small>
               </>
             )}
           </form>

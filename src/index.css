@@ -299,6 +299,10 @@ select {
   height: 100%;
 }
 
+.bt-editorial-wave-svg--mobile {
+  display: none;
+}
+
 /* Giant 3D Puffy Inflated Pillow Wordmarks */
 .bt-puffy-hero-wrap {
   position: absolute;
@@ -3189,13 +3193,21 @@ select {
     padding: 0.36rem 0.75rem;
   }
 
-  /* Mobile 3D Stage: Unobstructed upper 52% for 3D Coffee Bean / Machine / Cup + Crisp Bottom-Docked Editorial Card! */
+  .bt-editorial-wave-svg--desktop {
+    display: none;
+  }
+
+  .bt-editorial-wave-svg--mobile {
+    display: block;
+  }
+
+  /* Mobile 3D Stage: Unobstructed upper 64% for 3D Coffee Bean / Machine / Cup + Seamless PC-Style Floating Editorial Footer! */
   .bt-story-container {
-    height: 390vh;
+    height: 345vh;
   }
 
   .bt-fg-panel {
-    padding: 4.8rem 1rem 1.25rem !important;
+    padding: 4.8rem 1.15rem max(1.1rem, env(safe-area-inset-bottom)) !important;
     justify-content: flex-end !important;
   }
 
@@ -3208,13 +3220,23 @@ select {
   .bt-editorial-left,
   .bt-editorial-left--compact {
     max-width: 100% !important;
-    background: rgba(24, 10, 4, 0.9);
+    background: transparent !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    border: 1px solid rgba(226, 188, 130, 0.22);
-    border-radius: 22px;
-    padding: 1.1rem 1.15rem;
-    box-shadow: 0 14px 32px rgba(10, 4, 1, 0.35);
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0.35rem 0.15rem 0.1rem !important;
+    box-shadow: none !important;
+    text-shadow: 0 2px 16px rgba(15, 6, 2, 0.55);
+  }
+
+  .bt-fg-panel--act1 {
+    background: linear-gradient(
+      to top,
+      rgba(26, 12, 5, 0.92) 0%,
+      rgba(26, 12, 5, 0.62) 26%,
+      transparent 48%
+    );
   }
 
   /* Kill expensive live-WebGL framebuffer blur & SVG lighting filters on phones -> silky 60fps scroll! */
@@ -3243,34 +3265,42 @@ select {
     filter: none !important;
   }
 
+  .bt-puffy-text--cream {
+    font-size: clamp(2.3rem, 11vw, 4.4rem) !important;
+  }
+
+  .bt-puffy-text--mocha {
+    font-size: clamp(2.55rem, 12.2vw, 4.8rem) !important;
+  }
+
   .bt-display-title {
-    font-size: clamp(1.65rem, 6.4vw, 2.25rem) !important;
-    margin-bottom: 0.55rem !important;
+    font-size: clamp(1.58rem, 6.2vw, 2.15rem) !important;
+    margin-bottom: 0.45rem !important;
   }
 
   .bt-display-title--md {
-    font-size: clamp(1.5rem, 5.8vw, 2rem) !important;
-    margin-bottom: 0.7rem !important;
+    font-size: clamp(1.48rem, 5.8vw, 1.98rem) !important;
+    margin-bottom: 0.62rem !important;
   }
 
   .bt-eyebrow {
-    font-size: 0.64rem;
-    margin-bottom: 0.4rem;
+    font-size: 0.63rem;
+    margin-bottom: 0.32rem;
   }
 
   .bt-lead {
-    font-size: 0.82rem;
-    line-height: 1.48;
-    margin-bottom: 0.9rem;
+    font-size: 0.81rem;
+    line-height: 1.46;
+    margin-bottom: 0.78rem;
   }
 
   .bt-cta-row {
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
 
   .bt-btn {
-    padding: 0.65rem 1.05rem;
-    font-size: 0.78rem;
+    padding: 0.62rem 1rem;
+    font-size: 0.77rem;
   }
 
   .bt-podium-story-tag,
@@ -3278,32 +3308,32 @@ select {
     display: none;
   }
 
-  /* Show compact floating climax quick-add pill cleanly above bottom card on mobile! */
+  /* Show compact floating climax quick-add pill cleanly beneath editorial CTA on mobile! */
   .bt-climax-quickcard {
     display: flex !important;
     position: static;
     width: 100%;
-    padding: 0.75rem 1rem;
+    padding: 0.68rem 0.9rem;
     border-radius: 16px;
     justify-content: space-between;
   }
 
   .bt-puffy-hero-wrap {
     align-items: flex-start;
-    padding-top: 14vh;
+    padding-top: 12.5vh;
     padding-left: 0;
   }
 
   .bt-puffy-bounce-climax {
     align-items: flex-start;
-    padding-top: 15vh;
+    padding-top: 14.5vh;
     padding-left: 0;
   }
 
   .bt-giant-num--01 {
-    top: 12vh;
+    top: 10.5vh;
     right: 4vw;
-    font-size: 4.6rem;
+    font-size: 4.2rem;
   }
 
   .bt-giant-num--02,
@@ -3313,7 +3343,7 @@ select {
 
   .bt-stage-hud {
     right: 0.5rem;
-    top: 36%;
+    top: 34%;
   }
 
   .bt-hud-dot__label {
@@ -4570,8 +4600,7 @@ select {
 @media (prefers-reduced-motion: reduce) {
   .bt-cinema-hud__dot,
   .bt-aw-brand__sheen,
-  .bt-roast-dot,
-  .bt-asmr-bars i {
+  .bt-roast-dot {
     animation: none !important;
   }
 }
@@ -5260,86 +5289,33 @@ select {
   margin-top: 0.5rem;
 }
 
-/* 6. Discreet Floating Barista ASMR Sound Toggle Pill */
-.bt-asmr-pill {
-  position: fixed;
-  top: 5.5rem;
-  right: 1.8rem;
-  z-index: 65;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.48rem;
-  padding: 0.5rem 0.88rem;
-  border-radius: 999px;
-  border: 1px solid rgba(232, 198, 142, 0.36);
-  background: rgba(24, 11, 4, 0.84);
-  color: #f6e3c2;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  cursor: pointer;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease,
-    border-color 0.25s ease;
+.bt-modal-actions--single {
+  grid-template-columns: 1fr;
 }
 
-.bt-asmr-pill:hover {
-  transform: translateY(-1px);
-  border-color: rgba(232, 198, 142, 0.75);
-}
-
-.bt-asmr-pill.is-light {
-  background: rgba(250, 245, 238, 0.92);
-  color: var(--espresso-950);
-  border-color: rgba(43, 21, 9, 0.2);
-  box-shadow: 0 10px 24px rgba(43, 21, 9, 0.12);
-}
-
-.bt-asmr-pill.is-on {
-  background: linear-gradient(135deg, #3c1c0b 0%, #1d0c04 100%);
-  color: #f7e3c0;
-  border-color: #e4be83;
-}
-
-.bt-asmr-pill.is-below-stage {
-  top: auto;
-  right: auto;
-  bottom: max(1.15rem, env(safe-area-inset-bottom));
-  left: 1.25rem;
-}
-
-.bt-asmr-bars {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 11px;
-  margin-left: 2px;
-}
-
-.bt-asmr-bars i {
+.bt-form-direct-note {
   display: block;
-  width: 2.5px;
-  height: 100%;
-  border-radius: 99px;
-  background: #e8c68e;
-  animation: btAsmrEq 0.9s ease-in-out infinite;
+  text-align: center;
+  font-size: 0.74rem;
+  color: rgba(250, 245, 238, 0.7);
+  margin-top: 0.25rem;
 }
 
-.bt-asmr-bars i:nth-child(2) {
-  animation-delay: 0.18s;
+.bt-form-direct-note--dark {
+  color: rgba(43, 21, 9, 0.62);
 }
 
-.bt-asmr-bars i:nth-child(3) {
-  animation-delay: 0.36s;
+.bt-wholesale-success--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
 }
 
-@keyframes btAsmrEq {
-  0%, 100% {
-    transform: scaleY(0.32);
-  }
-  50% {
-    transform: scaleY(1);
-  }
+.bt-wholesale-success__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  width: 100%;
 }
 
 /* Responsive Breakpoints for All New Luxury Modules */
@@ -5368,20 +5344,12 @@ select {
   }
 
   .bt-sample-checks,
-  .bt-modal-actions,
-  .bt-drawer__secondary-row {
+  .bt-modal-actions {
     grid-template-columns: 1fr;
   }
 
   .bt-pair-pastry-layout {
     flex-direction: column;
     align-items: flex-start;
-  }
-
-  .bt-asmr-pill {
-    top: calc(4.65rem + env(safe-area-inset-top));
-    right: 0.9rem;
-    padding: 0.42rem 0.72rem;
-    font-size: 0.7rem;
   }
 }

@@ -60,8 +60,9 @@ export default function ScrollStoryStage({
       if (Math.abs(p - lastP) < 0.0002) return;
       lastP = p;
 
+      const isCompactViewport = window.innerWidth <= 960;
       const act1FgOpacity = p <= 0.16 ? 1 : clamp01(1 - (p - 0.16) / 0.1);
-      const act1WordmarkY = -p * 420;
+      const act1WordmarkY = -p * (isCompactViewport ? 220 : 420);
       const act1WordmarkOp = clamp01(1 - (p - 0.18) / 0.12);
 
       const act2BgOpacity = clamp01((p - 0.24) / 0.09);
@@ -80,27 +81,28 @@ export default function ScrollStoryStage({
         act2BgRef.current.style.opacity = String(act2BgOpacity);
       }
       if (num01Ref.current) {
-        num01Ref.current.style.transform = `translate3d(0, ${(0.45 - p) * 140}px, 0)`;
+        num01Ref.current.style.transform = `translate3d(0, ${(0.45 - p) * (isCompactViewport ? 65 : 140)}px, 0)`;
       }
       if (num02Ref.current) {
-        num02Ref.current.style.transform = `translate3d(0, ${(0.45 - p) * 90}px, 0)`;
+        num02Ref.current.style.transform = `translate3d(0, ${(0.45 - p) * (isCompactViewport ? 45 : 90)}px, 0)`;
       }
       if (act3BgRef.current) {
         act3BgRef.current.style.opacity = String(act3BgOpacity);
       }
       if (puffyClimaxRef.current) {
         puffyClimaxRef.current.style.opacity = String(act3BounceWordOpacity);
-        puffyClimaxRef.current.style.transform = `translate3d(0, ${(1 - act3BounceWordOpacity) * 65}px, 0)`;
+        puffyClimaxRef.current.style.transform = `translate3d(0, ${(1 - act3BounceWordOpacity) * (isCompactViewport ? 36 : 65)}px, 0)`;
       }
       if (act1FgRef.current) {
         act1FgRef.current.style.opacity = String(act1FgOpacity);
-        act1FgRef.current.style.transform = `translate3d(0, ${-p * 180}px, 0)`;
+        // On portrait mobile, keep bottom editorial copy gently grounded so it NEVER rides up over the splitting 3D bean!
+        act1FgRef.current.style.transform = `translate3d(0, ${-p * (isCompactViewport ? 34 : 180)}px, 0)`;
         act1FgRef.current.style.pointerEvents =
           act1FgOpacity > 0.25 ? 'auto' : 'none';
       }
       if (act2FgRef.current) {
         act2FgRef.current.style.opacity = String(act2FgOpacity);
-        act2FgRef.current.style.transform = `translate3d(0, ${(0.43 - p) * 70}px, 0)`;
+        act2FgRef.current.style.transform = `translate3d(0, ${(0.43 - p) * (isCompactViewport ? 22 : 70)}px, 0)`;
         act2FgRef.current.style.pointerEvents =
           act2FgOpacity > 0.35 ? 'auto' : 'none';
       }
@@ -156,7 +158,7 @@ export default function ScrollStoryStage({
           style={{ opacity: 0 }}
         >
           <svg
-            className="bt-editorial-wave-svg"
+            className="bt-editorial-wave-svg bt-editorial-wave-svg--desktop"
             viewBox="0 0 1440 900"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -169,6 +171,22 @@ export default function ScrollStoryStage({
             <path
               d="M0,625 C175,650 365,725 690,825 L890,900 L0,900 Z"
               fill="#f1e7dc"
+            />
+          </svg>
+          <svg
+            className="bt-editorial-wave-svg bt-editorial-wave-svg--mobile"
+            viewBox="0 0 430 932"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <rect width="430" height="932" fill="#d9c4ad" />
+            <path
+              d="M0,0 L430,0 L430,175 C325,212 135,148 0,192 Z"
+              fill="#ece1d3"
+            />
+            <path
+              d="M0,628 C115,592 315,664 430,618 L430,932 L0,932 Z"
+              fill="#3b1f0f"
             />
           </svg>
 
@@ -187,7 +205,7 @@ export default function ScrollStoryStage({
           style={{ opacity: 0 }}
         >
           <svg
-            className="bt-editorial-wave-svg"
+            className="bt-editorial-wave-svg bt-editorial-wave-svg--desktop"
             viewBox="0 0 1440 900"
             preserveAspectRatio="none"
             aria-hidden="true"
@@ -196,6 +214,18 @@ export default function ScrollStoryStage({
             <path
               d="M0,0 L650,0 C610,235 510,430 330,495 C175,550 65,525 0,490 Z"
               fill="#422412"
+            />
+          </svg>
+          <svg
+            className="bt-editorial-wave-svg bt-editorial-wave-svg--mobile"
+            viewBox="0 0 430 932"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <rect width="430" height="932" fill="#e9ddd0" />
+            <path
+              d="M0,636 C128,596 308,672 430,622 L430,932 L0,932 Z"
+              fill="#3c2010"
             />
           </svg>
 
