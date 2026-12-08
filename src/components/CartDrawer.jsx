@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
-import { X, Plus, Minus, Trash2, CheckCircle2, ShoppingBag } from 'lucide-react';
+import {
+  X,
+  Plus,
+  Minus,
+  Trash2,
+  CheckCircle2,
+  ShoppingBag,
+  MessageCircle,
+  Copy,
+  Check,
+} from 'lucide-react';
+import { buildWhatsAppUrl } from '../data/brandConfig';
 
 export default function CartDrawer({
   isOpen,
@@ -8,12 +19,44 @@ export default function CartDrawer({
   onUpdateQty,
   onRemoveItem,
   onClearCart,
+  onShowToast,
 }) {
   const [checkedOut, setCheckedOut] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   if (!isOpen) return null;
 
   const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+  const buildOrderText = () => {
+    const lines = [
+      'Merhaba chetrefyl© ekibi, yeni sipariş oluşturmak istiyorum:',
+      '',
+      ...items.map(
+        (item, idx) =>
+          `${idx + 1}. *${item.name}* — ${item.qty} adet (${item.weight}${
+            item.grind ? ` • ${item.grind}` : ''
+          }) = ${(item.price * item.qty).toLocaleString('tr-TR')} ₺`
+      ),
+      '',
+      `*Genel Toplam: ${subtotal.toLocaleString('tr-TR')} ₺*`,
+      '',
+      'Teslimat ve güncel kavrum bilgisi için dönüşünüzü rica ederim.',
+    ];
+    return lines.join('\n');
+  };
+
+  const handleCopySummary = async () => {
+    const text = buildOrderText().replace(/\*/g, '');
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      onShowToast?.('Sipariş özeti panoya kopyalandı');
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      onShowToast?.('Kopyalama desteklenmiyor — WhatsApp butonunu kullanabilirsiniz.');
+    }
+  };
 
   const handleCheckout = () => {
     setCheckedOut(true);
@@ -131,13 +174,35 @@ export default function CartDrawer({
                 <span>Genel Toplam</span>
                 <strong>{subtotal.toLocaleString('tr-TR')} ₺</strong>
               </div>
-              <button
-                type="button"
-                className="bt-btn bt-btn--dark bt-btn--full"
-                onClick={handleCheckout}
+
+              <a
+                href={buildWhatsAppUrl(buildOrderText())}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bt-btn bt-btn--whatsapp bt-btn--full"
               >
-                Siparişi Tamamla
-              </button>
+                <MessageCircle size={17} />
+                <span>WhatsApp ile Siparişi Gönder</span>
+              </a>
+
+              <div className="bt-drawer__secondary-row">
+                <button
+                  type="button"
+                  className="bt-btn bt-btn--dark"
+                  onClick={handleCheckout}
+                >
+                  <span>Hızlı Kayıt Oluştur</span>
+                </button>
+                <button
+                  type="button"
+                  className="bt-btn bt-btn--outline-dark"
+                  onClick={handleCopySummary}
+                  title="Sipariş özetini kopyala"
+                >
+                  {copied ? <Check size={15} /> : <Copy size={15} />}
+                  <span>{copied ? 'Kopyalandı' : 'Özeti Kopyala'}</span>
+                </button>
+              </div>
             </div>
           </>
         )}

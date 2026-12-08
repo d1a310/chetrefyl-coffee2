@@ -92,7 +92,11 @@ const CURRICULUM_PILLARS = [
   },
 ];
 
-export default function BaristaTrainingPage({ onNavigate, onShowToast }) {
+export default function BaristaTrainingPage({
+  onNavigate,
+  onShowToast,
+  onOpenSampleModal,
+}) {
   const formRef = useRef(null);
   const [selectedProgram, setSelectedProgram] = useState(TRAINING_PROGRAMS[0].id);
   const [participantType, setParticipantType] = useState('bireysel');
@@ -183,9 +187,13 @@ export default function BaristaTrainingPage({ onNavigate, onShowToast }) {
               <button
                 type="button"
                 className="bt-btn bt-btn--outline-dark"
-                onClick={() => onNavigate('kahve')}
+                onClick={() =>
+                  onOpenSampleModal
+                    ? onOpenSampleModal()
+                    : onNavigate('kahve')
+                }
               >
-                <span>Eğitimde Kullanılan Harmanlar</span>
+                <span>Kafe Tadım Kutusu İste</span>
               </button>
             </div>
           </div>

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
+import { Volume2, VolumeX } from 'lucide-react';
 import PuffySvgFilters from './components/PuffySvgFilters';
 import OpeningSplash from './components/OpeningSplash';
 import BrandLogo from './components/BrandLogo';
@@ -13,7 +14,9 @@ import AboutPage from './components/AboutPage';
 import BaristaTrainingPage from './components/BaristaTrainingPage';
 import FaqPage from './components/FaqPage';
 import CartDrawer from './components/CartDrawer';
+import SampleBoxModal from './components/SampleBoxModal';
 import { COFFEE_PRODUCTS } from './data/products';
+import { baristaSoundEngine } from './utils/baristaSoundEngine';
 
 const PATH_TO_PAGE = {
   '/': 'home',
@@ -69,11 +72,34 @@ export default function App() {
     },
   ]);
   const [cartOpen, setCartOpen] = useState(false);
+  const [sampleModalOpen, setSampleModalOpen] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
   const [toastText, setToastText] = useState('');
 
   useEffect(() => {
     activePageRef.current = activePage;
-  }, [activePage]);
+    if (activePage !== 'home' && soundEnabled) {
+      baristaSoundEngine.stop();
+      setSoundEnabled(false);
+    }
+  }, [activePage, soundEnabled]);
+
+  // Sync Web Audio Barista ASMR soundscape ONLY when user explicitly enables sound!
+  useEffect(() => {
+    if (!soundEnabled || activePage !== 'home') return undefined;
+    const timer = window.setInterval(() => {
+      baristaSoundEngine.setProgress(scrollProgressRef.current);
+    }, 75);
+    return () => {
+      window.clearInterval(timer);
+    };
+  }, [soundEnabled, activePage]);
+
+  useEffect(() => {
+    return () => {
+      baristaSoundEngine.stop();
+    };
+  }, []);
 
   // Browser back/forward support
   useEffect(() => {
@@ -248,13 +274,23 @@ export default function App() {
   // DEV-ONLY visual QA hook: /?qa_p=0.9 sets scroll stage directly without disturbing fixed viewport
   useEffect(() => {
     if (!import.meta.env.DEV) return undefined;
-    const qaP = parseFloat(new URLSearchParams(window.location.search).get('qa_p'));
-    if (Number.isNaN(qaP)) return undefined;
-    const clamped = Math.max(0, Math.min(1, qaP));
-    qaLockedPRef.current = clamped;
-    scrollProgressRef.current = clamped;
-    setHeroLightNav(clamped > 0.64);
-    setIntroPhase('done');
+    const params = new URLSearchParams(window.location.search);
+    const qaP = parseFloat(params.get('qa_p'));
+    if (!Number.isNaN(qaP)) {
+      const clamped = Math.max(0, Math.min(1, qaP));
+      qaLockedPRef.current = clamped;
+      scrollProgressRef.current = clamped;
+      setHeroLightNav(clamped > 0.64);
+      setIntroPhase('done');
+    }
+    const qaView = params.get('qa_view');
+    if (qaView === 'cart') {
+      setIntroPhase('done');
+      setCartOpen(true);
+    } else if (qaView === 'sample') {
+      setIntroPhase('done');
+      setSampleModalOpen(true);
+    }
     return undefined;
   }, []);
 
@@ -307,6 +343,40 @@ export default function App() {
     },
     [showToast]
   );
+
+  const handleAddBundle = useCallback(
+    (bundleItems) => {
+      setCartItems((prev) => {
+        const copy = [...prev];
+        bundleItems.forEach((newItem) => {
+          const idx = copy.findIndex((x) => x.cartKey === newItem.cartKey);
+          if (idx >= 0) {
+            copy[idx] = { ...copy[idx], qty: copy[idx].qty + 1 };
+          } else {
+            copy.push({ ...newItem, qty: 1 });
+          }
+        });
+        return copy;
+      });
+      showToast('Önerilen kahve & pasta ikilisi sepete eklendi');
+      setCartOpen(true);
+    },
+    [showToast]
+  );
+
+  const handleToggleSound = useCallback(async () => {
+    if (soundEnabled) {
+      baristaSoundEngine.stop();
+      setSoundEnabled(false);
+      showToast('Barista ASMR sesi kapatıldı');
+    } else {
+      const started = await baristaSoundEngine.start(scrollProgressRef.current);
+      if (started) {
+        setSoundEnabled(true);
+        showToast('Barista ASMR sesi açık — kaydırarak sesleri dinleyin');
+      }
+    }
+  }, [soundEnabled, showToast]);
 
   const handleQuickAddHeroBlend = useCallback(() => {
     const heroProd = COFFEE_PRODUCTS[0];
@@ -416,12 +486,18 @@ export default function App() {
           <HomeShowcase
             onNavigate={handleNavigate}
             onAddToCart={handleAddToCart}
+            onAddBundle={handleAddBundle}
+            onOpenSampleModal={() => setSampleModalOpen(true)}
           />
         </div>
 
         {/* SUB-PAGES */}
         {activePage === 'kahve' && (
-          <ShopSection onAddToCart={handleAddToCart} isStandalonePage />
+          <ShopSection
+            onAddToCart={handleAddToCart}
+            onOpenSampleModal={() => setSampleModalOpen(true)}
+            isStandalonePage
+          />
         )}
 
         {activePage === 'pastalar' && (
@@ -432,6 +508,7 @@ export default function App() {
           <BaristaTrainingPage
             onNavigate={handleNavigate}
             onShowToast={showToast}
+            onOpenSampleModal={() => setSampleModalOpen(true)}
           />
         )}
 
@@ -527,7 +604,36 @@ export default function App() {
         onUpdateQty={handleUpdateQty}
         onRemoveItem={handleRemoveItem}
         onClearCart={handleClearCart}
+        onShowToast={showToast}
       />
+
+      <SampleBoxModal
+        isOpen={sampleModalOpen}
+        onClose={() => setSampleModalOpen(false)}
+        onShowToast={showToast}
+      />
+
+      {activePage === 'home' && introPhase === 'done' && (!pastStory || soundEnabled) && (
+        <button
+          type="button"
+          className={`bt-asmr-pill ${soundEnabled ? 'is-on' : ''} ${
+            heroLightNav ? 'is-light' : ''
+          } ${pastStory ? 'is-below-stage' : ''}`}
+          onClick={handleToggleSound}
+          aria-pressed={soundEnabled}
+          aria-label={soundEnabled ? 'Barista ASMR sesini kapat' : 'Barista ASMR sesini aç'}
+        >
+          {soundEnabled ? <Volume2 size={15} /> : <VolumeX size={15} />}
+          <span>{soundEnabled ? 'ASMR Ses Açık' : 'Barista ASMR'}</span>
+          {soundEnabled && (
+            <span className="bt-asmr-bars" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
+        </button>
+      )}
 
       {toastText && (
         <div className="bt-toast" role="status">

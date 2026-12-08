@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <radialGradient id="bg" cx="35%" cy="28%" r="78%">
+      <stop offset="0%" stop-color="#3c1b0c" />
+      <stop offset="58%" stop-color="#1e0d05" />
+      <stop offset="100%" stop-color="#100602" />
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7e2bc" />
+      <stop offset="50%" stop-color="#d7a663" />
+      <stop offset="100%" stop-color="#9e6d32" />
+    </linearGradient>
+    <radialGradient id="bean" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#8b4d27" />
+      <stop offset="52%" stop-color="#47200d" />
+      <stop offset="100%" stop-color="#1a0903" />
+    </radialGradient>
+  </defs>
+
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#bg)" />
+  <rect x="5.5" y="5.5" width="53" height="53" rx="12" fill="none" stroke="url(#gold)" stroke-opacity="0.45" stroke-width="1.2" />
+
+  <g transform="translate(32 32) rotate(-24)">
+    <ellipse cx="1.2" cy="2.2" rx="14.2" ry="19.6" fill="rgba(0,0,0,0.42)" />
+    <ellipse cx="0" cy="0" rx="14" ry="19.5" fill="url(#bean)" stroke="url(#gold)" stroke-width="1.35" />
+    <ellipse cx="-5.2" cy="-5.2" rx="4.2" ry="9.5" fill="rgba(255,226,190,0.18)" />
+    <path d="M-1.2,-17.2 C4.2,-6.4 -4.2,6.4 1.1,17.2" fill="none" stroke="#130602" stroke-width="3.6" stroke-linecap="round" />
+    <path d="M-1.2,-16.8 C3.9,-6.2 -3.9,6.2 1.1,16.8" fill="none" stroke="url(#gold)" stroke-width="1.45" stroke-linecap="round" />
+  </g>
+</svg>

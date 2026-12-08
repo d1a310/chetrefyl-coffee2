@@ -5,12 +5,20 @@ import {
   PASTRY_PRODUCTS,
   FAQ_ITEMS,
 } from '../data/products';
+import TastingProfileBars from './TastingProfileBars';
+import RoastScheduleRibbon from './RoastScheduleRibbon';
+import PairingConcierge from './PairingConcierge';
 
 /**
  * Curated Below-the-Fold Home Page Sections right underneath the 430vh 3D Coffee Scroll Stage.
  * Keeps the Home DOM sleek & fast while connecting smoothly into Kahve, Pastalar, Hakkımızda & S.S.S.
  */
-export default function HomeShowcase({ onNavigate, onAddToCart }) {
+export default function HomeShowcase({
+  onNavigate,
+  onAddToCart,
+  onAddBundle,
+  onOpenSampleModal,
+}) {
   const featuredCoffees = COFFEE_PRODUCTS.filter((p) => p.featuredHome);
   const featuredPastries = PASTRY_PRODUCTS.filter((p) => p.featuredHome);
 
@@ -19,6 +27,8 @@ export default function HomeShowcase({ onNavigate, onAddToCart }) {
       {/* 1. SIGNATURE COFFEE & BARISTA HIGHLIGHTS */}
       <section className="bt-home-band bt-home-band--cream">
         <div className="bt-container">
+          <RoastScheduleRibbon onOpenSampleModal={onOpenSampleModal} />
+
           <div className="bt-band-head">
             <div>
               <span className="bt-eyebrow bt-eyebrow--mocha">
@@ -46,6 +56,12 @@ export default function HomeShowcase({ onNavigate, onAddToCart }) {
                 <h3>{coffee.name}</h3>
                 <p className="bt-product-notes">{coffee.subtitle}</p>
                 <p className="bt-mini-desc">{coffee.description}</p>
+                {coffee.tastingProfile && (
+                  <TastingProfileBars
+                    profile={coffee.tastingProfile}
+                    compact
+                  />
+                )}
                 <div className="bt-mini-card__foot">
                   <strong>{coffee.price.toLocaleString('tr-TR')} ₺</strong>
                   <button
@@ -149,6 +165,9 @@ export default function HomeShowcase({ onNavigate, onAddToCart }) {
           </div>
         </div>
       </section>
+
+      {/* 2.5 INTERACTIVE 15-SECOND COFFEE & PASTRY PAIRING CONCIERGE */}
+      <PairingConcierge onAddBundle={onAddBundle} />
 
       {/* 3. BARISTA ACADEMY SPOTLIGHT */}
       <section className="bt-home-band bt-home-band--cream">

@@ -9,6 +9,8 @@ import {
   Package,
 } from 'lucide-react';
 import { COFFEE_PRODUCTS, GRIND_OPTIONS } from '../data/products';
+import TastingProfileBars from './TastingProfileBars';
+import RoastScheduleRibbon from './RoastScheduleRibbon';
 
 function BaristaArtwork({ product }) {
   const kind = product.isBaristaBottle;
@@ -265,6 +267,7 @@ function BaristaArtwork({ product }) {
 
 export default function ShopSection({
   onAddToCart,
+  onOpenSampleModal,
   isStandalonePage = false,
 }) {
   const [activeCategory, setActiveCategory] = useState('all');
@@ -347,6 +350,9 @@ export default function ShopSection({
             </div>
           </div>
         )}
+
+        {/* Dynamic Weekly GOLDEN Roast Schedule + HoReCa Sample CTA */}
+        <RoastScheduleRibbon onOpenSampleModal={onOpenSampleModal} />
 
         {/* Top Trust Strip */}
         <div className="bt-trust-bar">
@@ -456,6 +462,13 @@ export default function ShopSection({
                   <h3 className="bt-product-name">{product.name}</h3>
                   <p className="bt-product-notes">{product.subtitle}</p>
                   <p className="bt-product-desc">{product.description}</p>
+
+                  {product.tastingProfile && (
+                    <TastingProfileBars
+                      profile={product.tastingProfile}
+                      brewMethods={product.brewMethods}
+                    />
+                  )}
 
                   <div className="bt-product-config">
                     {product.flavors && (
