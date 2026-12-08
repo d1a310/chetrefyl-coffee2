@@ -9,7 +9,8 @@ export const BRAND_CONFIG = {
   brandName: 'chetrefyl©',
   tagline: 'işler çetrefilleşti?',
   email: 'info@chetrefyl.com',
-  whatsappPhone: '', // Örn: '905321234567'
+  whatsappPhone: '905536265023',
+  displayPhone: '0553 626 50 23',
   roastMachine: 'GOLDEN Endüstriyel Tambur',
   roastDays: [2, 5], // Salı (2) & Cuma (5)
   roastCutoffHour: 15, // 15:00'e kadar verilen siparişler aynı gün tambura girer

@@ -16,6 +16,7 @@ import FaqPage from './components/FaqPage';
 import CartDrawer from './components/CartDrawer';
 import SampleBoxModal from './components/SampleBoxModal';
 import { COFFEE_PRODUCTS } from './data/products';
+import { BRAND_CONFIG, buildWhatsAppUrl } from './data/brandConfig';
 import { baristaSoundEngine } from './utils/baristaSoundEngine';
 
 const PATH_TO_PAGE = {
@@ -586,7 +587,17 @@ export default function App() {
               <li>GOLDEN Tambur Haftalık Taze Kavrum</li>
               <li>-18°C Soğuk Zincir Patisserie Sevkiyatı</li>
               <li>Bireysel &amp; HoReCa Toptan Satış</li>
-              <li>info@chetrefyl.com</li>
+              <li>
+                <a
+                  href={buildWhatsAppUrl('Merhaba chetrefyl© ekibi, bilgi ve sipariş için yazıyorum.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{ color: '#e8c68e', fontWeight: 700, textDecoration: 'none' }}
+                >
+                  WhatsApp Sipariş: {BRAND_CONFIG.displayPhone}
+                </a>
+              </li>
+              <li>{BRAND_CONFIG.email}</li>
             </ul>
           </div>
         </div>
