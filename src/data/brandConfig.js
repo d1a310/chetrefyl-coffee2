@@ -11,6 +11,8 @@ export const BRAND_CONFIG = {
   email: 'info@chetrefyl.com',
   whatsappPhone: '905536265023',
   displayPhone: '0553 626 50 23',
+  instagramHandle: '@chetrefyl',
+  instagramUrl: 'https://www.instagram.com/chetrefyl/',
   roastMachine: 'GOLDEN Endüstriyel Tambur',
   roastDays: [2, 5], // Salı (2) & Cuma (5)
   roastCutoffHour: 15, // 15:00'e kadar verilen siparişler aynı gün tambura girer

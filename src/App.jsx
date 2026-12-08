@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import Lenis from 'lenis';
 import gsap from 'gsap';
+import { Instagram, MessageCircle } from 'lucide-react';
 import PuffySvgFilters from './components/PuffySvgFilters';
 import OpeningSplash from './components/OpeningSplash';
 import BrandLogo from './components/BrandLogo';
@@ -35,6 +36,28 @@ const PAGE_TO_PATH = {
   sss: '/sss',
 };
 
+const PAGE_TITLES = {
+  home: 'chetrefyl© — işler çetrefilleşti? | Kahve Kavurma Evi & Artisan Pasta',
+  kahve: 'Kahve & Barista Kataloğu | chetrefyl©',
+  pastalar: '36 Çeşit Artisan Pasta & Cheesecake | chetrefyl©',
+  egitim: 'Barista Eğitimi & Akademi | chetrefyl©',
+  hakkimizda: 'Hakkımızda & GOLDEN Kavurma Atölyesi | chetrefyl©',
+  sss: 'Sıkça Sorulan Sorular & Kurumsal Tedarik | chetrefyl©',
+};
+
+const CART_STORAGE_KEY = 'chetrefyl_cart_v1';
+
+function loadSavedCart() {
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
 function resolveInitialPage() {
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   return PATH_TO_PAGE[path] || 'home';
@@ -58,25 +81,23 @@ export default function App() {
   const [heroLightNav, setHeroLightNav] = useState(false);
   const [isAutoPlaying, setIsAutoPlaying] = useState(false);
 
-  const [cartItems, setCartItems] = useState([
-    {
-      cartKey: 'cappadocia-espresso-Çekirdek (Öğütülmemiş)',
-      id: 'cappadocia-espresso',
-      name: 'Cappadocia Blend Espresso',
-      weight: '1000 GR',
-      grind: 'Çekirdek (Öğütülmemiş)',
-      price: 1800,
-      accent: '#5C3018',
-      qty: 1,
-    },
-  ]);
+  const [cartItems, setCartItems] = useState(loadSavedCart);
   const [cartOpen, setCartOpen] = useState(false);
   const [sampleModalOpen, setSampleModalOpen] = useState(false);
   const [toastText, setToastText] = useState('');
 
   useEffect(() => {
     activePageRef.current = activePage;
+    document.title = PAGE_TITLES[activePage] || PAGE_TITLES.home;
   }, [activePage]);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+    } catch {
+      // Ignore storage quota / private mode restrictions gracefully
+    }
+  }, [cartItems]);
 
   // Browser back/forward support
   useEffect(() => {
@@ -554,9 +575,35 @@ export default function App() {
                   href={buildWhatsAppUrl('Merhaba chetrefyl© ekibi, bilgi ve sipariş için yazıyorum.')}
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{ color: '#e8c68e', fontWeight: 700, textDecoration: 'none' }}
+                  style={{
+                    color: '#e8c68e',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                  }}
                 >
-                  WhatsApp Sipariş: {BRAND_CONFIG.displayPhone}
+                  <MessageCircle size={14} />
+                  <span>WhatsApp: {BRAND_CONFIG.displayPhone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BRAND_CONFIG.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  style={{
+                    color: '#f5e6d2',
+                    fontWeight: 700,
+                    textDecoration: 'none',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                  }}
+                >
+                  <Instagram size={14} />
+                  <span>Instagram: {BRAND_CONFIG.instagramHandle}</span>
                 </a>
               </li>
               <li>{BRAND_CONFIG.email}</li>
